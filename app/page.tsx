@@ -1,21 +1,22 @@
 import Link from 'next/link';
 import { NEWS_SCENES, PRODUCT_SCENE } from './_components/dither-shader';
 import { DitherField, DitherStill } from './_components/dither';
-import { getContent, getNewsBySlugs, getNewsItems } from '@/lib/content';
+import { getContent, getNewsBySlugs, getNewsItems, productDivision } from '@/lib/content';
 
 interface WorkItem { key: string; name: string; line: string; desc?: string; href: string; external?: boolean; focus?: boolean }
 
 async function getWork(): Promise<WorkItem[]> {
-  const pages = (await getContent()).pages as unknown as {
+  const content = await getContent();
+  const pages = content.pages as unknown as {
     software: { products: { name: string; tagline: string; desc: string; slug?: string; focus?: boolean }[] };
-    studio: { projects: { name: string; desc: string; href: string }[] };
   };
   const software = pages.software.products.map((p) => ({
     key: p.slug ?? p.name.toLowerCase(), name: p.name, line: p.tagline, desc: p.desc, focus: p.focus, href: `/software/${p.slug ?? p.name.toLowerCase()}`,
   }));
-  const games = pages.studio.projects.map((g) => ({
-    key: g.name.toLowerCase(), name: g.name, line: g.desc.split(':')[0], href: g.href, external: true,
-  }));
+  // Released and soon-to-release games; prototypes stay on the studio page.
+  const games = content.collections.products
+    .filter((g) => productDivision(g) === 'studio' && g.status !== 'IN DEVELOPMENT')
+    .map((g) => ({ key: g.slug, name: g.name, line: g.meta, href: `/studio/${g.slug}` }));
   return [...software, ...games];
 }
 

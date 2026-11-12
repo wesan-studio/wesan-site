@@ -120,14 +120,38 @@ export interface NewsItem {
 /** Long-form product detail page (mission-style prose). Reuses MissionBlock for the body. */
 export interface ProductPage {
   slug: string;
+  /** Which division page lists it and owns its URL; software when absent. */
+  division?: 'software' | 'studio';
   name: string;
   status: string;
   meta: string;
   url: string;
   tags: Tag[];
   title: string;
+  /** One-sentence summary under the title. */
+  lede?: string;
+  /** App icon path, shown on the studio cards. */
+  icon?: string;
   body: MissionBlock[];
+  /** What the product does, as short titled points. */
+  features?: { title: string; text: string }[];
+  /** Key facts beside the text: status, platforms, stack, price model. */
+  facts?: [string, string][];
+  /** Where the product lives: site, stores, social accounts. */
+  links?: ProductLink[];
   continue: { label: string; links: NavLink[] };
+}
+
+export interface ProductLink {
+  kind: 'web' | 'appstore' | 'play' | 'instagram' | 'testflight';
+  label: string;
+  href: string;
+}
+
+export interface SocialAccount {
+  label: string;
+  handle: string;
+  href: string;
 }
 
 export interface ContentBundle {
@@ -141,6 +165,8 @@ export interface ContentBundle {
     footerCopyright: string;
     footerEst: string;
     footerStatus: string;
+    /** Instagram accounts: the company, the studio, and each product with its own. */
+    social: SocialAccount[];
   };
   nav: {
     links: NavLink[];
@@ -348,4 +374,8 @@ export async function getProduct(slug: string, lang: Lang = 'en'): Promise<Produ
 
 export async function getProducts(lang: Lang = 'en'): Promise<ProductPage[]> {
   return (await getContent(lang)).collections.products ?? [];
+}
+
+export function productDivision(p: Pick<ProductPage, 'division'>): 'software' | 'studio' {
+  return p.division ?? 'software';
 }

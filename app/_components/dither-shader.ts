@@ -13,7 +13,8 @@ export const SCENE_INDEX = Object.fromEntries(SCENES.map((s, i) => [s, i])) as R
 /* Each product owns a scene that pictures what it does; none repeats across the grid. */
 export const PRODUCT_SCENE: Record<string, Scene> = {
   meltir: 'converge', 'levios-ai': 'develop', wesanjs: 'storefront', friday: 'loop', dante: 'dial',
-  notch: 'calendar', levios: 'panels', 'empire inc.': 'growth', 'block forge': 'blocks',
+  notch: 'calendar', levios: 'panels', 'empire-inc': 'growth', 'block-forge': 'blocks',
+  'okey-101-arena': 'grid', 'backgammon-arena': 'topo', bidbunch: 'atom', 'parcel-sorter': 'skyline', 'echo-chase': 'peak',
 };
 
 /* Newsroom items take the atmospheric scenes, in list order. */

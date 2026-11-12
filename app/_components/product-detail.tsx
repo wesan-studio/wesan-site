@@ -1,0 +1,89 @@
+import Link from 'next/link';
+import { DetailHero, sentence } from './detail-hero';
+import { PRODUCT_SCENE } from './dither-shader';
+import { renderBlock } from './blocks';
+import { Icon } from './icons';
+import type { ProductLink, ProductPage } from '@/lib/content';
+
+const LINK_ICON: Partial<Record<ProductLink['kind'], 'instagram' | 'ext'>> = { instagram: 'instagram' };
+
+function External({ l, className }: { l: ProductLink; className?: string }) {
+  return (
+    <a href={l.href} target="_blank" rel="noopener noreferrer" className={className}>
+      <Icon name={LINK_ICON[l.kind] ?? 'ext'} size={14} /> {l.label}
+    </a>
+  );
+}
+
+/** Product page for both divisions: prose on the left, facts and links on the right. */
+export function ProductDetail({ p, back }: { p: ProductPage; back: { href: string; label: string } }) {
+  const links = p.links ?? [];
+  // Store and site links are the actions; social accounts sit in the side panel only.
+  const actions = links.filter((l) => l.kind !== 'instagram');
+  const meta = [p.meta, sentence(p.status)];
+
+  return (
+    <>
+      <DetailHero
+        back={back}
+        meta={meta}
+        title={p.title}
+        lede={p.lede}
+        figure={{ scene: PRODUCT_SCENE[p.slug] ?? 'orbit', seed: p.slug.length }}
+      >
+        {actions.length > 0 && actions.map((l, i) => (
+          <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={`btn${i === 0 ? ' solid' : ''}`}>
+            {l.label} <span className="arr">→</span>
+          </a>
+        ))}
+      </DetailHero>
+
+      <div className="product-layout">
+        <article className="read product-main">
+          {p.body.map((b, i) => renderBlock(b, i))}
+
+          {p.features && p.features.length > 0 && (
+            <section className="feature-list" aria-label={`${p.name} features`}>
+              {p.features.map((f) => (
+                <div key={f.title} className="feature">
+                  <h3>{f.title}</h3>
+                  <p>{f.text}</p>
+                </div>
+              ))}
+            </section>
+          )}
+
+          <ul className="link-list">
+            {p.continue.links.map((l) => (
+              <li key={l.href + l.label}>
+                {l.href.startsWith('/') ? (
+                  <Link href={l.href}>{l.label.replace(/ →$/, '')}<span className="m">→</span></Link>
+                ) : (
+                  <a href={l.href} target="_blank" rel="noopener noreferrer">{l.label.replace(/ →$/, '')}<span className="m">→</span></a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </article>
+
+        <aside className="product-aside">
+          {p.facts && p.facts.length > 0 && (
+            <dl className="product-facts">
+              {p.facts.map(([k, v]) => (
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {links.length > 0 && (
+            <ul className="product-links">
+              {links.map((l) => <li key={l.href}><External l={l} /></li>)}
+            </ul>
+          )}
+        </aside>
+      </div>
+    </>
+  );
+}

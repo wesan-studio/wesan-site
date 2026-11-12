@@ -18,8 +18,10 @@ export default async function IndustriesPage() {
 
   return (
     <>
-      <section style={{ maxWidth: '1320px', margin: '0 auto', padding: '88px 32px 48px' }}>
-        <h1 className="h-display" style={{ maxWidth: '22ch' }}>{c.hero.title}</h1>
+      <section className="page-head">
+        <div className="container">
+          <h1 className="h-display" style={{ maxWidth: '22ch' }}>{c.hero.title}</h1>
+        </div>
       </section>
       <div className="page-figure">
         <Photo tone={c.hero.photo.tone} ratio="3/1" gain={0.7} />

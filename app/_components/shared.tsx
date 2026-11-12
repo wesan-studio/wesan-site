@@ -146,6 +146,15 @@ export function Footer() {
             <a href="https://www.linkedin.com/company/wesancompany" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" size={15} /></a>
             <Link href="/contact#write" aria-label="Contact"><Icon name="mail" size={16} /></Link>
           </div>
+          <ul className="foot-ig" aria-label="Instagram">
+            {c.common.social.map((s) => (
+              <li key={s.href}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer">
+                  <Icon name="instagram" size={13} /> <span>@{s.handle}</span> <span className="foot-ig-label">{s.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
         {f.columns.map((col) => (
           <div key={col.heading}>

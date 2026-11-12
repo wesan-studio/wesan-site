@@ -17,7 +17,7 @@ interface AboutContent {
     photo: { tone: 'workstation'; ratio: string; label: string; caption: string };
     lead: string;
     paragraphs: string[];
-    social: { icon: 'github' | 'linkedin' | 'mail'; label: string; href: string }[];
+    social: { icon: 'github' | 'linkedin' | 'instagram' | 'mail'; label: string; href: string }[];
   };
   story: { head: { num: string; label: string; title: string }; timeline: [string, string][] };
   governance: { head: { num: string; label: string; title: string }; cards: [string, string][] };
