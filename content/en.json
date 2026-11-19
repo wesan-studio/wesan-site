@@ -251,7 +251,7 @@
         ],
         "fig": "FIG 01 / 09 · WESAN",
         "title": "Practical AI.\nUseful software.\nBuilt around your work.",
-        "lead": "Wesan is an independent software studio building Meltir, an AI workspace for desktop and mobile, and Levios AI, a social content assistant for small businesses. Alongside them, we develop commerce tools, a daily tracker and mobile games.",
+        "lead": "Wesan is an independent software studio building Meltir, an AI workspace for desktop and mobile, and Levios AI, a social content assistant for small businesses. Alongside them, we build wesanjs, the commerce platform Levios runs on, Dante, an AI health coach, and mobile games.",
         "ctas": [
           {
             "href": "/software",
@@ -298,7 +298,6 @@
           "LEVIOS AI",
           "DANTE",
           "WESANJS",
-          "FRIDAY",
           "EMPIRE INC.",
           "BLOCK FORGE",
           "OKEY 101 ARENA",
@@ -326,13 +325,12 @@
           "label": "DIVISION 01",
           "title": "Software",
           "titleSize": 44,
-          "desc": "Meltir brings daily work into one AI workspace. Levios AI turns business photos into social content. wesanjs supports commerce, Dante tracks daily life, and Friday supports development workflows.",
+          "desc": "Meltir brings daily work into one AI workspace. Levios AI turns business photos into social content. wesanjs is the commerce platform under Levios, and Dante coaches health.",
           "tags": [
             "MELTIR",
             "LEVIOS AI",
             "WESANJS",
-            "DANTE",
-            "FRIDAY"
+            "DANTE"
           ],
           "icons": [
             "/products/dante-logo.png"
@@ -380,9 +378,9 @@
         "viewAllLabel": "View all"
       },
       "newsroomSlugs": [
-        "friday-v018",
+        "dante-v06",
         "wesan-studio-forming",
-        "notch-public-beta"
+        "wesan-announces-itself"
       ],
       "founderLetter": {
         "label": "A LETTER · FROM THE FOUNDER",
@@ -435,7 +433,7 @@
         "goals": [
           {
             "title": "Two products, done properly",
-            "text": "Meltir and Levios AI get the time. Friday, Dante, Notch and wesanjs wait until these two are out.",
+            "text": "Meltir and Levios AI get the time, with wesanjs, the platform Levios runs on, built alongside. Dante waits until these two are out.",
             "href": "/now",
             "link": "This month"
           },
@@ -486,11 +484,11 @@
         },
         {
           "kind": "p",
-          "text": "Wesan is one person right now. That is the design, not the limitation. Three products in build - Friday and Dante in beta, Notch in development - run by the same hand, on the same calendar, under the same standard. This is only possible because the tools have caught up: AI lets one engineer hold what used to need five. Wesan is built to take that leverage seriously - and to keep being honest about what it is the day before the second person joins, and the day after."
+          "text": "Wesan is one person right now. That is the design, not the limitation. Meltir and Levios AI in build, Dante in review and three games in the stores, all run by the same hand, on the same calendar, under the same standard. This is only possible because the tools have caught up: AI lets one engineer hold what used to need five. Wesan is built to take that leverage seriously - and to keep being honest about what it is the day before the second person joins, and the day after."
         },
         {
           "kind": "p",
-          "text": "Friday is built with Friday. Dante is built with Friday. The compounding is real, and it is the whole reason this structure can begin with one person and still mean to last a century."
+          "text": "Every product here is built with AI doing the work of a team, and Levios is built on wesanjs, so each product starts from the last one. The compounding is real, and it is the whole reason this structure can begin with one person and still mean to last a century."
         },
         {
           "kind": "figure",
@@ -579,7 +577,7 @@
           },
           {
             "n": "04",
-            "text": "Everything else - Friday, Dante, Notch, wesanjs - stays where it is until these two are out."
+            "text": "Everything else stays where it is until these two are out. wesanjs moves with Levios, because Levios runs on it."
           }
         ]
       },
@@ -588,7 +586,7 @@
         "cards": [
           {
             "label": "SOFTWARE",
-            "body": "Meltir and Levios AI in focus. Friday, Dante, Notch and wesanjs in development."
+            "body": "Meltir and Levios AI in focus, with wesanjs underneath Levios. Dante in review."
           },
           {
             "label": "STUDIO",
@@ -654,7 +652,7 @@
           "Who you are, in three sentences.",
           "Three things you have shipped, with links.",
           "What you would want to build at Wesan in your first year.",
-          "The dumbest thing you would change about Friday / Dante / Notch / Studio (pick one)."
+          "The dumbest thing you would change about Meltir / Levios AI / Dante / Studio (pick one)."
         ],
         "applyFooter": "WE READ EVERY ONE. REPLY WITHIN ONE WEEK, EVEN IF THE ANSWER IS NO.",
         "otherHead": {
@@ -803,7 +801,7 @@
           ],
           [
             "2024-2025",
-            "Built Friday (coding agent) and Dante (daily tracker) in parallel. Realised they needed a roof, not separate launches."
+            "Built Dante and the first internal tools in parallel. Realised they needed a roof, not separate launches."
           ],
           [
             "2026 · JAN",
@@ -886,8 +884,7 @@
             "<strong>Meltir</strong> - AI workspace",
             "<strong>Levios AI</strong> - social posts for small businesses",
             "<strong>Dante</strong> - AI health coach",
-            "<strong>wesanjs</strong> - commerce platform",
-            "<strong>Friday</strong> - agent runtime"
+            "<strong>wesanjs</strong> - the platform Levios runs on"
           ],
           "meta": [
             "STARTED 2026",
@@ -1010,7 +1007,7 @@
           "London"
         ]
       ],
-      "manifesto": "Our current focus is Meltir and Levios AI: an AI workspace for everyday work and a social content assistant for small businesses. Alongside them, wesanjs supports commerce, Dante brings daily tracking into one app, and Friday supports software development. Products are developed and tested separately.",
+      "manifesto": "Our current focus is Meltir and Levios AI: an AI workspace for everyday work and a social content assistant for small businesses. Levios AI is the first step of Levios and runs on wesanjs, our commerce platform. Alongside them, Dante brings health coaching into one app. Products are developed and tested separately.",
       "productsHead": {
         "num": "02",
         "label": "PRODUCTS · IN BUILD",
@@ -1044,18 +1041,9 @@
           "name": "wesanjs",
           "version": "In development",
           "url": "-",
-          "tagline": "Commerce built around your business",
+          "tagline": "The platform Levios runs on",
           "meta": "Web · Commerce platform",
-          "desc": "A multi-tenant commerce platform in development, supporting storefronts, product data and business operations. It provides shared infrastructure for our commerce products.",
-          "status": "WIP"
-        },
-        {
-          "name": "Friday",
-          "version": "v0.x",
-          "url": "-",
-          "tagline": "Agent runtime, not another agent",
-          "meta": "macOS · Linux · Windows · Mobile companion",
-          "desc": "A daemon that runs your coding agents. Claude Code today, others tomorrow. Detach, attach, ship from anywhere - terminal, desktop, or phone. BYOM. In development, no public link yet.",
+          "desc": "The commerce platform Levios runs on: storefronts, product data, content and the admin panel for many businesses on one installation. Levios AI already uses it; channels, pricing, 3D and new sectors come next.",
           "status": "WIP"
         },
         {
@@ -1067,25 +1055,6 @@
           "desc": "A local-first AI fitness and health coach. Log meals and workouts by voice or text, with recovery and sleep from Apple Health, Oura or Whoop. Submitted to the App Store.",
           "status": "IN REVIEW",
           "img": "/products/dante-logo.png"
-        },
-        {
-          "name": "Notch",
-          "version": "v0.x",
-          "url": "-",
-          "tagline": "Habits, in the discipline of a daily log",
-          "meta": "iOS · Mac",
-          "desc": "A habit tracker built for people who already keep a log somewhere. One screen, one tap, end-of-day review. No streaks-as-pressure, no notifications. Just the checkmark, done quietly.",
-          "status": "WIP",
-          "img": "/products/notch.svg"
-        },
-        {
-          "name": "Levios",
-          "version": "v0.x",
-          "url": "-",
-          "tagline": "Panels, generated from the domain",
-          "meta": "Web · wesanjs · DDD",
-          "desc": "A system that turns a domain model into working admin and ops panels. Built on the wesanjs runtime with domain-driven design - define the domain once, generate the panels around it. In development.",
-          "status": "WIP"
         }
       ],
       "releaseLogHead": {
@@ -1102,14 +1071,6 @@
           "#fbbf24"
         ],
         [
-          "2026.05.18",
-          "FRIDAY",
-          "Early build",
-          "in development",
-          "WIP",
-          "#fbbf24"
-        ],
-        [
           "2026.05.04",
           "DANTE",
           "TestFlight beta opens",
@@ -1118,18 +1079,10 @@
           "#4ade80"
         ],
         [
-          "2026.04.22",
-          "NOTCH",
-          "v0.x early build",
-          "habit tracker · iOS",
-          "WIP",
-          "#fbbf24"
-        ],
-        [
           "2026.06",
-          "LEVIOS",
-          "Engine in build",
-          "wesanjs · DDD panels",
+          "WESANJS",
+          "Platform in build",
+          "under Levios",
           "WIP",
           "#fbbf24"
         ],
@@ -1138,22 +1091,6 @@
           "DANTE",
           "App Store submission",
           "public launch target",
-          "PLANNED",
-          "#8c9098"
-        ],
-        [
-          "2026.Q3",
-          "FRIDAY",
-          "Public beta · macOS",
-          "wider invite",
-          "PLANNED",
-          "#8c9098"
-        ],
-        [
-          "2026.Q4",
-          "NOTCH",
-          "TestFlight beta opens",
-          "first 100 testers",
           "PLANNED",
           "#8c9098"
         ]
@@ -1617,18 +1554,6 @@
           "when": "TBD",
           "weekday": "-",
           "time": "-",
-          "where": "ONLINE · TBD",
-          "type": "DEMO",
-          "title": "Friday · public beta demo + Q&A",
-          "who": "Can Akyuz",
-          "lede": "An online demo of Friday when the public beta opens wider. Live walkthrough, then open Q&A. Date posted here when set.",
-          "cta": "REMIND ME",
-          "status": "TENTATIVE"
-        },
-        {
-          "when": "TBD",
-          "weekday": "-",
-          "time": "-",
           "where": "TBD",
           "type": "SHOWING",
           "title": "Wesan Studio · first prototype showing (when the studio forms)",
@@ -1944,7 +1869,7 @@
             ],
             [
               "When products use cookies",
-              "Friday, Dante, and Notch - when they have web surfaces - use their own cookies, documented on their own privacy pages."
+              "Meltir, Levios AI and Dante - when they have web surfaces - use their own cookies, documented on their own privacy pages."
             ]
           ]
         },
@@ -1958,7 +1883,7 @@
             ],
             [
               "Product marks",
-              "Meltir™, Levios AI™, Friday™, Dante™ and Notch™ are trademarks used by Wesan. They are not registered yet."
+              "Meltir™, Levios AI™ and Dante™ are trademarks used by Wesan. They are not registered yet."
             ],
             [
               "Fair use",
@@ -2216,11 +2141,11 @@
         },
         {
           "len": "ONE PARAGRAPH",
-          "body": "Wesan is a founder-led software company based in London, started in 2026 by Can Akyuz. Its focus is two products: Meltir, an AI workspace that brings calendar, email, tasks and notes into one assistant, and Levios AI, which turns small-business photos into ready-to-share social content. Wesan also develops Dante, Friday and wesanjs, and its Studio has three mobile games live, Empire Inc., Block Forge and BidBunch, with Okey 101 Arena and Backgammon Arena on the way."
+          "body": "Wesan is a founder-led software company based in London, started in 2026 by Can Akyuz. Its focus is two products: Meltir, an AI workspace that brings calendar, email, tasks and notes into one assistant, and Levios AI, which turns small-business photos into ready-to-share social content. Wesan also develops Dante and wesanjs, the commerce platform Levios runs on, and its Studio has three mobile games live, Empire Inc., Block Forge and BidBunch, with Okey 101 Arena and Backgammon Arena on the way."
         },
         {
           "len": "TWO PARAGRAPHS",
-          "body": "Wesan is a founder-led software company based in London, started in 2026 by Can Akyuz. Its focus is two products: Meltir, an AI workspace that brings calendar, email, tasks and notes into one assistant, and Levios AI, which turns small-business photos into ready-to-share social content. Wesan also develops Dante, Friday and wesanjs, and its Studio has three mobile games live, Empire Inc., Block Forge and BidBunch, with Okey 101 Arena and Backgammon Arena on the way.\n\nWesan is founder-funded and is being incorporated in England. It builds for a long horizon: every April from 2027 it will publish a field report with its revenue, costs, headcount and runway."
+          "body": "Wesan is a founder-led software company based in London, started in 2026 by Can Akyuz. Its focus is two products: Meltir, an AI workspace that brings calendar, email, tasks and notes into one assistant, and Levios AI, which turns small-business photos into ready-to-share social content. Wesan also develops Dante and wesanjs, the commerce platform Levios runs on, and its Studio has three mobile games live, Empire Inc., Block Forge and BidBunch, with Okey 101 Arena and Backgammon Arena on the way.\n\nWesan is founder-funded and is being incorporated in England. It builds for a long horizon: every April from 2027 it will publish a field report with its revenue, costs, headcount and runway."
         }
       ],
       "factsEyebrow": "FAST FACTS",
@@ -2265,7 +2190,7 @@
         ],
         [
           "Products",
-          "Meltir · Levios AI · Dante · wesanjs · Friday"
+          "Meltir · Levios AI · Dante · wesanjs"
         ],
         [
           "Reporting cadence",
@@ -2325,7 +2250,7 @@
             {
               "k": "software",
               "l": "01 / Software",
-              "d": "Friday · Dante · Notch"
+              "d": "Meltir · Levios AI · Dante · wesanjs"
             },
             {
               "k": "studio",
@@ -2396,50 +2321,11 @@
         }
       ],
       "treeEyebrow": "FOR CRAWLERS AND READERS WHO PREFER TEXT",
-      "tree": "wesan.co/\n├── /              Home\n├── /about         About\n├── /mission       Mission\n├── /now           Now\n├── /divisions     Divisions\n│   ├── /software       01 · Software\n│   │   ├── friday.run      Friday\n│   │   ├── dante.app       Dante\n│   │   └── notch.dev       Notch\n│   ├── /studio         02 · Studio  · forming\n│   └── /industries     03 · Industries  · planned 2027+\n├── /newsroom      Newsroom\n├── /reports       Field reports\n├── /investors     Investors\n├── /careers       Careers\n├── /contact       Contact\n├── /press         Press kit\n├── /trust         Trust & security\n├── /legal         Legal\n└── /sitemap       (you are here)"
+      "tree": "wesan.co/\n├── /              Home\n├── /about         About\n├── /mission       Mission\n├── /now           Now\n├── /divisions     Divisions\n│   ├── /software       01 · Software\n│   │   ├── meltir          Meltir\n│   │   ├── levios.co       Levios AI\n│   │   ├── danteapp.co     Dante\n│   │   └── wesanjs         wesanjs\n│   ├── /studio         02 · Studio  · forming\n│   └── /industries     03 · Industries  · planned 2027+\n├── /newsroom      Newsroom\n├── /reports       Field reports\n├── /investors     Investors\n├── /careers       Careers\n├── /contact       Contact\n├── /press         Press kit\n├── /trust         Trust & security\n├── /legal         Legal\n└── /sitemap       (you are here)"
     }
   },
   "collections": {
     "careers": [
-      {
-        "slug": "staff-engineer-agent-runtime",
-        "div": "SFT",
-        "team": "FRIDAY",
-        "product": "Friday",
-        "name": "Staff Engineer · Agent runtime",
-        "desc": "Rust + TS, distributed systems, you've shipped an agent loop before. PTY sandbox experience a plus.",
-        "where": "Remote OK · English",
-        "type": "FULL-TIME",
-        "lede": "You will own the loop. The plan/execute/verify state machine that decides when Friday stops, when it re-plans, and how it orchestrates agent runs - that is the work. Solo development today; you'd be #2.",
-        "responsibilities": [
-          "Own the agent loop end-to-end: state machine, scheduler, agent orchestrator, verifier.",
-          "Help design the protocol between daemon and CLI/desktop/mobile clients.",
-          "Drive the PTY sandbox primitives: process isolation, network policies, kill switches.",
-          "Pair with the founder daily for the first three months. After that, divide ownership by area.",
-          "Write the engineering posts that explain how the loop works - internally and publicly."
-        ],
-        "firstSixMonths": [
-          "Month 1: read every line of the existing daemon. Use Friday daily, list every grievance.",
-          "Month 2-3: design the v1.0 protocol with the founder. Land the new daemon scaffolding.",
-          "Month 4-5: cut the agent loop over to the new protocol. Migrate desktop and CLI clients.",
-          "Month 6: open the public beta wider - first 500 users, real feedback loop."
-        ],
-        "requirements": [
-          "8+ years in production systems engineering.",
-          "Rust in production for at least 2 of those years. Comfortable in async Tokio.",
-          "Shipped at least one agent loop, workflow runtime, or background-task system that real users relied on.",
-          "Experience with PTY, IPC, or process supervision (systemd, supervisord, k8s pods, your choice).",
-          "Written technical posts that other engineers read voluntarily."
-        ],
-        "niceToHave": [
-          "TypeScript / SolidJS in clients (Tauri-friendly).",
-          "Compiler / language tooling background.",
-          "Prior open-source maintainership."
-        ],
-        "comp": "Senior staff compensation, structured as runway. Equity in Friday as it forms.",
-        "reportingTo": "Founder",
-        "teamMeta": "Software · Friday · solo development (you'd be #2)"
-      },
       {
         "slug": "senior-designer-dante",
         "div": "SFT",
@@ -2476,42 +2362,6 @@
         "comp": "Senior design band, structured as runway. Equity in Dante as it forms.",
         "reportingTo": "Founder",
         "teamMeta": "Software · Dante · solo development (you'd be #2)"
-      },
-      {
-        "slug": "founding-engineer-notch",
-        "div": "SFT",
-        "team": "NOTCH",
-        "product": "Notch",
-        "name": "Founding Engineer",
-        "desc": "Swift, SwiftUI, the discipline to design a tracker that doesn't gamify. Comfortable being the second pair of hands on a small product.",
-        "where": "Remote OK · English or Turkish",
-        "type": "FULL-TIME",
-        "lede": "Notch is a habit tracker built in the discipline of an engineer's daily log. You will be the second engineer - meaning you write the parts the founder is too close to, and you push back on the parts that need pushing back on.",
-        "responsibilities": [
-          "Own the iOS app - SwiftUI, native, fast. Animations that earn their place.",
-          "Help shape what \"habit tracking without gamification\" actually looks like in product.",
-          "Take the early-user feedback loop: read every report, triage weekly.",
-          "Pair with the founder daily for the first three months. After that, split the codebase by area."
-        ],
-        "firstSixMonths": [
-          "Month 1-2: ship v0.x polish - onboarding, widget, daily review screen.",
-          "Month 3: open beta via TestFlight, pull the first hundred users in.",
-          "Month 4-5: macOS companion app - same data, different surface.",
-          "Month 6: v1.0 App Store launch + pricing decision."
-        ],
-        "requirements": [
-          "3+ years in iOS, at least 1 in SwiftUI in production.",
-          "Comfortable with Core Data or SwiftData. HealthKit integration a plus.",
-          "You think about typography, spacing, motion - not just functionality.",
-          "You are okay being the second engineer. Not lead, not founder. Second."
-        ],
-        "niceToHave": [
-          "Has shipped a habit/journal/tracking app before - and learned from it.",
-          "Uses Notch already (TestFlight invite on request)."
-        ],
-        "comp": "Senior craft compensation, structured as runway. Equity in Notch as it forms.",
-        "reportingTo": "Founder",
-        "teamMeta": "Software · Notch · solo development (you'd be #2)"
       },
       {
         "slug": "game-director",
@@ -2586,63 +2436,6 @@
     ],
     "newsroom": [
       {
-        "slug": "friday-v018",
-        "date": "2026.05.18",
-        "who": "SOFTWARE",
-        "what": "Friday opens early beta - agent-native development OS.",
-        "lede": "Friday is in early beta - a daemon-first coding agent that plans, edits, runs and reviews across your repo. Free while it finds its shape. macOS first, Linux + Windows after.",
-        "featured": true,
-        "body": [
-          {
-            "kind": "p",
-            "content": "Friday is in early beta starting today. Daemon-first architecture, Rust core, Tauri + SolidJS desktop, Expo mobile companion. Wraps the Claude Code CLI as the primary agent runtime, with more backends planned."
-          },
-          {
-            "kind": "h",
-            "content": "What it is"
-          },
-          {
-            "kind": "p",
-            "content": "A pair-programmer that lives in the terminal you already have open. It plans the task, edits the files, runs the tests, and shows you a reviewable diff at the end. The loop ends when the work is done - not when the model runs out of patience."
-          },
-          {
-            "kind": "h",
-            "content": "Why daemon-first"
-          },
-          {
-            "kind": "p",
-            "content": "Because the agent loop needs to outlive the editor tab. Friday runs as a background daemon (Rust + tokio + gRPC), with thin clients on desktop, mobile, and CLI. You can detach, walk away, reattach hours later, and the work is where you left it."
-          },
-          {
-            "kind": "h",
-            "content": "How to try"
-          },
-          {
-            "kind": "list",
-            "content": [
-              "Beta invite by request - write to us through wesan.co/contact.",
-              "Free during beta, no payment info needed.",
-              "Real feedback expected - this is a co-build, not a download."
-            ]
-          },
-          {
-            "kind": "quote",
-            "content": "Trust is not a property of the model. It is a property of the loop you build around the model."
-          }
-        ],
-        "links": [
-          {
-            "label": "Friday · landing (soon)",
-            "href": "/software"
-          },
-          {
-            "label": "Request beta access",
-            "href": "/contact"
-          }
-        ],
-        "contact": "wesan.co/contact"
-      },
-      {
         "slug": "wesan-studio-forming",
         "date": "2026.05.04",
         "who": "STUDIO",
@@ -2670,54 +2463,6 @@
           {
             "label": "Studio · division page",
             "href": "/studio"
-          }
-        ],
-        "contact": "wesan.co/contact"
-      },
-      {
-        "slug": "notch-public-beta",
-        "date": "2026.04.22",
-        "who": "SOFTWARE",
-        "what": "Notch opens early beta - a habit tracker in the discipline of an engineer's daily log.",
-        "lede": "Notch is in early beta. Habits, one screen, one tap. No gamification, no streaks-as-pressure - just structure.",
-        "body": [
-          {
-            "kind": "p",
-            "content": "Notch is in early beta starting today. TestFlight only for now; App Store after a few months of real use."
-          },
-          {
-            "kind": "h",
-            "content": "What it is"
-          },
-          {
-            "kind": "p",
-            "content": "A habit tracker built for people who already keep a log somewhere - engineers, writers, researchers. One habit per screen, one tap to mark, one daily review at end of day. The data is local; the file is the truth."
-          },
-          {
-            "kind": "h",
-            "content": "What it is not"
-          },
-          {
-            "kind": "p",
-            "content": "Not a goal app. Not a productivity coach. Doesn't push notifications, doesn't gamify, doesn't make you feel bad for missing a day. Streaks exist but they're not the point - the point is the daily checkmark, done quietly."
-          },
-          {
-            "kind": "h",
-            "content": "How to try"
-          },
-          {
-            "kind": "p",
-            "content": "TestFlight invite by request - write to us through wesan.co/contact. App Store later in 2026."
-          }
-        ],
-        "links": [
-          {
-            "label": "Notch · landing (soon)",
-            "href": "/"
-          },
-          {
-            "label": "Request TestFlight invite",
-            "href": "/contact"
           }
         ],
         "contact": "wesan.co/contact"
@@ -3043,6 +2788,14 @@
           {
             "kind": "p",
             "text": "Levios AI is made for shops with one to ten people: cafes, restaurants, salons, boutiques, furniture shops and florists. We are starting in Turkey and London."
+          },
+          {
+            "kind": "h2",
+            "text": "The first step of Levios."
+          },
+          {
+            "kind": "p",
+            "text": "Levios AI is where Levios starts. Levios is our product family for small businesses, built on wesanjs, our commerce platform. Posts come first because every shop needs them and one photo is enough to begin. A storefront, sales channels and a business's own app follow on the same platform."
           }
         ],
         "continue": {
@@ -3051,6 +2804,10 @@
             {
               "href": "https://levios.co",
               "label": "Visit levios.co →"
+            },
+            {
+              "href": "/software/wesanjs",
+              "label": "wesanjs, the platform under Levios →"
             },
             {
               "href": "/contact",
@@ -3109,6 +2866,10 @@
           [
             "Markets",
             "Turkey and London first"
+          ],
+          [
+            "Part of",
+            "Levios, built on wesanjs"
           ]
         ],
         "links": [
@@ -3140,33 +2901,45 @@
             "label": "IN DEVELOPMENT"
           }
         ],
-        "title": "Commerce built around your business",
+        "title": "The platform Levios runs on",
         "body": [
           {
             "kind": "p",
-            "text": "wesanjs is the platform our commerce work runs on. Levios AI uses it for accounts, content and publishing, and a furniture shop runs its storefront on it.",
-            "lead": true
+            "lead": true,
+            "text": "wesanjs is the platform under Levios. Levios AI already runs on it for accounts, credits, content and publishing, and the begahome.com furniture storefront is its first shop."
           },
           {
             "kind": "h2",
-            "text": "Built for small shops."
+            "text": "One platform, many businesses."
           },
           {
             "kind": "p",
-            "text": "A small shop needs the same things as a large one: a catalogue, orders, customers and content that sells. wesanjs gives each shop those parts without a separate installation per shop."
+            "text": "Each business is a tenant with its own data, kept apart in the database itself. A shop gets a catalogue, orders, customers and content that sells, without an installation of its own."
           },
           {
             "kind": "h2",
-            "text": "Content next to commerce."
+            "text": "Levios on top."
           },
           {
             "kind": "p",
-            "text": "The content studio sits inside the platform, so a product photo becomes listing images, a description and social posts in the same place the product is sold."
+            "text": "Levios is the product family a business signs up for; wesanjs is what it is built on. Levios AI is the first Levios app. What Levios offers next is a wesanjs capability with a Levios face, so each new product starts from the last one instead of from zero."
+          },
+          {
+            "kind": "h2",
+            "text": "What comes next, in order."
+          },
+          {
+            "kind": "p",
+            "text": "The order is set by the first shop that uses it. Each step gives that shop something it uses every day and leaves a part every other business on the platform can use."
           }
         ],
         "continue": {
           "label": "WESANJS",
           "links": [
+            {
+              "href": "/software/levios-ai",
+              "label": "Levios AI, the first Levios app →"
+            },
             {
               "href": "/contact",
               "label": "Contact the founder →"
@@ -3177,29 +2950,37 @@
             }
           ]
         },
-        "lede": "The commerce platform under our own products: storefronts, product data, a content studio and the admin panel, for many shops on one installation.",
+        "lede": "Our commerce platform: accounts, products, orders, content and the admin panel, for many businesses on one installation. Levios runs on it, and so will every Levios product after Levios AI.",
         "features": [
           {
-            "title": "Many shops, one platform",
-            "text": "Each shop is a tenant with its own data, kept apart in the database itself."
+            "title": "Storefront",
+            "text": "A shop's own site with its designs, fabric choices and a quote form, live first for begahome.com."
           },
           {
-            "title": "Commerce modules",
-            "text": "Products, orders, customers, draft orders, payouts and loyalty as modules a shop turns on."
+            "title": "Channels",
+            "text": "A photo sent on WhatsApp becomes a product in the shop and a post on Instagram."
           },
           {
-            "title": "Content studio",
-            "text": "From one product photo to an image set, a store description and social text."
+            "title": "Pricing and deposits",
+            "text": "Quotes priced by the shop's own rules, a deposit paid online and production tracked to delivery."
           },
           {
-            "title": "Admin panel",
-            "text": "One panel for catalogue, orders, content and reports, built on the shared design system."
+            "title": "3D and AR",
+            "text": "A product photographed from every side becomes a 3D model a customer can place in their own room."
+          },
+          {
+            "title": "An app for every business",
+            "text": "A mobile app template: catalogue, configurator and room scan under the business's own name."
+          },
+          {
+            "title": "Templates and new sectors",
+            "text": "Sites made from templates and edited by talking to an assistant, opened from Levios, then sectors beyond furniture such as clinics, salons and schools."
           }
         ],
         "facts": [
           [
             "Status",
-            "In development, in use by our own products"
+            "In development, in use by Levios AI and begahome.com"
           ],
           [
             "Platform",
@@ -3207,133 +2988,11 @@
           ],
           [
             "Powers",
-            "Levios AI and the begahome.com storefront"
-          ]
-        ],
-        "links": []
-      },
-      {
-        "slug": "friday",
-        "name": "Friday",
-        "status": "IN DEVELOPMENT",
-        "meta": "macOS · Linux · Windows · Mobile companion",
-        "url": "-",
-        "tags": [
-          {
-            "label": "FRIDAY · WESAN SOFTWARE",
-            "variant": "accent"
-          },
-          {
-            "label": "IN DEVELOPMENT"
-          }
-        ],
-        "title": "An agent runtime,\nnot another agent.",
-        "body": [
-          {
-            "kind": "p",
-            "lead": true,
-            "text": "Everyone is shipping an agent. Friday is the thing the agents run inside."
-          },
-          {
-            "kind": "p",
-            "text": "Friday is a daemon for your coding agents. It runs Claude Code today and whatever comes next tomorrow - start a session in the terminal, detach, and re-attach from your desktop or your phone. Bring your own model; the runtime is free during the beta."
-          },
-          {
-            "kind": "h2",
-            "text": "Built on the Agent Client Protocol."
-          },
-          {
-            "kind": "p",
-            "text": "Friday speaks <strong>ACP</strong> - the Agent Client Protocol, the open standard Zed released in August 2025 to do for coding agents what the Language Server Protocol did for language servers: one JSON-RPC interface between the thing that drives the agent (the <em>client</em> - an editor, a terminal, a phone) and the agent itself."
-          },
-          {
-            "kind": "p",
-            "text": "Before ACP, every editor-and-agent pairing was custom work - N editors times M agents, each integration hand-built, each agent locked to the handful of clients it bothered to support. ACP collapses that to N + M: any ACP client can drive any ACP agent, with no lock-in."
-          },
-          {
-            "kind": "p",
-            "text": "Friday sits on the agent side of that line. It hosts your agents as long-lived sessions and exposes them over ACP - locally as a subprocess speaking JSON-RPC over stdio, and remotely over HTTP and WebSocket. The editor on your laptop and the companion in your pocket are just two ACP clients talking to the same session."
-          },
-          {
-            "kind": "h2",
-            "text": "ACP gives the agent an editor. MCP gives it tools."
-          },
-          {
-            "kind": "p",
-            "text": "They are complementary, not competing. MCP is how an agent reaches tools and data; ACP is how an agent reaches a human and a workspace - diffs to approve, files to read, permissions to grant. Friday reuses MCP's JSON shapes where it can and adds the editor-facing types ACP defines. You keep your MCP tools; Friday owns the client side."
-          },
-          {
-            "kind": "h2",
-            "text": "Detach. Attach. Ship from anywhere."
-          },
-          {
-            "kind": "p",
-            "text": "An agent is just a process, and processes need somewhere to live - to start, persist, recover, and be reached. That somewhere is Friday. Close the laptop and the run keeps going; open your phone on the train and you are in the same session, watching the same diff land."
-          },
-          {
-            "kind": "p",
-            "text": "Friday is built with Friday. The compounding is the whole point - and the reason a runtime, not another agent, is what was missing."
-          },
-          {
-            "kind": "hr"
-          },
-          {
-            "kind": "quote",
-            "text": "The agent is the easy part. The runtime - the thing that keeps it alive and lets you reach it from anywhere - is the product."
-          },
-          {
-            "kind": "sign",
-            "text": "- WESAN SOFTWARE · London"
-          }
-        ],
-        "continue": {
-          "label": "FRIDAY",
-          "links": [
-            {
-              "href": "/contact",
-              "label": "Request beta access →"
-            },
-            {
-              "href": "/software",
-              "label": "Back to Software →"
-            }
-          ]
-        },
-        "lede": "A daemon that runs your coding agents as long-lived sessions you can detach from and reach again from desktop, terminal or phone.",
-        "features": [
-          {
-            "title": "Sessions that outlive the editor",
-            "text": "Close the laptop and the run continues. Re-attach later and the work is where you left it."
-          },
-          {
-            "title": "Agent Client Protocol",
-            "text": "Any ACP client can drive a Friday session: an editor, a terminal or the mobile companion."
-          },
-          {
-            "title": "Your tools stay",
-            "text": "MCP tools keep working. Friday adds the editor side: diffs to approve, files to read, permissions to grant."
-          },
-          {
-            "title": "Mobile companion",
-            "text": "Watch a run and approve its changes from your phone."
-          }
-        ],
-        "facts": [
-          [
-            "Status",
-            "In development"
+            "Levios and the begahome.com storefront"
           ],
           [
-            "Platforms",
-            "macOS first, then Linux and Windows; mobile companion"
-          ],
-          [
-            "Core",
-            "Rust daemon, Tauri desktop, Expo mobile"
-          ],
-          [
-            "Model",
-            "Bring your own"
+            "Order of work",
+            "Set by the first shop that uses it"
           ]
         ],
         "links": []
@@ -3463,179 +3122,6 @@
           }
         ],
         "icon": "/products/dante-logo.png"
-      },
-      {
-        "slug": "notch",
-        "name": "Notch",
-        "status": "IN DEVELOPMENT",
-        "meta": "iOS · Mac",
-        "url": "-",
-        "tags": [
-          {
-            "label": "NOTCH · WESAN SOFTWARE",
-            "variant": "accent"
-          },
-          {
-            "label": "IN DEVELOPMENT"
-          }
-        ],
-        "title": "Habits, in the discipline\nof a daily log.",
-        "body": [
-          {
-            "kind": "p",
-            "lead": true,
-            "text": "A habit tracker for people who already keep a log."
-          },
-          {
-            "kind": "p",
-            "text": "One screen, one tap, an end-of-day review. No streak counter, no badges, no 9pm push. Notch is for people who don't need to be nagged into their habits - only to be counted."
-          },
-          {
-            "kind": "h2",
-            "text": "Against the streak."
-          },
-          {
-            "kind": "p",
-            "text": "Most habit apps run on manufactured guilt: the unbroken streak you're afraid to lose, the red day, the notification engineered to pull you back. It works for a while, and then the streak breaks and you delete the app - because the app was never about the habit, it was about the streak."
-          },
-          {
-            "kind": "p",
-            "text": "Notch removes the whole apparatus. No extrinsic pressure, because pressure borrows motivation it can't pay back. What's left is the habit and a record of it. The motivation has to be yours; Notch just keeps the count honest."
-          },
-          {
-            "kind": "h2",
-            "text": "The log is the reward."
-          },
-          {
-            "kind": "p",
-            "text": "Notch treats your habits the way a journal treats your days: an append-only log, one entry at a time, reviewed once at the end of the day. Nothing to optimise, no number to protect - only the quiet satisfaction of a checkmark and a record that's true. The log is the point."
-          },
-          {
-            "kind": "hr"
-          },
-          {
-            "kind": "quote",
-            "text": "Discipline doesn't need a notification. The log is the reward."
-          },
-          {
-            "kind": "sign",
-            "text": "- WESAN SOFTWARE · London"
-          }
-        ],
-        "continue": {
-          "label": "NOTCH",
-          "links": [
-            {
-              "href": "/software",
-              "label": "Back to Software →"
-            }
-          ]
-        },
-        "lede": "A habit tracker for people who already keep a log: one screen, one tap and an end-of-day review.",
-        "facts": [
-          [
-            "Status",
-            "In development"
-          ],
-          [
-            "Platforms",
-            "iPhone"
-          ],
-          [
-            "Approach",
-            "No streak pressure, no notifications"
-          ]
-        ],
-        "links": [],
-        "icon": "/products/notch.png"
-      },
-      {
-        "slug": "levios",
-        "name": "Levios",
-        "status": "IN DEVELOPMENT",
-        "meta": "Web · wesanjs · DDD",
-        "url": "-",
-        "tags": [
-          {
-            "label": "LEVIOS · WESAN SOFTWARE",
-            "variant": "accent"
-          },
-          {
-            "label": "IN DEVELOPMENT"
-          }
-        ],
-        "title": "Panels, generated\nfrom the domain.",
-        "body": [
-          {
-            "kind": "p",
-            "lead": true,
-            "text": "Define the domain once. Get the panels."
-          },
-          {
-            "kind": "p",
-            "text": "Levios turns a domain model into working admin and ops panels - the internal tools you'd otherwise hand-build, generated from the model that already describes your business."
-          },
-          {
-            "kind": "h2",
-            "text": "The domain is the single source."
-          },
-          {
-            "kind": "p",
-            "text": "Most internal tools get assembled twice: once as a domain model in the codebase, and again as the screens that read and edit it. The two drift. A field changes in the model; three panels forget. Levios collapses them - the domain model is the single source, and every panel is derived from it. Change the model, the panels follow."
-          },
-          {
-            "kind": "h2",
-            "text": "Domain-Driven Design, made executable."
-          },
-          {
-            "kind": "p",
-            "text": "Levios takes <strong>DDD</strong> literally. Entities, value objects, aggregates, and the invariants between them aren't documentation - they're the input. Levios reads the domain's structure and its rules and emits panels that already respect them: the right fields, the right validation, the right relationships, the right boundaries between aggregates."
-          },
-          {
-            "kind": "h2",
-            "text": "Built on wesanjs."
-          },
-          {
-            "kind": "p",
-            "text": "Underneath is wesanjs - the runtime the rest of Wesan is built on. Levios is the layer that turns a wesanjs domain into a usable surface, so a new internal panel is a description, not a project. It is the tool that builds Wesan's own tools."
-          },
-          {
-            "kind": "hr"
-          },
-          {
-            "kind": "quote",
-            "text": "Stop hand-building the same admin panel. Describe the domain; let the panels follow."
-          },
-          {
-            "kind": "sign",
-            "text": "- WESAN SOFTWARE · London"
-          }
-        ],
-        "continue": {
-          "label": "LEVIOS",
-          "links": [
-            {
-              "href": "/software",
-              "label": "Back to Software →"
-            }
-          ]
-        },
-        "lede": "Admin and operations panels generated from a domain model, so internal tools follow the model instead of drifting from it.",
-        "facts": [
-          [
-            "Status",
-            "In development"
-          ],
-          [
-            "Platform",
-            "Web, on wesanjs"
-          ],
-          [
-            "Use",
-            "Internal tools for our own products"
-          ]
-        ],
-        "links": []
       },
       {
         "slug": "empire-inc",
@@ -4177,219 +3663,6 @@
           ]
         },
         "icon": "/products/bidbunch.jpg"
-      },
-      {
-        "slug": "parcel-sorter",
-        "division": "studio",
-        "name": "Parcel Sorter",
-        "status": "IN DEVELOPMENT",
-        "meta": "iPhone · Android · Puzzle",
-        "url": "-",
-        "tags": [
-          {
-            "label": "PARCEL SORTER · WESAN STUDIO",
-            "variant": "accent"
-          },
-          {
-            "label": "IN DEVELOPMENT"
-          }
-        ],
-        "title": "Every parcel,\nthe right truck.",
-        "lede": "A one-finger sorting puzzle: route parcels to the right trucks before the waiting area fills up.",
-        "body": [
-          {
-            "kind": "p",
-            "text": "Parcel Sorter is a logistics puzzle about small decisions made quickly.",
-            "lead": true
-          },
-          {
-            "kind": "p",
-            "text": "Parcels arrive with a colour and a rule: heavy, fragile or express. Three waiting slots give you room to think, but not much."
-          }
-        ],
-        "features": [
-          {
-            "title": "One finger",
-            "text": "Tap a parcel, tap a truck."
-          },
-          {
-            "title": "Four rules",
-            "text": "Colour, heavy, fragile and express."
-          }
-        ],
-        "facts": [
-          [
-            "Status",
-            "Prototype"
-          ],
-          [
-            "Genre",
-            "Sort puzzle"
-          ],
-          [
-            "Platforms",
-            "iPhone, Android (planned)"
-          ]
-        ],
-        "links": [
-          {
-            "kind": "instagram",
-            "label": "Instagram @wesan.studio",
-            "href": "https://www.instagram.com/wesan.studio"
-          }
-        ],
-        "continue": {
-          "label": "PARCEL SORTER",
-          "links": [
-            {
-              "href": "/studio",
-              "label": "Back to Studio →"
-            }
-          ]
-        },
-        "icon": "/products/parcel-sorter.png"
-      },
-      {
-        "slug": "echo-chase",
-        "division": "studio",
-        "name": "Echo Chase",
-        "status": "IN DEVELOPMENT",
-        "meta": "iPhone · Android · Arcade",
-        "url": "-",
-        "tags": [
-          {
-            "label": "ECHO CHASE · WESAN STUDIO",
-            "variant": "accent"
-          },
-          {
-            "label": "IN DEVELOPMENT"
-          }
-        ],
-        "title": "Catch the real echo\nbefore it gets away.",
-        "lede": "Short arcade rounds in cosy rooms: tap and swipe to catch characters as they pop out of hiding, and chain combos.",
-        "body": [
-          {
-            "kind": "p",
-            "text": "Echo Chase is built for rounds under a minute. Characters hide around a cosy room and pop out for a moment; catch the real one, skip the decoys.",
-            "lead": true
-          }
-        ],
-        "features": [
-          {
-            "title": "Quick rounds",
-            "text": "A 45 second rush mode."
-          },
-          {
-            "title": "Tap and swipe",
-            "text": "Catch with a tap, chain with a swipe, avoid the decoys."
-          }
-        ],
-        "facts": [
-          [
-            "Status",
-            "Prototype"
-          ],
-          [
-            "Genre",
-            "Casual arcade"
-          ],
-          [
-            "Platforms",
-            "iPhone, Android (planned)"
-          ]
-        ],
-        "links": [
-          {
-            "kind": "instagram",
-            "label": "Instagram @wesan.studio",
-            "href": "https://www.instagram.com/wesan.studio"
-          }
-        ],
-        "continue": {
-          "label": "ECHO CHASE",
-          "links": [
-            {
-              "href": "/studio",
-              "label": "Back to Studio →"
-            }
-          ]
-        },
-        "icon": "/products/echo-chase.png"
-      },
-      {
-        "slug": "luma-worlds",
-        "division": "studio",
-        "name": "Luma Worlds",
-        "status": "IN DEVELOPMENT",
-        "meta": "iPhone · Android · Puzzle",
-        "url": "-",
-        "tags": [
-          {
-            "label": "LUMA WORLDS · WESAN STUDIO",
-            "variant": "accent"
-          },
-          {
-            "label": "IN DEVELOPMENT"
-          }
-        ],
-        "title": "Match light.\nRestore a world.",
-        "lede": "A match-3 puzzle played with glass, crystals, stars and drops of light, where every level you clear brings a small world back to life.",
-        "body": [
-          {
-            "kind": "p",
-            "text": "Luma Worlds is a match-3 puzzle with a restore loop and a daily challenge.",
-            "lead": true
-          },
-          {
-            "kind": "p",
-            "text": "Clear a level and part of the world around the board comes back: a garden, a lantern, a bridge. It is built to be played with one hand, in a few minutes."
-          }
-        ],
-        "features": [
-          {
-            "title": "Light, not sweets",
-            "text": "Pieces are glass, crystal, star, leaf and drop."
-          },
-          {
-            "title": "Restore",
-            "text": "Levels rebuild a small world, one piece at a time."
-          },
-          {
-            "title": "Daily challenge",
-            "text": "One new board every day."
-          }
-        ],
-        "facts": [
-          [
-            "Status",
-            "Prototype"
-          ],
-          [
-            "Genre",
-            "Match-3 puzzle"
-          ],
-          [
-            "Platforms",
-            "iPhone, Android (planned)"
-          ]
-        ],
-        "links": [
-          {
-            "kind": "instagram",
-            "label": "Instagram @wesan.studio",
-            "href": "https://www.instagram.com/wesan.studio"
-          }
-        ],
-        "continue": {
-          "label": "LUMA WORLDS",
-          "links": [
-            {
-              "href": "/studio",
-              "label": "Back to Studio →"
-            }
-          ]
-        },
-        "icon": "/products/luma-worlds.png"
       }
     ]
   }

@@ -12,8 +12,8 @@ export const SCENE_INDEX = Object.fromEntries(SCENES.map((s, i) => [s, i])) as R
 
 /* Each product owns a scene that pictures what it does; none repeats across the grid. */
 export const PRODUCT_SCENE: Record<string, Scene> = {
-  meltir: 'converge', 'levios-ai': 'develop', wesanjs: 'storefront', friday: 'loop', dante: 'dial',
-  notch: 'calendar', levios: 'panels', 'empire-inc': 'growth', 'block-forge': 'blocks',
+  meltir: 'converge', 'levios-ai': 'develop', wesanjs: 'storefront', dante: 'dial',
+  'empire-inc': 'growth', 'block-forge': 'blocks',
   'okey-101-arena': 'grid', 'backgammon-arena': 'topo', bidbunch: 'atom', 'parcel-sorter': 'skyline', 'echo-chase': 'peak',
 };
 
@@ -295,7 +295,7 @@ float develop(vec2 uv, float asp) {
   return raw + photo + max(card, max(caption, avatar)) + max(shaft, head) * 0.85;
 }
 
-// Friday: the plan, execute, verify loop, with a terminal cursor at its centre.
+// Loop: a plan, execute, verify cycle, with a terminal cursor at its centre.
 float loop(vec2 uv, float asp) {
   vec2 q = vec2((uv.x - 0.5) * asp, uv.y - 0.5);
   float r = 0.28, d = length(q);
@@ -328,7 +328,7 @@ float dial(vec2 uv, float asp) {
   return v + max(ticks, majors) * 0.8;
 }
 
-// Notch: a year of days, notched one by one; marks get denser as the habit holds.
+// Calendar: a year of days, notched one by one; marks get denser as the habit holds.
 float calendar(vec2 uv, float asp) {
   float cell = 0.085;
   vec2 g = (vec2(uv.x * asp, uv.y) - vec2(0.07 * asp, 0.2)) / cell;
@@ -372,7 +372,7 @@ float growth(vec2 uv, float asp) {
   return bar * (0.32 + 0.5 * lit) + trend * 0.9 + stars() * 0.3 * step(h, uv.y);
 }
 
-// Levios: dashboard panels assembling themselves from the domain.
+// Panels: dashboard panels assembling themselves.
 float panels(vec2 uv, float asp) {
   vec2 size = vec2(asp / 3.0, 0.5);
   vec2 id = floor(vec2(uv.x * asp, uv.y) / size), f = fract(vec2(uv.x * asp, uv.y) / size);

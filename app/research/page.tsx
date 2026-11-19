@@ -18,7 +18,7 @@ export default async function ResearchIndex() {
             num="-"
             label="RESEARCH · INTERNAL NOTES"
             title="What we read before we wrote the rest of this site."
-            sub="Three reports - one on Wesan's brand positioning, one on Friday's competitive landscape, one on Dante's. Not marketing. Working notes, kept honest, dated, with sources at the end."
+            sub="Two reports - one on Wesan's brand positioning, one on Dante's competitive landscape. Not marketing. Working notes, kept honest, dated, with sources at the end."
           />
         </div>
       </section>

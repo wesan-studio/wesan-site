@@ -5,7 +5,7 @@ import { getPortfolio } from '@/lib/portfolio';
 
 export const metadata = {
   title: 'Software',
-  description: 'Meltir and Levios AI in focus, with Dante, Friday, Notch and wesanjs in development.',
+  description: 'Meltir and Levios AI in focus, with Dante in review and wesanjs, the platform Levios runs on, in development.',
 };
 
 interface SoftwareContent {

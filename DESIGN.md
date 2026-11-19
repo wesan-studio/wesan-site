@@ -28,7 +28,7 @@ Dark is graphite, never pure black. There are no inverted bands.
 
 ## Product colour
 
-`lib/portfolio.ts` holds each product's accent, taken from the product's own app (`wesan/design-system`): Levios `#2b4bff`, Dante `#fa403f`, Friday `#4d9375`, Empire Inc. `#22c55e`, Block Forge `#7b9fee`. A tile sets it as `--p`: the left edge of a catalogue row, the wash on a focus panel, the hover edge of a game tile, the letter mark when there is no icon. A product without a brand colour stays in ink.
+`lib/portfolio.ts` holds each product's accent, taken from the product's own app (`wesan/design-system`): Levios `#2b4bff`, Dante `#fa403f`, Empire Inc. `#22c55e`, Block Forge `#7b9fee`. A tile sets it as `--p`: the left edge of a catalogue row, the wash on a focus panel, the hover edge of a game tile, the letter mark when there is no icon. A product without a brand colour stays in ink.
 
 ## Imagery
 

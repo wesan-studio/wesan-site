@@ -1,0 +1,218 @@
+{
+  "_note": "Games still in development. They are not shown on wesan.co. When one ships, move its entry back into collections.products in en.json.",
+  "products": [
+    {
+      "slug": "parcel-sorter",
+      "division": "studio",
+      "name": "Parcel Sorter",
+      "status": "IN DEVELOPMENT",
+      "meta": "iPhone · Android · Puzzle",
+      "url": "-",
+      "tags": [
+        {
+          "label": "PARCEL SORTER · WESAN STUDIO",
+          "variant": "accent"
+        },
+        {
+          "label": "IN DEVELOPMENT"
+        }
+      ],
+      "title": "Every parcel,\nthe right truck.",
+      "lede": "A one-finger sorting puzzle: route parcels to the right trucks before the waiting area fills up.",
+      "body": [
+        {
+          "kind": "p",
+          "text": "Parcel Sorter is a logistics puzzle about small decisions made quickly.",
+          "lead": true
+        },
+        {
+          "kind": "p",
+          "text": "Parcels arrive with a colour and a rule: heavy, fragile or express. Three waiting slots give you room to think, but not much."
+        }
+      ],
+      "features": [
+        {
+          "title": "One finger",
+          "text": "Tap a parcel, tap a truck."
+        },
+        {
+          "title": "Four rules",
+          "text": "Colour, heavy, fragile and express."
+        }
+      ],
+      "facts": [
+        [
+          "Status",
+          "Prototype"
+        ],
+        [
+          "Genre",
+          "Sort puzzle"
+        ],
+        [
+          "Platforms",
+          "iPhone, Android (planned)"
+        ]
+      ],
+      "links": [
+        {
+          "kind": "instagram",
+          "label": "Instagram @wesan.studio",
+          "href": "https://www.instagram.com/wesan.studio"
+        }
+      ],
+      "continue": {
+        "label": "PARCEL SORTER",
+        "links": [
+          {
+            "href": "/studio",
+            "label": "Back to Studio →"
+          }
+        ]
+      },
+      "icon": "/products/parcel-sorter.png"
+    },
+    {
+      "slug": "echo-chase",
+      "division": "studio",
+      "name": "Echo Chase",
+      "status": "IN DEVELOPMENT",
+      "meta": "iPhone · Android · Arcade",
+      "url": "-",
+      "tags": [
+        {
+          "label": "ECHO CHASE · WESAN STUDIO",
+          "variant": "accent"
+        },
+        {
+          "label": "IN DEVELOPMENT"
+        }
+      ],
+      "title": "Catch the real echo\nbefore it gets away.",
+      "lede": "Short arcade rounds in cosy rooms: tap and swipe to catch characters as they pop out of hiding, and chain combos.",
+      "body": [
+        {
+          "kind": "p",
+          "text": "Echo Chase is built for rounds under a minute. Characters hide around a cosy room and pop out for a moment; catch the real one, skip the decoys.",
+          "lead": true
+        }
+      ],
+      "features": [
+        {
+          "title": "Quick rounds",
+          "text": "A 45 second rush mode."
+        },
+        {
+          "title": "Tap and swipe",
+          "text": "Catch with a tap, chain with a swipe, avoid the decoys."
+        }
+      ],
+      "facts": [
+        [
+          "Status",
+          "Prototype"
+        ],
+        [
+          "Genre",
+          "Casual arcade"
+        ],
+        [
+          "Platforms",
+          "iPhone, Android (planned)"
+        ]
+      ],
+      "links": [
+        {
+          "kind": "instagram",
+          "label": "Instagram @wesan.studio",
+          "href": "https://www.instagram.com/wesan.studio"
+        }
+      ],
+      "continue": {
+        "label": "ECHO CHASE",
+        "links": [
+          {
+            "href": "/studio",
+            "label": "Back to Studio →"
+          }
+        ]
+      },
+      "icon": "/products/echo-chase.png"
+    },
+    {
+      "slug": "luma-worlds",
+      "division": "studio",
+      "name": "Luma Worlds",
+      "status": "IN DEVELOPMENT",
+      "meta": "iPhone · Android · Puzzle",
+      "url": "-",
+      "tags": [
+        {
+          "label": "LUMA WORLDS · WESAN STUDIO",
+          "variant": "accent"
+        },
+        {
+          "label": "IN DEVELOPMENT"
+        }
+      ],
+      "title": "Match light.\nRestore a world.",
+      "lede": "A match-3 puzzle played with glass, crystals, stars and drops of light, where every level you clear brings a small world back to life.",
+      "body": [
+        {
+          "kind": "p",
+          "text": "Luma Worlds is a match-3 puzzle with a restore loop and a daily challenge.",
+          "lead": true
+        },
+        {
+          "kind": "p",
+          "text": "Clear a level and part of the world around the board comes back: a garden, a lantern, a bridge. It is built to be played with one hand, in a few minutes."
+        }
+      ],
+      "features": [
+        {
+          "title": "Light, not sweets",
+          "text": "Pieces are glass, crystal, star, leaf and drop."
+        },
+        {
+          "title": "Restore",
+          "text": "Levels rebuild a small world, one piece at a time."
+        },
+        {
+          "title": "Daily challenge",
+          "text": "One new board every day."
+        }
+      ],
+      "facts": [
+        [
+          "Status",
+          "Prototype"
+        ],
+        [
+          "Genre",
+          "Match-3 puzzle"
+        ],
+        [
+          "Platforms",
+          "iPhone, Android (planned)"
+        ]
+      ],
+      "links": [
+        {
+          "kind": "instagram",
+          "label": "Instagram @wesan.studio",
+          "href": "https://www.instagram.com/wesan.studio"
+        }
+      ],
+      "continue": {
+        "label": "LUMA WORLDS",
+        "links": [
+          {
+            "href": "/studio",
+            "label": "Back to Studio →"
+          }
+        ]
+      },
+      "icon": "/products/luma-worlds.png"
+    }
+  ]
+}

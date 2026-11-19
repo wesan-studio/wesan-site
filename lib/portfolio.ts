@@ -7,9 +7,7 @@ import { getContent, productDivision, type ProductLink, type ProductPage } from 
 const ACCENT: Record<string, string> = {
   meltir: '#0593c6',
   'levios-ai': '#2b4bff',
-  levios: '#2b4bff',
   dante: '#fa403f',
-  friday: '#4d9375',
   'empire-inc': '#22c55e',
   'block-forge': '#7b9fee',
 };

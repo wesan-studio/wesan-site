@@ -19,7 +19,7 @@ const SEARCH_INDEX: SearchEntry[] = [
   { k: 'mission', l: 'Mission', t: ['century', 'why', 'commitments', 'patient capital'], section: 'COMPANY' },
   { k: 'now', l: 'Now', t: ['this month', 'monthly', 'founder note'], section: 'COMPANY' },
   { k: 'divisions', l: 'Divisions · index', t: ['three rooms', 'overview'], section: 'DIVISIONS' },
-  { k: 'software', l: 'Software', t: ['friday', 'dante', 'notch', 'apps', 'developer'], section: 'DIVISIONS' },
+  { k: 'software', l: 'Software', t: ['meltir', 'levios', 'dante', 'wesanjs', 'apps', 'commerce'], section: 'DIVISIONS' },
   { k: 'studio', l: 'Studio', t: ['games', 'empire inc', 'block forge', 'live'], section: 'DIVISIONS' },
   // Industries is offline; restore this entry when the page is published again.
   // { k: 'industries', l: 'Industries', t: ['aerospace', 'defense', 'heavy', 'planned'], section: 'DIVISIONS' },
