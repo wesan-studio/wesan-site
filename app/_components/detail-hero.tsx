@@ -18,12 +18,14 @@ interface DetailHeroProps {
   figure?: { scene: Scene; seed?: number };
   /** The product's own screens; shown in place of the figure when there are any. */
   screens?: { src: string; alt: string; width: number; height: number }[];
+  /** Desktop captures, shown wide above the phones. */
+  desktop?: { src: string; alt: string; width: number; height: number }[];
   /** Product icon shown beside the meta line. */
   mark?: ReactNode;
   children?: ReactNode;
 }
 
-export function DetailHero({ back, title, meta, lede, figure, screens, mark, children }: DetailHeroProps) {
+export function DetailHero({ back, title, meta, lede, figure, screens, desktop, mark, children }: DetailHeroProps) {
   return (
     <header className="detail">
       <div className="read-col">
@@ -40,6 +42,16 @@ export function DetailHero({ back, title, meta, lede, figure, screens, mark, chi
         {lede && <p className="detail-lede">{lede}</p>}
         {children && <div className="detail-actions">{children}</div>}
       </div>
+      {desktop && desktop.length > 0 && (
+        <ul className="detail-desktop" aria-label="Desktop screens">
+          {desktop.map((s, i) => (
+            <li key={s.src}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={s.src} alt={s.alt} width={s.width} height={s.height} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+            </li>
+          ))}
+        </ul>
+      )}
       {screens && screens.length > 0 ? (
         <ul className="detail-screens" aria-label="Screens">
           {screens.map((s, i) => (

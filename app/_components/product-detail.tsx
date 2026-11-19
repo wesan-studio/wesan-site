@@ -4,8 +4,12 @@ import { DetailHero, sentence } from './detail-hero';
 import { PRODUCT_SCENE } from './dither-shader';
 import { renderBlock } from './blocks';
 import { Icon } from './icons';
+import { WesanjsArchitecture } from './wesanjs-architecture';
 import type { ProductLink, ProductPage } from '@/lib/content';
-import { screensFor } from '@/lib/portfolio';
+import { desktopFor, screensFor } from '@/lib/portfolio';
+
+/* A product whose idea is a system rather than a screen gets a drawn explainer in place of the figure. */
+const EXPLAINER: Record<string, React.ReactNode> = { wesanjs: <WesanjsArchitecture /> };
 
 const LINK_ICON: Partial<Record<ProductLink['kind'], 'instagram' | 'ext'>> = { instagram: 'instagram' };
 
@@ -31,8 +35,9 @@ export function ProductDetail({ p, back }: { p: ProductPage; back: { href: strin
         meta={meta}
         title={p.title}
         lede={p.lede}
-        figure={{ scene: PRODUCT_SCENE[p.slug] ?? 'orbit', seed: p.slug.length }}
+        figure={EXPLAINER[p.slug] ? undefined : { scene: PRODUCT_SCENE[p.slug] ?? 'orbit', seed: p.slug.length }}
         screens={screensFor(p.slug)}
+        desktop={desktopFor(p.slug)}
         mark={p.icon ? <Image unoptimized src={p.icon} alt="" width={64} height={64} className="p-mark" /> : undefined}
       >
         {actions.length > 0 && actions.map((l, i) => (
@@ -41,6 +46,8 @@ export function ProductDetail({ p, back }: { p: ProductPage; back: { href: strin
           </a>
         ))}
       </DetailHero>
+
+      {EXPLAINER[p.slug]}
 
       <div className="product-layout">
         <article className="read product-main">

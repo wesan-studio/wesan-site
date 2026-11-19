@@ -1306,3 +1306,70 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 60; pointer-event
 .detail-screens li { flex: 1 0 0; min-width: 200px; max-width: 300px; margin: 0; scroll-snap-align: start; }
 .detail-screens img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--rule); background: var(--paper-2); }
 @media (max-width: 760px) { .detail-screens { padding: 0 24px 12px; margin-top: 40px; } .detail-screens li { min-width: 62vw; } }
+
+/* Wide desktop captures above a product's phones: one large, one beside it, both on the frame. */
+.detail-desktop { list-style: none; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: end; gap: 16px; max-width: var(--frame); margin: 56px auto 0; padding: 0 var(--gutter); box-sizing: content-box; }
+.detail-desktop li { margin: 0; }
+.detail-desktop img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--rule); background: var(--paper-2); box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.6); }
+.detail-desktop + .detail-screens { margin-top: 20px; }
+@media (max-width: 760px) { .detail-desktop { grid-template-columns: 1fr; padding: 0 24px; margin-top: 40px; } .detail-desktop li + li { display: none; } }
+
+/* ── wesanjs explainer: four layers, the links between them, and one photo moving through ── */
+.arch { padding: 72px var(--gutter) 24px; }
+.arch-inner { max-width: var(--frame); margin: 0 auto; }
+.arch-head { display: grid; gap: 14px; max-width: 62ch; margin-bottom: 36px; }
+.arch-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+
+.arch-stack { list-style: none; display: grid; gap: 28px; margin: 0; padding: 0; }
+.arch-layer { position: relative; margin: 0; padding: 18px 20px 20px; border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--paper-3); }
+.arch-layer.is-levios { --p: #2b4bff; border-color: color-mix(in srgb, var(--p) 45%, var(--rule)); background: radial-gradient(90% 140% at 0% 0%, color-mix(in srgb, var(--p) 14%, transparent), transparent 70%), var(--paper-3); }
+.arch-layer:last-child { background: var(--paper-2); border-style: dashed; }
+.arch-layer-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 14px; }
+.arch-layer-head h3 { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--ink); }
+.arch-layer.is-levios .arch-layer-head h3 { color: color-mix(in srgb, var(--p) 70%, var(--ink)); }
+.arch-layer-head p { font-size: 14px; color: var(--ink-3); }
+.arch-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+.arch-chips li { display: grid; gap: 2px; margin: 0; padding: 9px 12px; border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper); min-width: 0; }
+.arch-chips li.is-next { border-style: dashed; background: transparent; }
+.arch-chip-name { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+.arch-chips li.is-next .arch-chip-name { color: var(--ink-3); font-weight: 500; }
+.arch-chip-note { font-size: 12px; color: var(--ink-4); }
+
+/* Between two layers, a short wire with a pulse running down it: requests travel from the face to the ground. */
+.arch-link { position: absolute; left: 50%; bottom: -29px; width: 1px; height: 28px; background: var(--rule-strong); overflow: hidden; }
+.arch-link::after { content: ''; position: absolute; left: -2px; top: 0; width: 5px; height: 10px; border-radius: 3px; background: var(--ink); opacity: 0; }
+
+.arch-path { position: sticky; top: 96px; padding: 20px 20px 22px; border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--paper-3); overflow: hidden; }
+.arch-path h3 { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--ink); margin-bottom: 16px; }
+.arch-path ol { position: relative; list-style: none; display: grid; gap: 4px; margin: 0; padding: 0; }
+.arch-path ol::before { content: ''; position: absolute; left: 7px; top: 12px; bottom: 12px; width: 1px; background: var(--rule-strong); }
+.arch-path li { position: relative; display: grid; grid-template-columns: 15px minmax(0, 1fr); column-gap: 14px; margin: 0; padding: 8px 8px 8px 0; border-radius: var(--r); }
+.arch-dot { grid-row: span 2; position: relative; z-index: 1; width: 15px; height: 15px; margin-top: 2px; border-radius: 50%; border: 1px solid var(--rule-strong); background: var(--paper-3); }
+.arch-step { font-size: 14.5px; font-weight: 500; color: var(--ink-2); }
+.arch-where { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-4); }
+.arch-progress { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--ink); transform-origin: left; transform: scaleX(0); }
+
+.arch-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 28px 0 0; border-top: 1px solid var(--rule); }
+.arch-facts > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; padding: 18px 20px 0 0; }
+.arch-facts dt { font-size: 13.5px; color: var(--ink-3); }
+.arch-facts dd { margin: 0; font-family: var(--font-display); font-weight: 650; font-size: 36px; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--ink); }
+
+/* Motion: the pulses run in layer order, the path lights one step at a time over twelve seconds. */
+@media (prefers-reduced-motion: no-preference) {
+  .arch-link::after { animation: arch-flow 2.4s var(--ease) infinite; animation-delay: calc(var(--i) * 0.6s); }
+  .arch-path li { animation: arch-step 12s linear infinite; animation-delay: calc(var(--i) * 2s - 0.2s); }
+  .arch-path li .arch-dot { animation: arch-dot 12s linear infinite; animation-delay: calc(var(--i) * 2s - 0.2s); }
+  .arch-progress { animation: arch-progress 12s linear infinite; }
+}
+@keyframes arch-flow { 0% { transform: translateY(-12px); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(30px); opacity: 0; } }
+@keyframes arch-step { 0%, 15% { background: var(--accent-soft); } 17%, 100% { background: transparent; } }
+@keyframes arch-dot { 0%, 15% { background: var(--ink); border-color: var(--ink); box-shadow: 0 0 0 4px var(--accent-soft); } 17%, 100% { background: var(--paper-3); border-color: var(--rule-strong); box-shadow: none; } }
+@keyframes arch-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (max-width: 900px) {
+  .arch-grid { grid-template-columns: 1fr; }
+  .arch-path { position: static; }
+  .arch-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .arch-facts > div { padding-bottom: 12px; }
+}
+@media (max-width: 760px) { .arch { padding: 48px 24px 16px; } .arch-facts dd { font-size: 30px; } }

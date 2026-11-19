@@ -8,7 +8,7 @@ import { usePathname } from 'next/navigation';
 
 const REVEAL = [
   'main h2.h-1', '.statement', '.founder-quote', '.focus-card', '.p-row', '.game-tile', '.goals li', '.division-link',
-  '.news-card', '.card', '.div-split', '.detail-figure', '.contact-form',
+  '.news-card', '.card', '.div-split', '.detail-figure', '.contact-form', '.arch-layer', '.arch-path', '.arch-facts',
 ].join(', ');
 
 const EASE = 'power3.out';

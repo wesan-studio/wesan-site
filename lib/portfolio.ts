@@ -23,6 +23,13 @@ export interface Screen { src: string; alt: string }
 /* Real screens from each product's own build or store listing, phone-shaped, in the order a
    first-time visitor meets them. A product without one keeps its dither figure. */
 const SCREENS: Record<string, Screen[]> = {
+  meltir: [
+    { src: '/screens/meltir-1.webp', alt: 'The Meltir drawer with the bot team: Team Lead, Concierge, Release, Developer, Reviewer, QA and Designer' },
+    { src: '/screens/meltir-2.webp', alt: 'A Reviewer bot asking to approve and merge a pull request, with Deny and Allow buttons' },
+    { src: '/screens/meltir-3.webp', alt: 'Tasks for today, tomorrow and later, with a new task being typed' },
+    { src: '/screens/meltir-4.webp', alt: 'An interview report: what to say better, language notes and the conversation' },
+    { src: '/screens/meltir-5.webp', alt: 'Meltir widgets on the iPhone home screen: talk, today’s events and tasks' },
+  ],
   'levios-ai': [
     { src: '/screens/levios-ai-1.webp', alt: 'Adding a product photo of a sofa in Levios AI' },
     { src: '/screens/levios-ai-2.webp', alt: 'The scene set: previews of the sofa in workshop and home scenes' },
@@ -61,6 +68,18 @@ const SCREEN_HEIGHT: Record<string, number> = { 'block-forge': 960, bidbunch: 96
 /** A product's screens with their stored size, for its own page. */
 export const screensFor = (slug: string): (Screen & { width: number; height: number })[] =>
   (SCREENS[slug] ?? []).map((s) => ({ ...s, width: 540, height: SCREEN_HEIGHT[slug] ?? 1174 }));
+
+/* Desktop captures, stored 1600 x 1013, shown wide above the phones. */
+const DESKTOP: Record<string, Screen[]> = {
+  meltir: [
+    { src: '/screens/meltir-desktop-1.webp', alt: 'Meltir on the Mac: a failed command in the terminal and Claude, in the next pane, finding the cause' },
+    { src: '/screens/meltir-desktop-2.webp', alt: 'Two terminal panes side by side, tests on the left and a coding agent on the right' },
+  ],
+};
+
+/** A product's desktop screens with their stored size. */
+export const desktopFor = (slug: string): (Screen & { width: number; height: number })[] =>
+  (DESKTOP[slug] ?? []).map((s) => ({ ...s, width: 1600, height: 1013 }));
 
 export type Status = 'live' | 'soon' | 'building';
 
