@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { DetailHero, sentence } from './detail-hero';
 import { PRODUCT_SCENE } from './dither-shader';
@@ -30,6 +31,7 @@ export function ProductDetail({ p, back }: { p: ProductPage; back: { href: strin
         title={p.title}
         lede={p.lede}
         figure={{ scene: PRODUCT_SCENE[p.slug] ?? 'orbit', seed: p.slug.length }}
+        mark={p.icon ? <Image unoptimized src={p.icon} alt="" width={64} height={64} className="p-mark" /> : undefined}
       >
         {actions.length > 0 && actions.map((l, i) => (
           <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={`btn${i === 0 ? ' solid' : ''}`}>

@@ -68,8 +68,14 @@ export function CommandPalette() {
         setOpen(false);
       }
     };
+    // The nav's search button opens the palette without a keyboard.
+    const onOpen = () => { setOpen(true); setSel(0); };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('wesan:search', onOpen);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('wesan:search', onOpen);
+    };
   }, [open]);
 
   useEffect(() => {

@@ -16,14 +16,17 @@ interface DetailHeroProps {
   lede?: ReactNode;
   /** Optional picture under the header; text never sits on top of it. */
   figure?: { scene: Scene; seed?: number };
+  /** Product icon shown beside the meta line. */
+  mark?: ReactNode;
   children?: ReactNode;
 }
 
-export function DetailHero({ back, title, meta, lede, figure, children }: DetailHeroProps) {
+export function DetailHero({ back, title, meta, lede, figure, mark, children }: DetailHeroProps) {
   return (
     <header className="detail">
       <div className="read-col">
         {back && <Link href={back.href} className="back-link">{back.label}</Link>}
+        {mark && <div className="detail-mark">{mark}</div>}
         {meta && meta.length > 0 && (
           <p className="detail-meta">
             {meta.map((m, i) => (

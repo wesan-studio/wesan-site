@@ -1,123 +1,80 @@
-import Link from 'next/link';
-import { Photo, SectionHead } from '../_components/lib';
 import { sentence } from '../_components/detail-hero';
-import { getContent, type Tone } from '@/lib/content';
+import { Principles, ProductRow } from '../_components/portfolio';
+import { getContent } from '@/lib/content';
+import { getPortfolio } from '@/lib/portfolio';
 
 export const metadata = {
   title: 'Software',
-  description: 'Meltir and Levios AI in focus, with Friday, Dante, Notch and wesanjs in development.',
+  description: 'Meltir and Levios AI in focus, with Dante, Friday, Notch and wesanjs in development.',
 };
 
-interface Product { slug?: string; name: string; version: string; url: string; tagline: string; meta: string; desc: string; status: string; img?: string; focus?: boolean }
-
 interface SoftwareContent {
-  hero: { tags: { label: string; variant: string }[]; fig: string; title: string; photo: { tone: Tone; ratio: string; caption: string; label: string } };
+  hero: { title: string };
   manifesto: string;
-  productsHead: { num: string; label: string; title: string };
-  products: Product[];
-  releaseLogHead: { num: string; label: string };
+  productsHead: { title: string };
+  releaseLogHead: { label: string };
   releases: [string, string, string, string, string, string][];
-  principlesHead: { num: string; label: string; title: string };
+  principlesHead: { title: string };
   principles: [string, string][];
-  footerStamp: { eyebrow: string; line: string };
-}
-
-function ProductCard({ p }: { p: Product }) {
-  const version = p.version.toLowerCase() === p.status.toLowerCase() ? '' : ` · ${p.version}`;
-  return (
-    <Link href={`/software/${(p.slug ?? p.name.toLowerCase())}`} className="card product-card">
-      <div className="product-head">
-        <div>
-          <h3 className="card-title" style={{ marginBottom: 0 }}>
-            {p.name}{p.focus && <span className="tag accent" style={{ marginLeft: '10px', verticalAlign: 'middle' }}>In focus</span>}
-          </h3>
-          <div className="product-sub">{p.tagline}</div>
-        </div>
-      </div>
-      <p className="product-desc">{p.desc}</p>
-      <div className="product-foot">
-        <span>{sentence(p.status)}{version}</span>
-        <span aria-hidden="true">→</span>
-      </div>
-    </Link>
-  );
 }
 
 export default async function SoftwarePage() {
-  const c = ((await getContent()).pages.software as unknown) as SoftwareContent;
+  const c = (await getContent()).pages.software as unknown as SoftwareContent;
+  const products = (await getPortfolio()).filter((p) => p.division === 'software');
 
   return (
     <>
-      <section className="page-head">
+      <section className="division-head">
         <div className="container">
-          <h1 className="h-display" style={{ maxWidth: '20ch' }}>{c.hero.title}</h1>
-        </div>
-      </section>
-      <div className="page-figure">
-        <Photo tone={c.hero.photo.tone} ratio="3/1" gain={0.7} />
-      </div>
-
-
-      <section className="section">
-        <div className="container">
-          <p className="serif" style={{ fontSize: '32px', lineHeight: 1.4, letterSpacing: '-0.012em', maxWidth: '36ch' }}>{c.manifesto}</p>
+          <h1 className="h-display">{c.hero.title}</h1>
+          <p className="lead">{c.manifesto}</p>
         </div>
       </section>
 
-      <section className="section" style={{ background: 'var(--paper-2)' }}>
+      <section className="section" style={{ paddingTop: 40 }}>
         <div className="container">
-          <SectionHead num={c.productsHead.num} label={c.productsHead.label} title={c.productsHead.title} />
-          <div className="row row-3">
-            {c.products.map((p) => <ProductCard key={p.name} p={p} />)}
-          </div>
+          <h2 className="h-1 mb-8">{c.productsHead.title}</h2>
+          <ul className="p-list">
+            {products.map((p) => <ProductRow key={p.slug} item={p} />)}
+          </ul>
         </div>
       </section>
 
-      <section className="section" style={{ background: 'var(--paper-2)', color: 'var(--ink-5)' }}>
+      <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">
-          <h2 className="h-1 mb-8">{sentence(c.releaseLogHead.label)}</h2>
-          <table className="data-table on-dark">
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Product</th>
-                <th>Release</th>
-                <th>Notes</th>
-                <th className="right">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {c.releases.map((row, i) => (
-                <tr key={i}>
-                  <td>{row[0]}</td>
-                  <td>{row[1]}</td>
-                  <td>{row[2]}</td>
-                  <td className="muted">{row[3]}</td>
-                  <td className="right" style={{ color: row[5] }}>{row[4]}</td>
+          <h2 className="h-2 mb-6">{sentence(c.releaseLogHead.label)}</h2>
+          <div style={{ overflowX: 'auto' }}>
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Product</th>
+                  <th>Release</th>
+                  <th>Notes</th>
+                  <th className="right">Status</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <SectionHead num={c.principlesHead.num} label={c.principlesHead.label} title={c.principlesHead.title} />
-          <div className="row row-3 mt-8">
-            {c.principles.map(([h, b]) => (
-              <div key={h} className="card">
-                <h3 className="card-title">{sentence(h)}</h3>
-                <p style={{ fontSize: '14.5px', color: 'var(--ink-2)', lineHeight: 1.6 }}>{b}</p>
-              </div>
-            ))}
+              </thead>
+              <tbody>
+                {c.releases.map((row, i) => (
+                  <tr key={i}>
+                    <td className="mono">{row[0]}</td>
+                    <td>{row[1]}</td>
+                    <td>{row[2]}</td>
+                    <td className="muted">{row[3]}</td>
+                    <td className="right">{row[4]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
 
-      <section className="section" style={{ textAlign: 'center', background: 'var(--paper-2)' }}>
-        <span className="eyebrow">{c.footerStamp.eyebrow}</span>
-        <p style={{ fontSize: '14px', color: 'var(--ink-3)', marginTop: '8px' }}>{c.footerStamp.line}</p>
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <h2 className="h-2 mb-6">{c.principlesHead.title}</h2>
+          <Principles items={c.principles} />
+        </div>
       </section>
     </>
   );

@@ -57,6 +57,11 @@ export function Nav() {
               </div>
             ))}
           </nav>
+          <div className="nav-actions">
+            <button type="button" className="nav-search" onClick={() => window.dispatchEvent(new Event('wesan:search'))}>
+              <Icon name="search" size={14} /> {nav.search} <kbd>⌘K</kbd>
+            </button>
+          </div>
           <button
             className="nav-burger"
             onClick={() => setMobileOpen((o) => !o)}

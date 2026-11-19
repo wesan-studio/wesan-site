@@ -163,6 +163,10 @@
             "label": "Block Forge"
           },
           {
+            "href": "/studio/bidbunch",
+            "label": "BidBunch"
+          },
+          {
             "href": "/studio/okey-101-arena",
             "label": "Okey 101 Arena"
           }
@@ -341,7 +345,7 @@
           "arr": "02 / LIVE →",
           "label": "DIVISION 02",
           "title": "Studio",
-          "desc": "Empire Inc. and Block Forge are live on the App Store and Google Play. Okey 101 Arena, Backgammon Arena and BidBunch are next.",
+          "desc": "Empire Inc. and Block Forge are live on the App Store and Google Play, BidBunch on the App Store and the web. Okey 101 Arena and Backgammon Arena are next.",
           "icons": [
             "/products/empire-inc.jpg",
             "/products/block-forge.jpg",
@@ -525,7 +529,7 @@
           },
           {
             "label": "STUDIO",
-            "body": "Two games live: Empire Inc. and Block Forge. Okey 101 Arena, Backgammon Arena and BidBunch are on their way to the stores."
+            "body": "Three games live: Empire Inc., Block Forge and BidBunch. Okey 101 Arena and Backgammon Arena are on their way to the stores."
           }
         ]
       },
@@ -843,7 +847,7 @@
           "spine": "02 / STUDIO",
           "title": "Studio",
           "statusTag": {
-            "label": "2 GAMES LIVE",
+            "label": "3 GAMES LIVE",
             "variant": "status-on"
           },
           "desc": "Mobile games: tycoon, puzzle and Turkish board games. Each game stands on its own name; the studio shares the engineering and the standard.",
@@ -855,8 +859,8 @@
             "<strong>BidBunch</strong> - live card auction"
           ],
           "meta": [
-            "2 LIVE",
-            "3 COMING",
+            "3 LIVE",
+            "2 COMING",
             "iOS · ANDROID"
           ],
           "stage": {
@@ -1139,7 +1143,7 @@
         ],
         [
           "STATUS",
-          "2 GAMES LIVE"
+          "3 GAMES LIVE"
         ],
         [
           "PLATFORM",
@@ -1150,7 +1154,7 @@
           "LONDON"
         ]
       ],
-      "manifesto": "Wesan Studio makes mobile games. Empire Inc. and Block Forge are live on the App Store and Google Play; Okey 101 Arena, Backgammon Arena and BidBunch are on their way to the stores. Each one is built to be played for a few minutes a day, for years.",
+      "manifesto": "Wesan Studio makes mobile games. Empire Inc. and Block Forge are live on the App Store and Google Play, and BidBunch is live on the App Store and the web; Okey 101 Arena and Backgammon Arena are on their way to the stores. Each one is built to be played for a few minutes a day, for years.",
       "projectsHead": {
         "num": "02",
         "label": "STUDIO · GAMES",
@@ -1177,7 +1181,7 @@
       ],
       "footerStamp": {
         "eyebrow": "STUDIO IS A WESAN DIVISION",
-        "line": "Two games live · three on the way · Instagram @wesan.studio"
+        "line": "Three games live · more on the way · Instagram @wesan.studio"
       },
       "inBuildHead": {
         "num": "03",
@@ -2149,11 +2153,11 @@
         },
         {
           "len": "ONE PARAGRAPH",
-          "body": "Wesan is a founder-led software company based in London, started in 2026 by Can Akyuz. Its focus is two products: Meltir, an AI workspace that brings calendar, email, tasks and notes into one assistant, and Levios AI, which turns small-business photos into ready-to-share social content. Wesan also develops Dante, Friday and wesanjs, and its Studio has two mobile games live, Empire Inc. and Block Forge, with Okey 101 Arena, Backgammon Arena and BidBunch on the way."
+          "body": "Wesan is a founder-led software company based in London, started in 2026 by Can Akyuz. Its focus is two products: Meltir, an AI workspace that brings calendar, email, tasks and notes into one assistant, and Levios AI, which turns small-business photos into ready-to-share social content. Wesan also develops Dante, Friday and wesanjs, and its Studio has three mobile games live, Empire Inc., Block Forge and BidBunch, with Okey 101 Arena and Backgammon Arena on the way."
         },
         {
           "len": "TWO PARAGRAPHS",
-          "body": "Wesan is a founder-led software company based in London, started in 2026 by Can Akyuz. Its focus is two products: Meltir, an AI workspace that brings calendar, email, tasks and notes into one assistant, and Levios AI, which turns small-business photos into ready-to-share social content. Wesan also develops Dante, Friday and wesanjs, and its Studio has two mobile games live, Empire Inc. and Block Forge, with Okey 101 Arena, Backgammon Arena and BidBunch on the way.\n\nWesan is founder-funded and is being incorporated in England. It builds for a long horizon: every April from 2027 it will publish a field report with its revenue, costs, headcount and runway."
+          "body": "Wesan is a founder-led software company based in London, started in 2026 by Can Akyuz. Its focus is two products: Meltir, an AI workspace that brings calendar, email, tasks and notes into one assistant, and Levios AI, which turns small-business photos into ready-to-share social content. Wesan also develops Dante, Friday and wesanjs, and its Studio has three mobile games live, Empire Inc., Block Forge and BidBunch, with Okey 101 Arena and Backgammon Arena on the way.\n\nWesan is founder-funded and is being incorporated in England. It builds for a long horizon: every April from 2027 it will publish a field report with its revenue, costs, headcount and runway."
         }
       ],
       "factsEyebrow": "FAST FACTS",
@@ -2920,7 +2924,8 @@
             "label": "Instagram @wesanco",
             "href": "https://www.instagram.com/wesanco"
           }
-        ]
+        ],
+        "icon": "/products/meltir.png"
       },
       {
         "slug": "levios-ai",
@@ -3054,7 +3059,8 @@
             "label": "Instagram @levios.co",
             "href": "https://www.instagram.com/levios.co"
           }
-        ]
+        ],
+        "icon": "/products/levios-ai.png"
       },
       {
         "slug": "wesanjs",
@@ -3392,7 +3398,8 @@
             "label": "Instagram @danteapp.co",
             "href": "https://www.instagram.com/danteapp.co"
           }
-        ]
+        ],
+        "icon": "/products/dante-logo.png"
       },
       {
         "slug": "notch",
@@ -3476,7 +3483,8 @@
             "No streak pressure, no notifications"
           ]
         ],
-        "links": []
+        "links": [],
+        "icon": "/products/notch.png"
       },
       {
         "slug": "levios",
@@ -4006,8 +4014,8 @@
         "slug": "bidbunch",
         "division": "studio",
         "name": "BidBunch",
-        "status": "COMING SOON",
-        "meta": "iPhone · Android · Web · Party game",
+        "status": "LIVE",
+        "meta": "iPhone · Web · Party game",
         "url": "-",
         "tags": [
           {
@@ -4015,7 +4023,7 @@
             "variant": "accent"
           },
           {
-            "label": "COMING SOON"
+            "label": "LIVE"
           }
         ],
         "title": "Same budget.\nHidden power.",
@@ -4064,7 +4072,7 @@
         "facts": [
           [
             "Status",
-            "Store testing"
+            "Live on the App Store and the web; Android coming"
           ],
           [
             "Genre",
@@ -4072,7 +4080,7 @@
           ],
           [
             "Platforms",
-            "iPhone, Android, web"
+            "iPhone, web, Android (coming)"
           ],
           [
             "Price",
@@ -4080,6 +4088,16 @@
           ]
         ],
         "links": [
+          {
+            "kind": "appstore",
+            "label": "App Store",
+            "href": "https://apps.apple.com/us/app/bidbunch/id6816298161"
+          },
+          {
+            "kind": "web",
+            "label": "app.bidbunch.com",
+            "href": "https://app.bidbunch.com"
+          },
           {
             "kind": "instagram",
             "label": "Instagram @wesan.studio",
@@ -4165,7 +4183,8 @@
               "label": "Back to Studio →"
             }
           ]
-        }
+        },
+        "icon": "/products/parcel-sorter.png"
       },
       {
         "slug": "echo-chase",
@@ -4231,7 +4250,83 @@
               "label": "Back to Studio →"
             }
           ]
-        }
+        },
+        "icon": "/products/echo-chase.png"
+      },
+      {
+        "slug": "luma-worlds",
+        "division": "studio",
+        "name": "Luma Worlds",
+        "status": "IN DEVELOPMENT",
+        "meta": "iPhone · Android · Puzzle",
+        "url": "-",
+        "tags": [
+          {
+            "label": "LUMA WORLDS · WESAN STUDIO",
+            "variant": "accent"
+          },
+          {
+            "label": "IN DEVELOPMENT"
+          }
+        ],
+        "title": "Match light.\nRestore a world.",
+        "lede": "A match-3 puzzle played with glass, crystals, stars and drops of light, where every level you clear brings a small world back to life.",
+        "body": [
+          {
+            "kind": "p",
+            "text": "Luma Worlds is a match-3 puzzle with a restore loop and a daily challenge.",
+            "lead": true
+          },
+          {
+            "kind": "p",
+            "text": "Clear a level and part of the world around the board comes back: a garden, a lantern, a bridge. It is built to be played with one hand, in a few minutes."
+          }
+        ],
+        "features": [
+          {
+            "title": "Light, not sweets",
+            "text": "Pieces are glass, crystal, star, leaf and drop."
+          },
+          {
+            "title": "Restore",
+            "text": "Levels rebuild a small world, one piece at a time."
+          },
+          {
+            "title": "Daily challenge",
+            "text": "One new board every day."
+          }
+        ],
+        "facts": [
+          [
+            "Status",
+            "Prototype"
+          ],
+          [
+            "Genre",
+            "Match-3 puzzle"
+          ],
+          [
+            "Platforms",
+            "iPhone, Android (planned)"
+          ]
+        ],
+        "links": [
+          {
+            "kind": "instagram",
+            "label": "Instagram @wesan.studio",
+            "href": "https://www.instagram.com/wesan.studio"
+          }
+        ],
+        "continue": {
+          "label": "LUMA WORLDS",
+          "links": [
+            {
+              "href": "/studio",
+              "label": "Back to Studio →"
+            }
+          ]
+        },
+        "icon": "/products/luma-worlds.png"
       }
     ]
   }
