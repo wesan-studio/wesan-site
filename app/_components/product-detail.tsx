@@ -5,6 +5,7 @@ import { PRODUCT_SCENE } from './dither-shader';
 import { renderBlock } from './blocks';
 import { Icon } from './icons';
 import type { ProductLink, ProductPage } from '@/lib/content';
+import { screensFor } from '@/lib/portfolio';
 
 const LINK_ICON: Partial<Record<ProductLink['kind'], 'instagram' | 'ext'>> = { instagram: 'instagram' };
 
@@ -31,6 +32,7 @@ export function ProductDetail({ p, back }: { p: ProductPage; back: { href: strin
         title={p.title}
         lede={p.lede}
         figure={{ scene: PRODUCT_SCENE[p.slug] ?? 'orbit', seed: p.slug.length }}
+        screens={screensFor(p.slug)}
         mark={p.icon ? <Image unoptimized src={p.icon} alt="" width={64} height={64} className="p-mark" /> : undefined}
       >
         {actions.length > 0 && actions.map((l, i) => (

@@ -20,12 +20,58 @@ const COVER: Record<string, { src: string; alt: string }> = {
   meltir: { src: '/screens/meltir-sky.webp', alt: 'The Meltir shield on its sky blue app tile' },
 };
 
+export interface Screen { src: string; alt: string }
+
+/* Real screens from each product's own build or store listing, phone-shaped, in the order a
+   first-time visitor meets them. A product without one shows its cover or nothing. */
+const SCREENS: Record<string, Screen[]> = {
+  'levios-ai': [
+    { src: '/screens/levios-ai-1.webp', alt: 'Adding a product photo of a sofa in Levios AI' },
+    { src: '/screens/levios-ai-2.webp', alt: 'The scene set: previews of the sofa in workshop and home scenes' },
+    { src: '/screens/levios-ai-3.webp', alt: 'A chat where a sofa photo was sent and a finished post came back' },
+    { src: '/screens/levios-ai-4.webp', alt: 'A finished post with its caption and a Post button' },
+  ],
+  dante: [
+    { src: '/screens/dante-1.webp', alt: 'Dante home with recovery, sleep, strain, steps, calories and water for the day' },
+    { src: '/screens/dante-2.webp', alt: 'A day of training: warm-up, exercises and a Start Workout button' },
+    { src: '/screens/dante-3.webp', alt: 'The worked muscles map for the week, front view' },
+    { src: '/screens/dante-4.webp', alt: 'The run tracker on a 3D city map, ready to start' },
+  ],
+  'empire-inc': [
+    { src: '/screens/empire-inc-1.webp', alt: 'Empire Inc. home with hourly revenue and a portfolio of businesses to upgrade' },
+    { src: '/screens/empire-inc-2.webp', alt: 'A convenience store with its revenue, net profit and an Upgrade button' },
+    { src: '/screens/empire-inc-3.webp', alt: 'The investments screen with portfolio value, markets and holdings' },
+  ],
+  'block-forge': [
+    { src: '/screens/block-forge-1.webp', alt: 'Block Forge home with the Classic, Time and Daily modes' },
+    { src: '/screens/block-forge-2.webp', alt: 'A Block Forge board mid-game, three pieces waiting below' },
+    { src: '/screens/block-forge-3.webp', alt: 'The same board in the Arcade Neon look' },
+    { src: '/screens/block-forge-4.webp', alt: 'A row and a column clearing at once for a combo' },
+  ],
+  bidbunch: [
+    { src: '/screens/bidbunch-1.webp', alt: 'BidBunch home with the pack of the month and a Play button' },
+    { src: '/screens/bidbunch-2.webp', alt: 'Choosing the world to play, Asgard with sixteen cards' },
+    { src: '/screens/bidbunch-3.webp', alt: 'A live auction round with players bidding on the Odin card' },
+    { src: '/screens/bidbunch-4.webp', alt: 'Round results with each player’s collection and total power' },
+  ],
+};
+
+/* Every screen is stored 540 wide; store frames are 9:16, device captures are taller. Knowing the
+   height up front keeps the row from shifting while the pictures load. */
+const SCREEN_HEIGHT: Record<string, number> = { 'block-forge': 960, bidbunch: 960 };
+
+/** A product's screens with their stored size, for the explorer and its own page. */
+export const screensFor = (slug: string): (Screen & { width: number; height: number })[] =>
+  (SCREENS[slug] ?? []).map((s) => ({ ...s, width: 540, height: SCREEN_HEIGHT[slug] ?? 1174 }));
+
 export type Status = 'live' | 'soon' | 'building';
 
 export interface PortfolioItem {
   slug: string;
   name: string;
   line: string;
+  /** One sentence on what it is, from the product page. */
+  lede: string;
   href: string;
   division: 'software' | 'studio';
   status: Status;
@@ -33,6 +79,9 @@ export interface PortfolioItem {
   accent?: string;
   icon?: string;
   cover?: { src: string; alt: string };
+  screens: ReturnType<typeof screensFor>;
+  features: { title: string; text: string }[];
+  facts: [string, string][];
   /** Store and site links, in the order a visitor wants them. */
   links: ProductLink[];
   focus: boolean;
@@ -49,6 +98,7 @@ function toItem(p: ProductPage, focusSlugs: Set<string>): PortfolioItem {
     slug: p.slug,
     name: p.name,
     line: p.meta,
+    lede: p.lede ?? p.title,
     href: `/${division}/${p.slug}`,
     division,
     status,
@@ -56,6 +106,9 @@ function toItem(p: ProductPage, focusSlugs: Set<string>): PortfolioItem {
     accent: ACCENT[p.slug],
     icon: p.icon,
     cover: COVER[p.slug],
+    screens: screensFor(p.slug),
+    features: p.features ?? [],
+    facts: p.facts ?? [],
     links: [...(p.links ?? [])].sort((a, b) => LINK_ORDER.indexOf(a.kind) - LINK_ORDER.indexOf(b.kind)),
     focus: focusSlugs.has(p.slug),
   };

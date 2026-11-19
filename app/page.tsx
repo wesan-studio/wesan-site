@@ -1,48 +1,28 @@
 import Link from 'next/link';
-import type { CSSProperties } from 'react';
 import { NEWS_SCENES } from './_components/dither-shader';
 import { DitherStill } from './_components/dither';
-import Image from 'next/image';
-import { GameShelf, ProductMark, ProductRow, StatusPill, StoreLinks } from './_components/portfolio';
+import { Explorer } from './_components/explorer';
 import { getContent, getNewsBySlugs, getNewsItems } from '@/lib/content';
-import { getPortfolio, type PortfolioItem } from '@/lib/portfolio';
+import { getPortfolio, type Status } from '@/lib/portfolio';
 
-const tint = (item: PortfolioItem) => (item.accent ? ({ '--p': item.accent } as CSSProperties) : undefined);
-
-/** A product in focus: large, on its own colour, with its line and where to get it. */
-function FocusCard({ item, desc }: { item: PortfolioItem; desc?: string }) {
-  return (
-    <article className={`focus-card${item.cover ? ' has-cover' : ''}`} style={tint(item)}>
-      <Link href={item.href} className="focus-link" aria-label={item.name} />
-      <div className="focus-top">
-        <ProductMark item={item} size={52} />
-        <StatusPill item={item} />
-      </div>
-      <div className="focus-body">
-        <h3 className="focus-name">{item.name}</h3>
-        <p className="focus-line">{item.line}</p>
-        {desc && <p className="focus-desc">{desc}</p>}
-      </div>
-      <StoreLinks item={item} />
-      {item.cover && (
-        <div className="focus-cover">
-          <Image unoptimized src={item.cover.src} alt={item.cover.alt} width={540} height={540} />
-        </div>
-      )}
-    </article>
-  );
-}
+const STAGES: { status: Status; label: string }[] = [
+  { status: 'live', label: 'Live in stores' },
+  { status: 'soon', label: 'In review or coming soon' },
+  { status: 'building', label: 'In development' },
+];
 
 export default async function HomePage() {
   const content = await getContent();
   const c = content.pages.home;
-  const software = (content.pages.software as unknown as { products: { slug?: string; name: string; desc: string }[] }).products;
-  const descOf = (slug: string) => software.find((p) => (p.slug ?? p.name.toLowerCase()) === slug)?.desc;
 
+  // Focus products open the software list; the rest keep the live-first order getPortfolio gives.
   const portfolio = await getPortfolio();
-  const focus = portfolio.filter((p) => p.focus);
-  const apps = portfolio.filter((p) => !p.focus && p.division === 'software');
+  const software = portfolio.filter((p) => p.division === 'software').sort((a, b) => Number(b.focus) - Number(a.focus));
   const games = portfolio.filter((p) => p.division === 'studio');
+  const groups = [
+    { name: 'Software', href: '/software', items: software },
+    { name: 'Wesan Studio', href: '/studio', items: games },
+  ];
 
   const featured = await getNewsBySlugs(c.newsroomSlugs);
   // Same scene as the release's own page, so a story keeps its picture everywhere.
@@ -109,29 +89,23 @@ export default async function HomePage() {
 
       <section className="section" id="products" style={{ paddingTop: 0 }}>
         <div className="container">
-          <div className="between mb-8">
+          <div className="portfolio-head">
             <h2 className="h-1">What we build</h2>
-            <Link href="/software" className="text-link">Software →</Link>
+            <p className="lead">{portfolio.length} products across software and mobile games. Pick one to see what it does, how far along it is and where to get it.</p>
           </div>
-          <div className="focus-grid">
-            {focus.map((item) => <FocusCard key={item.slug} item={item} desc={descOf(item.slug)} />)}
-          </div>
-          <ul className="p-list">
-            {apps.map((item) => <ProductRow key={item.slug} item={item} />)}
-          </ul>
-        </div>
-      </section>
-
-      <section className="section games-band">
-        <div className="container">
-          <div className="between mb-8">
-            <div>
-              <h2 className="h-1">Wesan Studio</h2>
-              <p className="lead" style={{ marginTop: 12 }}>Mobile games made to be played a few minutes a day, for years.</p>
+          <dl className="portfolio-stats">
+            {STAGES.map((s) => (
+              <div key={s.status}>
+                <dt>{s.label}</dt>
+                <dd>{portfolio.filter((p) => p.status === s.status).length}</dd>
+              </div>
+            ))}
+            <div className="portfolio-stats-link">
+              <dt>Investors</dt>
+              <dd><Link href="/investors" className="text-link">How we are funded →</Link></dd>
             </div>
-            <Link href="/studio" className="text-link">Studio →</Link>
-          </div>
-          <GameShelf items={games} />
+          </dl>
+          <Explorer groups={groups} initial={software[0]?.slug ?? games[0].slug} />
         </div>
       </section>
 

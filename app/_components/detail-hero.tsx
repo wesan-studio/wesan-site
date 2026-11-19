@@ -16,12 +16,14 @@ interface DetailHeroProps {
   lede?: ReactNode;
   /** Optional picture under the header; text never sits on top of it. */
   figure?: { scene: Scene; seed?: number };
+  /** The product's own screens; shown in place of the figure when there are any. */
+  screens?: { src: string; alt: string; width: number; height: number }[];
   /** Product icon shown beside the meta line. */
   mark?: ReactNode;
   children?: ReactNode;
 }
 
-export function DetailHero({ back, title, meta, lede, figure, mark, children }: DetailHeroProps) {
+export function DetailHero({ back, title, meta, lede, figure, screens, mark, children }: DetailHeroProps) {
   return (
     <header className="detail">
       <div className="read-col">
@@ -38,7 +40,16 @@ export function DetailHero({ back, title, meta, lede, figure, mark, children }: 
         {lede && <p className="detail-lede">{lede}</p>}
         {children && <div className="detail-actions">{children}</div>}
       </div>
-      {figure && (
+      {screens && screens.length > 0 ? (
+        <ul className="detail-screens" aria-label="Screens">
+          {screens.map((s, i) => (
+            <li key={s.src}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={s.src} alt={s.alt} width={s.width} height={s.height} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+            </li>
+          ))}
+        </ul>
+      ) : figure && (
         <div className="detail-figure">
           <DitherStill scene={figure.scene} seed={figure.seed ?? 3} cell={2} gain={0.75} />
         </div>

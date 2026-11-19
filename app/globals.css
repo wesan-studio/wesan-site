@@ -1110,7 +1110,7 @@ canvas.dither { display: block; width: 100%; height: 100%; image-rendering: pixe
 .text-link:hover { color: var(--ink); }
 
 /* Product marks and status, shared by every portfolio surface. */
-.p-mark { display: inline-block; flex: none; border-radius: 22%; object-fit: cover; border: 1px solid var(--rule); background: var(--paper-2); }
+.p-mark { display: inline-block; flex: none; border-radius: 22%; object-fit: cover; border: 1px solid var(--rule); background: var(--p, var(--paper-2)); }
 .p-mark-letter { display: inline-grid; place-items: center; font-family: var(--font-display); font-weight: 650; color: #fff; background: var(--p, var(--ink)); border-color: transparent; }
 :root:not([data-theme]) .p-mark-letter:not([style*="--p"]), .p-mark-letter:not([style*="--p"]) { color: var(--paper); }
 .p-status { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; white-space: nowrap; color: var(--ink-3); padding: 2px 8px; border: 1px solid var(--rule); border-radius: 999px; }
@@ -1120,25 +1120,6 @@ canvas.dither { display: block; width: 100%; height: 100%; image-rendering: pixe
 .p-links li { margin: 0; }
 .p-links a { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border: 1px solid var(--rule); border-radius: var(--r); font-size: 12.5px; color: var(--ink-2); transition: border-color 0.15s, color 0.15s; }
 .p-links a:hover { color: var(--ink); border-color: var(--rule-strong); }
-
-/* Products in focus: two large panels, each washed in its own colour. */
-.focus-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
-.focus-card {
-  position: relative; display: flex; flex-direction: column; gap: 28px; min-height: 340px; padding: 24px;
-  border: 1px solid var(--rule); border-radius: var(--r-lg);
-  background:
-    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--p, var(--ink)) 16%, transparent), transparent 60%),
-    var(--paper-3);
-  transition: border-color 0.2s;
-}
-.focus-card:hover { border-color: color-mix(in srgb, var(--p, var(--ink)) 45%, var(--rule)); }
-.focus-link { position: absolute; inset: 0; border-radius: inherit; z-index: 1; }
-.focus-card .p-links { position: relative; z-index: 2; }
-.focus-top { display: flex; justify-content: space-between; align-items: flex-start; }
-.focus-body { flex: 1; }
-.focus-name { font-family: var(--font-display); font-weight: 650; font-size: 30px; letter-spacing: -0.03em; color: var(--ink); }
-.focus-line { margin-top: 4px; font-size: 15px; color: var(--ink-3); }
-.focus-desc { margin-top: 16px; font-size: 16px; line-height: 1.6; color: var(--ink-2); max-width: 48ch; }
 
 /* Everything else: one row per product, its colour on the left edge. */
 .p-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
@@ -1152,7 +1133,6 @@ canvas.dither { display: block; width: 100%; height: 100%; image-rendering: pixe
 .p-row-side { display: flex; align-items: center; gap: 12px; flex: none; }
 
 /* Games: a shelf of app icons, the way a store shows them. */
-.games-band { background: var(--paper-2); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 .game-shelf { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .game-tile { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; margin: 0; padding: 18px; border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--paper-3); transition: border-color 0.2s; }
 .game-tile:hover { border-color: color-mix(in srgb, var(--p, var(--ink)) 40%, var(--rule)); }
@@ -1190,8 +1170,7 @@ canvas.dither { display: block; width: 100%; height: 100%; image-rendering: pixe
 }
 @media (max-width: 760px) {
   .home-hero { padding-top: 40px; }
-  .focus-grid, .news-grid { grid-template-columns: 1fr; }
-  .focus-card { min-height: 0; }
+  .news-grid { grid-template-columns: 1fr; }
   .p-row { flex-direction: column; align-items: flex-start; gap: 10px; }
   .p-row-side { flex-wrap: wrap; }
   .division-links { grid-template-columns: 1fr; }
@@ -1283,14 +1262,6 @@ canvas.dither { display: block; width: 100%; height: 100%; image-rendering: pixe
 .principles dd { margin: 0; color: var(--ink-2); line-height: 1.6; max-width: 60ch; }
 @media (max-width: 700px) { .principles > div { grid-template-columns: 1fr; gap: 6px; } }
 
-/* A focus panel can carry a picture its product made, bleeding off the bottom right. */
-.focus-card { overflow: hidden; }
-.focus-card.has-cover .focus-body, .focus-card.has-cover .focus-top { max-width: 62%; }
-.focus-cover { position: absolute; right: -28px; bottom: -28px; width: 42%; aspect-ratio: 1; border-radius: 16px; overflow: hidden; transform: rotate(-4deg); box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--p, #000) 80%, transparent); transition: transform 400ms var(--ease); }
-.focus-cover img { width: 100%; height: 100%; object-fit: cover; }
-@media (hover: hover) and (pointer: fine) { .focus-card:hover .focus-cover { transform: rotate(-2deg) translateY(-4px); } }
-@media (max-width: 760px) { .focus-card.has-cover { padding-bottom: 200px; } .focus-card.has-cover .focus-body, .focus-card.has-cover .focus-top { max-width: none; } .focus-cover { width: 190px; } }
-
 /* Tiles answer the cursor with a lift, never on touch. */
 .game-tile { transition: border-color 0.2s ease, transform 200ms var(--ease), background-color 0.15s ease; }
 @media (hover: hover) and (pointer: fine) { .game-tile:hover { transform: translateY(-3px); } }
@@ -1300,3 +1271,86 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 60; pointer-event
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 :root[data-theme="dark"] body::after { mix-blend-mode: screen; opacity: 0.04; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body::after { mix-blend-mode: screen; opacity: 0.04; } }
+
+/* ── Portfolio on the home page: counts by stage, then one explorer for every product ── */
+.portfolio-head { display: grid; gap: 14px; margin-bottom: 28px; }
+.portfolio-head .lead { max-width: 60ch; }
+.portfolio-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; margin: 0 0 24px; border-top: 1px solid var(--rule); }
+.portfolio-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; padding: 18px 24px 18px 0; }
+.portfolio-stats dt { font-size: 13.5px; color: var(--ink-3); }
+.portfolio-stats dd { margin: 0; font-family: var(--font-display); font-weight: 650; font-size: 44px; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.portfolio-stats .portfolio-stats-link { justify-content: flex-start; align-items: flex-end; padding-right: 0; }
+.portfolio-stats .portfolio-stats-link dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.portfolio-stats .portfolio-stats-link dd { font: inherit; }
+
+.explorer { display: grid; grid-template-columns: 300px minmax(0, 1fr); border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--paper-3); overflow: hidden; }
+.ex-list { display: grid; align-content: start; gap: 2px; padding: 10px; border-right: 1px solid var(--rule); background: var(--paper); }
+.ex-group { display: grid; gap: 2px; }
+.ex-group + .ex-group { margin-top: 10px; }
+.ex-group-name { margin: 0; padding: 12px 10px 6px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-4); }
+.ex-tab {
+  display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  width: 100%; padding: 7px 10px; border: 0; border-radius: var(--r); background: transparent;
+  font: inherit; font-size: 14.5px; text-align: left; color: var(--ink-2); cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 160ms var(--ease);
+}
+.ex-tab:active { transform: scale(0.98); }
+.ex-tab[aria-selected="true"] { background: var(--paper-3); color: var(--ink); box-shadow: inset 2px 0 0 var(--p, var(--ink)), 0 0 0 1px var(--rule); }
+@media (hover: hover) and (pointer: fine) { .ex-tab[aria-selected="false"]:hover { background: var(--accent-soft); color: var(--ink); } }
+.ex-tab-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.ex-tab-status { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-4); white-space: nowrap; }
+.ex-tab-status.is-live { color: var(--ok); }
+
+.ex-panel { padding: 28px 32px 24px; min-width: 0;
+  background: radial-gradient(70% 45% at 100% 0%, color-mix(in srgb, var(--p, var(--ink)) 12%, transparent), transparent 70%); }
+.ex-panel[hidden] { display: none; }
+.ex-head { display: flex; align-items: center; gap: 16px; }
+.ex-head .p-status { margin-left: auto; }
+.ex-title h3 { font-family: var(--font-display); font-weight: 650; font-size: 28px; line-height: 1.1; letter-spacing: -0.03em; color: var(--ink); }
+.ex-title p { margin-top: 4px; font-size: 14px; color: var(--ink-3); }
+.ex-lede { margin: 18px 0 24px; max-width: 62ch; font-size: 17px; line-height: 1.55; color: var(--ink-2); text-wrap: pretty; }
+
+/* Screens bleed to the panel edges and scroll sideways, one phone at a time. */
+.ex-screens { list-style: none; display: flex; gap: 12px; margin: 0 -32px; padding: 0 32px 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 32px; scrollbar-width: thin; }
+.ex-screens li { flex: none; margin: 0; scroll-snap-align: start; }
+.ex-screens img { display: block; width: auto; height: 380px; border-radius: 18px; border: 1px solid var(--rule); background: var(--paper-2); box-shadow: 0 24px 48px -32px color-mix(in srgb, var(--p, var(--ink)) 70%, transparent); }
+.ex-cover { width: 260px; aspect-ratio: 1; border-radius: 16px; overflow: hidden; border: 1px solid var(--rule); }
+.ex-cover img { width: 100%; height: 100%; object-fit: cover; }
+
+.ex-body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--rule); }
+.ex-features { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; padding: 0; margin: 0; }
+.ex-features li { margin: 0; }
+.ex-features h4 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+.ex-features p { margin-top: 4px; font-size: 14px; line-height: 1.5; color: var(--ink-3); }
+.ex-facts { display: grid; gap: 12px; margin: 0; align-content: start; }
+.ex-facts dt { font-family: var(--font-mono); font-size: 11px; color: var(--ink-4); }
+.ex-facts dd { margin: 2px 0 0; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.ex-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--rule); }
+.ex-foot .text-link { margin-left: auto; }
+
+@media (max-width: 900px) {
+  .explorer { grid-template-columns: 1fr; }
+  .ex-list { display: flex; gap: 6px; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+  .ex-group { display: flex; gap: 6px; }
+  .ex-group + .ex-group { margin: 0 0 0 10px; padding-left: 10px; border-left: 1px solid var(--rule); }
+  .ex-group-name, .ex-tab-status { display: none; }
+  .ex-tab { flex: none; width: auto; grid-template-columns: 24px auto; padding: 6px 12px 6px 6px; }
+  .ex-tab .p-mark { width: 24px !important; height: 24px !important; }
+  .ex-body { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .portfolio-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .portfolio-stats .portfolio-stats-link { grid-column: 1 / -1; align-items: flex-start; padding-top: 0; }
+  .portfolio-stats dd { font-size: 34px; }
+  .ex-panel { padding: 22px 18px 18px; }
+  .ex-screens { margin: 0 -18px; padding: 0 18px 10px; scroll-padding: 0 18px; }
+  .ex-screens img { height: 320px; }
+  .ex-features { grid-template-columns: 1fr; }
+  .ex-head { flex-wrap: wrap; }
+}
+
+/* A product page opens on its real screens, a row of phones that scrolls sideways on narrow screens. */
+.detail-screens { list-style: none; display: flex; gap: 16px; max-width: var(--frame); margin: 56px auto 0; padding: 0 var(--gutter) 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; box-sizing: content-box; }
+.detail-screens li { flex: 1 0 0; min-width: 200px; max-width: 300px; margin: 0; scroll-snap-align: start; }
+.detail-screens img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--rule); background: var(--paper-2); }
+@media (max-width: 760px) { .detail-screens { padding: 0 24px 12px; margin-top: 40px; } .detail-screens li { min-width: 62vw; } }
