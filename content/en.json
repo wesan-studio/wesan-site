@@ -389,6 +389,69 @@
         "quote": "We are not in a hurry, and we are not slow. We work on the timescale of the things we're building. If a thing should last a century, then the company that builds it should act like one. That is what we are trying to be.",
         "ctaHref": "/mission",
         "ctaLabel": "Read the mission"
+      },
+      "progress": {
+        "title": "Where we are",
+        "focus": "Until the end of 2026, everything goes into two products: Meltir and Levios AI.",
+        "steps": [
+          {
+            "when": "Mar 2026",
+            "what": "Empire Inc. live on the App Store and Google Play",
+            "done": true
+          },
+          {
+            "when": "May 2026",
+            "what": "The mission written: patient time, one standard, numbers in the open",
+            "done": true
+          },
+          {
+            "when": "Jun 2026",
+            "what": "Block Forge live on the App Store and Google Play",
+            "done": true
+          },
+          {
+            "when": "Nov 2026",
+            "what": "BidBunch live on the App Store and the web",
+            "done": true
+          },
+          {
+            "when": "Next",
+            "what": "Levios AI in the App Store and Google Play, and the first version of Meltir",
+            "done": false
+          },
+          {
+            "when": "Apr 2027",
+            "what": "The first field report: revenue, costs, headcount and runway",
+            "done": false
+          }
+        ],
+        "cta": {
+          "label": "Read the monthly note",
+          "href": "/now"
+        }
+      },
+      "direction": {
+        "title": "How we decide what comes next",
+        "goals": [
+          {
+            "title": "Two products, done properly",
+            "text": "Meltir and Levios AI get the time. Friday, Dante, Notch and wesanjs wait until these two are out.",
+            "href": "/now",
+            "link": "This month"
+          },
+          {
+            "title": "Every product earns its next stage",
+            "text": "Each budget comes with a date by which the product has to pay for itself. Profits go back into the work.",
+            "href": "/investors",
+            "link": "Financial principles"
+          },
+          {
+            "title": "Numbers in the open",
+            "text": "Every April from 2027, a field report with what we shipped, what we stopped and what it cost.",
+            "href": "/reports",
+            "link": "Field reports"
+          }
+        ]
       }
     },
     "mission": {

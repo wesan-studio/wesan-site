@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react';
 import { NEWS_SCENES } from './_components/dither-shader';
 import { DitherStill } from './_components/dither';
 import Image from 'next/image';
-import { GameShelf, ProductMark, ProductRow, ScreensWall, StatusPill, StoreLinks } from './_components/portfolio';
+import { GameShelf, ProductMark, ProductRow, StatusPill, StoreLinks } from './_components/portfolio';
 import { getContent, getNewsBySlugs, getNewsItems } from '@/lib/content';
 import { getPortfolio, type PortfolioItem } from '@/lib/portfolio';
 
@@ -43,8 +43,6 @@ export default async function HomePage() {
   const focus = portfolio.filter((p) => p.focus);
   const apps = portfolio.filter((p) => !p.focus && p.division === 'software');
   const games = portfolio.filter((p) => p.division === 'studio');
-  const index = portfolio.filter((p) => p.status !== 'building').slice(0, 6);
-  const liveCount = portfolio.filter((p) => p.status === 'live').length;
 
   const featured = await getNewsBySlugs(c.newsroomSlugs);
   // Same scene as the release's own page, so a story keeps its picture everywhere.
@@ -69,34 +67,43 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <aside className="hero-index" aria-label="Products">
-            <div className="hero-index-head">
-              <span>Products</span>
-              <span className="mono">{liveCount} live · {portfolio.length} in all</span>
+          <aside className="hero-progress" aria-label={c.progress.title}>
+            <div className="progress-head">
+              <span>{c.progress.title}</span>
             </div>
-            <ul>
-              {index.map((item) => (
-                <li key={item.slug} style={tint(item)}>
-                  <Link href={item.href}>
-                    <ProductMark item={item} size={34} />
-                    <span className="hero-index-name">{item.name}</span>
-                    <StatusPill item={item} />
-                  </Link>
+            <p className="progress-focus">{c.progress.focus}</p>
+            <ol className="progress-steps">
+              {c.progress.steps.map((step) => (
+                <li key={step.when + step.what} className={step.done ? 'is-done' : 'is-next'}>
+                  <span className="progress-when">{step.when}</span>
+                  <span className="progress-what">{step.what}</span>
                 </li>
               ))}
-            </ul>
-            <Link href="#products" className="hero-index-all">See every product <span className="arr">↓</span></Link>
+            </ol>
+            <Link href={c.progress.cta.href} className="progress-cta">{c.progress.cta.label} <span className="arr">→</span></Link>
           </aside>
         </div>
       </section>
 
-      <section className="screens-band" aria-label="Product screens">
-        <ScreensWall items={portfolio} />
-      </section>
 
       <section className="section">
         <div className="container">
           <p className="statement">{c.manifesto.body}</p>
+        </div>
+      </section>
+
+      <section className="section direction">
+        <div className="container">
+          <h2 className="h-1 mb-8">{c.direction.title}</h2>
+          <ol className="goals">
+            {c.direction.goals.map((goal) => (
+              <li key={goal.title}>
+                <h3>{goal.title}</h3>
+                <p>{goal.text}</p>
+                <Link href={goal.href} className="text-link">{goal.link} →</Link>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

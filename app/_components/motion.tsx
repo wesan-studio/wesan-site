@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation';
    the fold rises into place once as it scrolls into view. Nothing runs for reduced motion. */
 
 const REVEAL = [
-  'main h2.h-1', '.statement', '.founder-quote', '.focus-card', '.p-row', '.game-tile', '.screen-card', '.division-link',
+  'main h2.h-1', '.statement', '.founder-quote', '.focus-card', '.p-row', '.game-tile', '.goals li', '.division-link',
   '.news-card', '.card', '.div-split', '.detail-figure', '.contact-form',
 ].join(', ');
 
@@ -26,7 +26,7 @@ export function Motion() {
       if (cancelled) return;
       gsap.registerPlugin(ScrollTrigger);
       const ctx = gsap.context(() => {
-        gsap.from('.home-hero-copy > *, .hero-index', { y: 18, opacity: 0, duration: 0.9, stagger: 0.08, ease: EASE });
+        gsap.from('.home-hero-copy > *, .hero-progress', { y: 18, opacity: 0, duration: 0.9, stagger: 0.08, ease: EASE });
         // Only elements still below the fold get hidden, so nothing visible ever blinks out.
         const below = gsap.utils.toArray<HTMLElement>(REVEAL).filter((el) => el.getBoundingClientRect().top > innerHeight);
         gsap.set(below, { opacity: 0, y: 24 });

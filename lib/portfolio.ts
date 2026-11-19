@@ -14,17 +14,7 @@ const ACCENT: Record<string, string> = {
   'block-forge': '#7b9fee',
 };
 
-/* Real captures of each app (store screenshots or the app's own screens), for the screens wall,
-   and a picture the product made, for its focus panel. */
-const SCREEN: Record<string, string> = {
-  'levios-ai': '/screens/levios-ai.webp',
-  dante: '/screens/dante.webp',
-  'empire-inc': '/screens/empire-inc.webp',
-  'block-forge': '/screens/block-forge.webp',
-  bidbunch: '/screens/bidbunch.webp',
-  'okey-101-arena': '/screens/okey-101-arena.webp',
-  'backgammon-arena': '/screens/backgammon-arena.webp',
-};
+/* A picture each product made or its own app tile, for its focus panel. */
 const COVER: Record<string, { src: string; alt: string }> = {
   'levios-ai': { src: '/screens/levios-scene.webp', alt: 'A sofa with cream cushions on a woven rug beside a marble table, a post made in Levios AI' },
   meltir: { src: '/screens/meltir-sky.webp', alt: 'The Meltir shield on its sky blue app tile' },
@@ -42,7 +32,6 @@ export interface PortfolioItem {
   statusLabel: string;
   accent?: string;
   icon?: string;
-  screen?: string;
   cover?: { src: string; alt: string };
   /** Store and site links, in the order a visitor wants them. */
   links: ProductLink[];
@@ -66,7 +55,6 @@ function toItem(p: ProductPage, focusSlugs: Set<string>): PortfolioItem {
     statusLabel: p.status === 'IN REVIEW' ? 'In review' : LABEL[status],
     accent: ACCENT[p.slug],
     icon: p.icon,
-    screen: SCREEN[p.slug],
     cover: COVER[p.slug],
     links: [...(p.links ?? [])].sort((a, b) => LINK_ORDER.indexOf(a.kind) - LINK_ORDER.indexOf(b.kind)),
     focus: focusSlugs.has(p.slug),
