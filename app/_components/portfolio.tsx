@@ -98,3 +98,22 @@ export function Principles({ items }: { items: [string, string][] }) {
     </dl>
   );
 }
+
+/** Real screens of the apps in one staggered row: the portfolio seen, not listed. */
+export function ScreensWall({ items }: { items: PortfolioItem[] }) {
+  const shown = items.filter((i) => i.screen);
+  return (
+    <ul className="screens-wall" aria-label="Product screens">
+      {shown.map((item) => (
+        <li key={item.slug} style={accentStyle(item)}>
+          <Link href={item.href} className="screen-card">
+            <span className="screen-frame">
+              <Image unoptimized src={item.screen!} alt={`${item.name} on a phone`} width={240} height={520} loading="lazy" />
+            </span>
+            <span className="screen-name"><ProductMark item={item} size={22} /> {item.name}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}

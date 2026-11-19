@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation';
    the fold rises into place once as it scrolls into view. Nothing runs for reduced motion. */
 
 const REVEAL = [
-  'main h2.h-1', '.statement', '.founder-quote', '.focus-card', '.p-row', '.game-tile', '.division-link',
+  'main h2.h-1', '.statement', '.founder-quote', '.focus-card', '.p-row', '.game-tile', '.screen-card', '.division-link',
   '.news-card', '.card', '.div-split', '.detail-figure', '.contact-form',
 ].join(', ');
 
@@ -33,7 +33,8 @@ export function Motion() {
         ScrollTrigger.batch(below, {
           start: 'top 88%',
           once: true,
-          onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 0.8, stagger: 0.06, ease: EASE, overwrite: true }),
+          // clearProps hands transform back to CSS, so hover lifts work once a tile has arrived.
+          onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 0.8, stagger: 0.06, ease: EASE, overwrite: true, clearProps: 'transform' }),
         });
       });
       revert = () => ctx.revert();

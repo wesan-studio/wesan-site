@@ -2,7 +2,8 @@ import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { NEWS_SCENES } from './_components/dither-shader';
 import { DitherStill } from './_components/dither';
-import { GameShelf, ProductMark, ProductRow, StatusPill, StoreLinks } from './_components/portfolio';
+import Image from 'next/image';
+import { GameShelf, ProductMark, ProductRow, ScreensWall, StatusPill, StoreLinks } from './_components/portfolio';
 import { getContent, getNewsBySlugs, getNewsItems } from '@/lib/content';
 import { getPortfolio, type PortfolioItem } from '@/lib/portfolio';
 
@@ -11,7 +12,7 @@ const tint = (item: PortfolioItem) => (item.accent ? ({ '--p': item.accent } as 
 /** A product in focus: large, on its own colour, with its line and where to get it. */
 function FocusCard({ item, desc }: { item: PortfolioItem; desc?: string }) {
   return (
-    <article className="focus-card" style={tint(item)}>
+    <article className={`focus-card${item.cover ? ' has-cover' : ''}`} style={tint(item)}>
       <Link href={item.href} className="focus-link" aria-label={item.name} />
       <div className="focus-top">
         <ProductMark item={item} size={52} />
@@ -23,6 +24,11 @@ function FocusCard({ item, desc }: { item: PortfolioItem; desc?: string }) {
         {desc && <p className="focus-desc">{desc}</p>}
       </div>
       <StoreLinks item={item} />
+      {item.cover && (
+        <div className="focus-cover">
+          <Image unoptimized src={item.cover.src} alt={item.cover.alt} width={540} height={540} />
+        </div>
+      )}
     </article>
   );
 }
@@ -82,6 +88,10 @@ export default async function HomePage() {
             <Link href="#products" className="hero-index-all">See every product <span className="arr">↓</span></Link>
           </aside>
         </div>
+      </section>
+
+      <section className="screens-band" aria-label="Product screens">
+        <ScreensWall items={portfolio} />
       </section>
 
       <section className="section">
