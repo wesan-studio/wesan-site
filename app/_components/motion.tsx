@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation';
    the fold rises into place once as it scrolls into view. Nothing runs for reduced motion. */
 
 const REVEAL = [
-  'main h2.h-1', '.statement', '.founder-quote', '.explorer', '.portfolio-stats', '.p-row', '.game-tile', '.goals li', '.division-link',
+  'main h2.h-1', '.statement', '.founder-quote', '.focus-card', '.p-row', '.game-tile', '.goals li', '.division-link',
   '.news-card', '.card', '.div-split', '.detail-figure', '.contact-form',
 ].join(', ');
 

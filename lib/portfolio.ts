@@ -23,7 +23,7 @@ const COVER: Record<string, { src: string; alt: string }> = {
 export interface Screen { src: string; alt: string }
 
 /* Real screens from each product's own build or store listing, phone-shaped, in the order a
-   first-time visitor meets them. A product without one shows its cover or nothing. */
+   first-time visitor meets them. A product without one keeps its dither figure. */
 const SCREENS: Record<string, Screen[]> = {
   'levios-ai': [
     { src: '/screens/levios-ai-1.webp', alt: 'Adding a product photo of a sofa in Levios AI' },
@@ -60,7 +60,7 @@ const SCREENS: Record<string, Screen[]> = {
    height up front keeps the row from shifting while the pictures load. */
 const SCREEN_HEIGHT: Record<string, number> = { 'block-forge': 960, bidbunch: 960 };
 
-/** A product's screens with their stored size, for the explorer and its own page. */
+/** A product's screens with their stored size, for its own page. */
 export const screensFor = (slug: string): (Screen & { width: number; height: number })[] =>
   (SCREENS[slug] ?? []).map((s) => ({ ...s, width: 540, height: SCREEN_HEIGHT[slug] ?? 1174 }));
 
@@ -70,8 +70,6 @@ export interface PortfolioItem {
   slug: string;
   name: string;
   line: string;
-  /** One sentence on what it is, from the product page. */
-  lede: string;
   href: string;
   division: 'software' | 'studio';
   status: Status;
@@ -79,9 +77,6 @@ export interface PortfolioItem {
   accent?: string;
   icon?: string;
   cover?: { src: string; alt: string };
-  screens: ReturnType<typeof screensFor>;
-  features: { title: string; text: string }[];
-  facts: [string, string][];
   /** Store and site links, in the order a visitor wants them. */
   links: ProductLink[];
   focus: boolean;
@@ -98,7 +93,6 @@ function toItem(p: ProductPage, focusSlugs: Set<string>): PortfolioItem {
     slug: p.slug,
     name: p.name,
     line: p.meta,
-    lede: p.lede ?? p.title,
     href: `/${division}/${p.slug}`,
     division,
     status,
@@ -106,9 +100,6 @@ function toItem(p: ProductPage, focusSlugs: Set<string>): PortfolioItem {
     accent: ACCENT[p.slug],
     icon: p.icon,
     cover: COVER[p.slug],
-    screens: screensFor(p.slug),
-    features: p.features ?? [],
-    facts: p.facts ?? [],
     links: [...(p.links ?? [])].sort((a, b) => LINK_ORDER.indexOf(a.kind) - LINK_ORDER.indexOf(b.kind)),
     focus: focusSlugs.has(p.slug),
   };
