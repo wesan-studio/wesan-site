@@ -1373,3 +1373,72 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 60; pointer-event
   .arch-facts > div { padding-bottom: 12px; }
 }
 @media (max-width: 760px) { .arch { padding: 48px 24px 16px; } .arch-facts dd { font-size: 30px; } }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ── Studio rail: the games as a momentum rail (game-rail.tsx), after KokonutUI's Carousel Cards ──
+   The rail bleeds to the edges of its section; --rail-bleed matches the section's side padding. */
+.rail { --rail-bleed: var(--gutter); --rail-card: 13.5rem; container-type: inline-size; }
+@container (min-width: 28rem) { .rail-track { --rail-card: 15rem; } }
+@container (min-width: 48rem) { .rail-track { --rail-card: 16.5rem; } }
+@container (min-width: 64rem) { .rail-track { --rail-card: 17.5rem; } }
+.rail-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; margin-bottom: 8px; }
+.rail-head .lead { margin-top: 12px; }
+.rail-controls { display: flex; align-items: center; gap: 8px; }
+.rail-count { margin-right: 6px; font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+.rail-arrow { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--rule-strong); border-radius: 50%; background: var(--paper-3); color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; transition: background-color 0.15s ease, opacity 0.15s ease, transform 160ms var(--ease); }
+.rail-arrow:active { transform: scale(0.94); }
+.rail-arrow[aria-disabled="true"] { opacity: 0.35; cursor: default; }
+@media (hover: hover) and (pointer: fine) { .rail-arrow:not([aria-disabled="true"]):hover { background: var(--paper); } }
+.rail-controls .text-link { margin-left: 10px; }
+
+.rail-scroller { position: relative; margin: 0 calc(-1 * var(--rail-bleed)); padding: 28px 0 36px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; outline: none; }
+.rail-scroller::-webkit-scrollbar { display: none; }
+.rail-scroller[data-free="true"] { scroll-snap-type: none; }
+.rail-scroller:focus-visible { box-shadow: inset 0 0 0 2px var(--ink); border-radius: var(--r-lg); }
+@media (pointer: fine) { .rail-scroller { cursor: grab; user-select: none; } .rail-scroller[data-dragging="true"] { cursor: grabbing; } }
+.rail-track { position: relative; display: flex; gap: 18px; width: max-content; margin: 0; list-style: none; padding: 0 calc(50cqw + var(--rail-bleed) - var(--rail-card) / 2); }
+
+.rail-card { flex: none; width: var(--rail-card); margin: 0; scroll-snap-align: center; }
+.rail-tilt { position: relative; }
+.rail-media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 18px; border: 1px solid var(--rule); background: var(--paper-2);
+  box-shadow: 0 34px 60px -34px color-mix(in srgb, var(--p, #000) 75%, transparent); transition: box-shadow 300ms var(--ease); }
+.rail-layer { position: absolute; inset: 0 -12%; }
+.rail-layer img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+.rail-badge { position: absolute; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: var(--r); background: rgba(12, 13, 16, 0.72); color: #f1f2f4; font-family: var(--font-mono); font-size: 11px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.rail-badge.is-live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #5fcf8f; box-shadow: 0 0 0 3px rgba(95, 207, 143, 0.25); }
+.rail-body { display: flex; align-items: center; gap: 12px; padding-top: 14px; }
+.rail-text { min-width: 0; }
+.rail-text h3 { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rail-text p { margin-top: 2px; font-size: 13px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* The name's link covers the whole card; store buttons and the badge stay clickable above it. */
+.rail-link { outline: none; color: inherit; }
+.rail-link::after { content: ''; position: absolute; inset: 0; border-radius: 18px; }
+.rail-link:focus-visible::after { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); }
+.rail-details { position: relative; z-index: 1; margin-top: 12px; min-height: 28px; }
+.rail-details .p-links a { background: var(--paper-3); }
+
+/* Depth runs off the main thread: each card is a view timeline on the inline axis (0% entering on
+   the right, 50% centred, 100% leaving on the left). Without scroll-driven animations the cards stay
+   flat with everything visible; reduced motion keeps only the details fade. */
+@keyframes rail-tilt {
+  0% { transform: perspective(900px) translateZ(-170px) rotateY(-16deg); filter: saturate(0.7) brightness(0.8); }
+  50% { transform: perspective(900px) translateZ(0) rotateY(0deg); filter: none; }
+  100% { transform: perspective(900px) translateZ(-170px) rotateY(16deg); filter: saturate(0.7) brightness(0.8); }
+}
+@keyframes rail-parallax { from { transform: translate3d(-8%, 0, 0); } to { transform: translate3d(8%, 0, 0); } }
+@keyframes rail-details {
+  0%, 32% { opacity: 0; transform: translate3d(0, 6px, 0); pointer-events: none; }
+  45%, 55% { opacity: 1; transform: translate3d(0, 0, 0); pointer-events: auto; }
+  68%, 100% { opacity: 0; transform: translate3d(0, 6px, 0); pointer-events: none; }
+}
+@supports (animation-timeline: view()) {
+  .rail-card { view-timeline: --rail-card inline; }
+  .rail-details { animation: rail-details linear both; animation-timeline: --rail-card; }
+  @media (prefers-reduced-motion: no-preference) {
+    .rail-tilt { animation: rail-tilt linear both; animation-timeline: --rail-card; }
+    .rail-layer { animation: rail-parallax linear both; animation-timeline: --rail-card; }
+  }
+}
+@media (max-width: 700px) { .rail { --rail-bleed: 20px; } }
+@media (max-width: 480px) { .rail { --rail-bleed: 16px; } .rail-controls .text-link { display: none; } }

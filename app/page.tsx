@@ -3,7 +3,8 @@ import type { CSSProperties } from 'react';
 import { NEWS_SCENES } from './_components/dither-shader';
 import { DitherStill } from './_components/dither';
 import Image from 'next/image';
-import { GameShelf, ProductMark, ProductRow, StatusPill, StoreLinks } from './_components/portfolio';
+import { ProductMark, ProductRow, StatusPill, StoreLinks } from './_components/portfolio';
+import { GameRail } from './_components/game-rail';
 import { getContent, getNewsBySlugs, getNewsItems } from '@/lib/content';
 import { getPortfolio, type PortfolioItem } from '@/lib/portfolio';
 
@@ -123,16 +124,7 @@ export default async function HomePage() {
       </section>
 
       <section className="section games-band">
-        <div className="container">
-          <div className="between mb-8">
-            <div>
-              <h2 className="h-1">Wesan Studio</h2>
-              <p className="lead" style={{ marginTop: 12 }}>Mobile games made to be played a few minutes a day, for years.</p>
-            </div>
-            <Link href="/studio" className="text-link">Studio →</Link>
-          </div>
-          <GameShelf items={games} />
-        </div>
+        <GameRail items={games} title="Wesan Studio" lead="Mobile games made to be played a few minutes a day, for years." more={{ href: '/studio', label: 'Studio' }} />
       </section>
 
       {lead && (

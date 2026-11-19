@@ -13,6 +13,16 @@ const ACCENT: Record<string, string> = {
 };
 
 /* A picture each product made or its own app tile, for its focus panel. */
+/* A 4:5 card picture per game for the studio rail, made from its own store frames, device captures
+   or artwork (public/studio). */
+const ART: Record<string, { src: string; alt: string }> = {
+  'empire-inc': { src: '/studio/empire-inc-card.webp', alt: 'Empire Inc. home with hourly revenue and a portfolio of businesses' },
+  'block-forge': { src: '/studio/block-forge-card.webp', alt: 'Block Forge: forge blocks, clear lines, a calm block puzzle' },
+  bidbunch: { src: '/studio/bidbunch-card.webp', alt: 'BidBunch: bid, collect, win, with the pack of the month on screen' },
+  'okey-101-arena': { src: '/studio/okey-101-arena-card.webp', alt: 'The Okey 101 Arena tiles on the game\u2019s blue felt' },
+  'backgammon-arena': { src: '/studio/backgammon-arena-card.webp', alt: 'An open wooden backgammon board with a white and a black checker' },
+};
+
 const COVER: Record<string, { src: string; alt: string }> = {
   'levios-ai': { src: '/screens/levios-scene.webp', alt: 'A sofa with cream cushions on a woven rug beside a marble table, a post made in Levios AI' },
   meltir: { src: '/screens/meltir-sky.webp', alt: 'The Meltir shield on its sky blue app tile' },
@@ -94,6 +104,8 @@ export interface PortfolioItem {
   accent?: string;
   icon?: string;
   cover?: { src: string; alt: string };
+  /** 4:5 card picture for the studio rail. */
+  art?: { src: string; alt: string };
   /** Store and site links, in the order a visitor wants them. */
   links: ProductLink[];
   focus: boolean;
@@ -117,6 +129,7 @@ function toItem(p: ProductPage, focusSlugs: Set<string>): PortfolioItem {
     accent: ACCENT[p.slug],
     icon: p.icon,
     cover: COVER[p.slug],
+    art: ART[p.slug],
     links: [...(p.links ?? [])].sort((a, b) => LINK_ORDER.indexOf(a.kind) - LINK_ORDER.indexOf(b.kind)),
     focus: focusSlugs.has(p.slug),
   };
