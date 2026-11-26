@@ -2879,6 +2879,11 @@
             "href": "https://levios.co"
           },
           {
+            "kind": "testflight",
+            "label": "TestFlight beta",
+            "href": "https://testflight.apple.com/join/xNn7T1wN"
+          },
+          {
             "kind": "instagram",
             "label": "Instagram @levios.co",
             "href": "https://www.instagram.com/levios.co"
@@ -3114,6 +3119,11 @@
             "kind": "web",
             "label": "danteapp.co",
             "href": "https://danteapp.co"
+          },
+          {
+            "kind": "testflight",
+            "label": "TestFlight beta",
+            "href": "https://testflight.apple.com/join/R1nYs7yh"
           },
           {
             "kind": "instagram",
