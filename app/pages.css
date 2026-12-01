@@ -17,13 +17,11 @@ main { overflow-x: clip; }
 .ph.has-figure h1 { font-size: clamp(36px, 4.6vw, 68px); }
 .ph-figure > svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 24px 32px light-dark(rgba(11, 26, 29, 0.22), rgba(0, 0, 0, 0.5))); }
 /* The blade runs off the right edge, the way the hero's row does. Its height follows the width so that the
-   slant leaves the middle of the film whole. */
-.ph-figure > .blade-cut { --bh: clamp(320px, min(34vw, 74vh), 640px); width: calc(100% + (100vw - min(100vw, var(--frame) + 2 * var(--gutter))) / 2 + var(--gutter) - var(--bh) * var(--lean) / 2 - 12px); margin-left: calc(var(--bh) * var(--lean) / 2); border-radius: 88px 6px 88px 6px; }
-/* Nothing dims a blade that stands alone. */
-.ph-figure .blade-art, .release-cut .blade-art { filter: none; }
+   whole film shows. */
+.ph-figure > .blade-cut { --bh: clamp(240px, min(27vw, 74vh), 520px); width: calc(100% + (100vw - min(100vw, var(--frame) + 2 * var(--gutter))) / 2 + var(--gutter) - var(--bh) * var(--lean) / 2 - 12px); margin-left: calc(var(--bh) * var(--lean) / 2); border-radius: 88px 6px 88px 6px; }
 @media (max-width: 860px) {
   .ph.has-figure { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .ph-figure > .blade-cut { --bh: 300px; width: calc(100% - var(--bh) * var(--lean)); border-radius: 56px 5px 56px 5px; }
+  .ph-figure > .blade-cut { --bh: calc((100vw - 2 * var(--gutter)) / 1.8); width: calc(100% - var(--bh) * var(--lean)); border-radius: 56px 5px 56px 5px; }
   .ph-figure > svg { max-width: 300px; }
 }
 
@@ -122,7 +120,6 @@ main { overflow-x: clip; }
 .pd .m-case { padding: 0; }
 .pd-more { padding-inline: 0; padding-bottom: 64px; border-top: 1px solid var(--rule); }
 .pd-more > .container { padding-inline: var(--gutter); max-width: calc(var(--frame) + 2 * var(--gutter)); }
-.pd-more .blades { --bh: clamp(200px, 30vh, 300px); }
 .pd-onward { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .weeks.is-single { align-items: end; }
 .weeks.is-single .week { max-width: 44px; }
@@ -139,7 +136,6 @@ main { overflow-x: clip; }
 .dv + .dv { border-top: 1px solid var(--rule); }
 .dv-copy { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px clamp(32px, 6vw, 96px); margin-bottom: clamp(32px, 5vw, 56px); padding-inline: var(--gutter); max-width: calc(var(--frame) + 2 * var(--gutter)); }
 .dv-desc { margin-bottom: 24px; max-width: 58ch; font-size: 18px; line-height: 1.6; color: var(--ink-2); }
-.dv .blades { --bh: clamp(220px, 36vh, 360px); }
 @media (max-width: 860px) { .dv-copy { grid-template-columns: minmax(0, 1fr); } }
 
 /* ── Newsroom and research ── */

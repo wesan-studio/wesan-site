@@ -1,6 +1,6 @@
 <style>
 @font-face { font-family: 'Tile'; src: url('assets/tile.ttf'); }
-#root { background: radial-gradient(110% 110% at 45% 20%, #2F6FB8, #1F4F8C 45%, #10294D); color: #FFF6E6; }
+#root { --shot: 0.84; background: radial-gradient(110% 110% at 45% 20%, #2F6FB8, #1F4F8C 45%, #10294D); color: #FFF6E6; }
 #root::before { content: ''; position: absolute; inset: 0; opacity: .5; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.4px); background-size: 7px 7px; }
 .tile { position: absolute; width: 118px; height: 168px; border-radius: 16px; background: linear-gradient(#D3C4A2, #B9A57D); box-shadow: 0 10px 18px rgba(0,0,0,.4); }
 .tile::before { content: ''; position: absolute; inset: 0 0 12px; border-radius: 16px; background: linear-gradient(#FFFDF7 55%, #F1EADB); box-shadow: inset 0 3px 0 #fff, inset 0 0 0 1px rgba(90,70,40,.25); }
@@ -8,8 +8,8 @@
 .tile b.w { letter-spacing: -0.07em; transform: scaleX(.8); }
 .tile u { position: absolute; left: 45px; top: 112px; width: 28px; height: 28px; border-radius: 50%; background: #DCD3C2; box-shadow: inset 0 2px 0 rgba(80,60,30,.28); }
 .tile i { position: absolute; inset: -5px; border-radius: 20px; box-shadow: 0 0 0 5px #9BE15D, 0 0 40px 6px rgba(155,225,93,.8); opacity: 0; }
-#rack { position: absolute; left: -40px; right: -40px; top: 404px; height: 420px; background: linear-gradient(#DDA866, #B9793B 30%, #84501F); box-shadow: inset 0 6px 0 rgba(255,230,180,.45), 0 -30px 60px -20px rgba(0,0,0,.6); }
-#rack::after { content: ''; position: absolute; left: 0; right: 0; top: 206px; height: 22px; background: linear-gradient(#6a3d15, #B9793B); box-shadow: 0 3px 0 rgba(255,230,180,.3); }
+#rack { position: absolute; left: 108px; width: 984px; top: 404px; height: 426px; border-radius: 34px; overflow: hidden; background: linear-gradient(#DDA866, #B9793B 30%, #84501F); box-shadow: inset 0 6px 0 rgba(255,230,180,.45), 0 40px 80px -24px rgba(0,0,0,.7); }
+#rack::after { content: ''; position: absolute; left: 0; right: 0; top: 212px; height: 22px; background: linear-gradient(#6a3d15, #B9793B); box-shadow: 0 3px 0 rgba(255,230,180,.3); }
 #meld { position: absolute; left: 300px; top: 96px; width: 600px; height: 214px; border-radius: 36px; background: rgba(6,14,30,.28); box-shadow: inset 0 0 0 3px rgba(255,255,255,.14); }
 #pts { position: absolute; left: 0; right: 0; top: 20px; text-align: center; font-size: 44px; font-weight: 800; }
 #pts span { color: #FFC93C; }
@@ -19,11 +19,11 @@
 const INK = { r: '#D32F2F', k: '#1C1C1C', b: '#1565C0', y: '#E08600' };
 function tile(n, c, x, y) {
   const e = document.createElement('div'); e.className = 'tile'; e.style.left = x + 'px'; e.style.top = y + 'px';
-  e.innerHTML = `<b class="${String(n).length > 1 ? 'w' : ''}" style="color:${INK[c]}">${n}</b><u></u><i></i>`; $('#root').insertBefore(e, $('.tap')); return e;
+  e.innerHTML = `<b class="${String(n).length > 1 ? 'w' : ''}" style="color:${INK[c]}">${n}</b><u></u><i></i>`; $('#set').insertBefore(e, $('.tap')); return e;
 }
-const X = (i) => 90 + i * 128, T = 440, B = 660;
-const top_ = [[4, 'b'], [11, 'r'], [12, 'r'], [9, 'k'], [13, 'r'], [6, 'y'], [1, 'b'], [5, 'y']].map(([n, c], i) => tile(n, c, X(i), T));
-const low = [[2, 'k'], [7, 'b'], [10, 'y'], [3, 'r'], [8, 'k'], [8, 'b'], [13, 'k'], [5, 'b']].map(([n, c], i) => tile(n, c, X(i), B));
+const X = (i) => 157 + i * 128, T = 432, B = 644;
+const top_ = [[4, 'b'], [11, 'r'], [12, 'r'], [9, 'k'], [13, 'r'], [6, 'y'], [1, 'b']].map(([n, c], i) => tile(n, c, X(i), T));
+const low = [[2, 'k'], [7, 'b'], [10, 'y'], [3, 'r'], [8, 'k'], [8, 'b'], [13, 'k']].map(([n, c], i) => tile(n, c, X(i), B));
 const run = [top_[1], top_[2], top_[4]];
 // The thirteen goes next to the eleven and the twelve.
 tl.set('.tap', { left: X(4) + 59, top: T + 90, opacity: 0, scale: 1.4 }, 0.2).to('.tap', { opacity: 1, scale: 1, duration: 0.3 }, 0.45);

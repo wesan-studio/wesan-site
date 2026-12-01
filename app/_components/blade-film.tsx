@@ -2,12 +2,15 @@
 
 import { useEffect, useRef } from 'react';
 
+/** Below this the row scrolls and every blade stands open (blade.css). */
+const ROW_SCROLLS = '(max-width: 1000px)';
+
 /** Long enough that a pointer crossing the row does not download every film it passes. */
 const SETTLE_MS = 180;
 
 /**
  * The product's film over its first frame. Nothing is downloaded until it has to play: the open blade
- * plays while it is on screen, and on a phone, where every blade stands open, the one in the middle.
+ * plays while it is on screen, and where every blade stands open, the one in the middle.
  * Reduced motion and data saving keep the picture.
  */
 export function BladeFilm({ slug, open }: { slug: string; open: boolean }) {
@@ -19,7 +22,7 @@ export function BladeFilm({ slug, open }: { slug: string; open: boolean }) {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const saving = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
     const blade = video.closest('.blade');
-    const row = blade !== null && matchMedia('(max-width: 860px)').matches;
+    const row = blade !== null && matchMedia(ROW_SCROLLS).matches;
     if (still || saving || (!open && !row)) return;
 
     let timer: ReturnType<typeof setTimeout> | undefined;

@@ -89,9 +89,9 @@ async function film(slug: string) {
   if (!style || !body || !script) throw new Error(`${slug}: a scene is a style, its markup and a script`);
   writeFileSync(
     join(dir, 'index.html'),
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1200, height=800"><script src="assets/gsap.min.js"></script>
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1440, height=800"><script src="assets/gsap.min.js"></script>
 <style>${FONT}${readFileSync(join(HERE, 'kit.css'), 'utf8')}${style}</style></head>
-<body><div id="root" data-composition-id="main" data-start="0" data-duration="${SECONDS}" data-width="1200" data-height="800">${body}<div class="tap"></div></div>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="${SECONDS}" data-width="1440" data-height="800"><div id="set">${body}<div class="tap"></div></div></div>
 <script>${readFileSync(join(HERE, 'kit.js'), 'utf8')}\n${script}\ntl.set({}, {}, ${SECONDS});</script></body></html>`,
   );
   const master = join(dir, 'master.mp4');

@@ -1,8 +1,9 @@
-/* The stage every blade scene stands on: 1200 x 800, shown about half that size, and as a narrow slice of
-   its middle while the blade is closed. What matters sits in the middle; type is at least 28px. */
+/* A film is 1440 x 800 and the open blade shows all of it but the two corners the slant takes. The scene is
+   laid out on a 1200 x 800 set, which the camera sees whole from a step back (--shot). */
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html, body { width: 1200px; height: 800px; overflow: hidden; }
-#root { position: relative; width: 1200px; height: 800px; overflow: hidden; font-family: 'Inter', sans-serif; font-size: 30px; line-height: 1.25; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; }
+html, body { width: 1440px; height: 800px; overflow: hidden; }
+#root { --shot: 0.9; position: relative; width: 1440px; height: 800px; overflow: hidden; font-family: 'Inter', sans-serif; font-size: 30px; line-height: 1.25; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; }
+#set { position: absolute; left: 120px; top: 0; width: 1200px; height: 800px; transform: scale(var(--shot)); }
 .scene { position: absolute; inset: 0; }
 .abs { position: absolute; }
 .row { display: flex; align-items: center; }

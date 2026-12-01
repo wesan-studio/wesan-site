@@ -23,7 +23,7 @@
 #done svg { font-size: 52px; }
 </style>
 <div class="scene" id="a">
-  <div class="panel" style="top:70px;height:660px">
+  <div class="panel" style="top:52px;height:696px">
     <div id="bots">
       <div class="who" style="color:#8fb4ff"><div class="face">{{bot:orbit}}</div><span style="color:#fff">Team Lead</span></div>
       <div class="who" style="color:#ff9ad2"><div class="face">{{bot:loop}}</div><span style="color:#fff">Concierge</span></div>
@@ -51,7 +51,7 @@ $$('#a .face').forEach((f, i) => {
   tl.to(eyes, { x: 34, y: -10, duration: 0.5 }, 0.3 + i * 0.07).to(eyes, { x: -30, y: 12, duration: 0.6 }, 1.05 + i * 0.05).to(eyes, { x: 0, y: 0, duration: 0.5 }, 1.85 + i * 0.04);
   tl.to(dots, { rotation: 8, scale: 1.06, transformOrigin: '50% 50%', duration: 0.9, ease: 'sine.inOut' }, 0.3 + i * 0.06).to(dots, { rotation: 0, scale: 1, duration: 0.9, ease: 'sine.inOut' }, 1.2 + i * 0.06);
 });
-tap(600, 566, 2.5, '#rev');
+tap(600, 548, 2.5, '#rev');
 trade('#a', '#b', 2.75);
 tl.from('#say span', { opacity: 0, y: 14, duration: 0.35, stagger: 0.07, immediateRender: false }, 3.55);
 tl.from('#ask', { y: 60, opacity: 0, duration: 0.7, immediateRender: false }, 4.35);
