@@ -6,6 +6,9 @@ import { useState, type CSSProperties, type ReactNode } from 'react';
 import { BladeFilm } from './blade-film';
 import type { PortfolioItem } from '@/lib/portfolio';
 
+/** A product without an icon of its own carries the studio's. */
+const icon = (item: PortfolioItem) => item.icon ?? '/brand/apple-touch-icon.png';
+
 /**
  * The portfolio cut into the blades of the W: the same slant and the same two rounded corners as the
  * mark. One is always open and plays its film; the others carry their icon and name, and pointing at or
@@ -26,12 +29,12 @@ export function Blades({ items, label = 'Products' }: { items: PortfolioItem[]; 
           <Link href={item.href} className="blade-link" aria-label={`${item.name}, ${item.statusLabel}`} onFocus={() => setOpen(i)}>
             <BladeCut slug={item.slug} eager={i === 0} film={i === open ? 'play' : 'wait'}>
               <span className="blade-face" aria-hidden="true">
-                {/* A product without an icon of its own carries the studio's. */}
-                <Image unoptimized src={item.icon ?? '/brand/apple-touch-icon.png'} alt="" width={56} height={56} />
+                <Image unoptimized src={icon(item)} alt="" width={56} height={56} />
                 <b>{item.name}</b>
               </span>
             </BladeCut>
             <span className="blade-text" aria-hidden="true">
+              <Image unoptimized className="blade-icon" src={icon(item)} alt="" width={40} height={40} />
               <span className="blade-name">{item.name}</span>
               <span className="blade-line">{item.line}</span>
               <span className="blade-status">{item.statusLabel}</span>
