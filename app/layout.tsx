@@ -6,6 +6,8 @@ import { CommandPalette } from './_components/cmdk';
 import { ContentProvider } from '@/lib/content-provider';
 import { getContent } from '@/lib/content';
 import './globals.css';
+import './blade.css';
+import './pages.css';
 
 const interTight = Inter_Tight({ variable: '--font-inter-tight', subsets: ['latin', 'latin-ext'], weight: ['400', '500', '600', '700'], style: ['normal', 'italic'] });
 const jetbrainsMono = JetBrains_Mono({ variable: '--font-jetbrains-mono', subsets: ['latin'] });

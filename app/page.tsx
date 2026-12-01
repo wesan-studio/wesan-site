@@ -1,9 +1,9 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { Blades } from './_components/blades';
 import { GameRail } from './_components/game-rail';
 import { Measured } from './_components/measured';
 import { StatusPill, StoreLinks } from './_components/portfolio';
+import { Phones, Window } from './_components/screens';
 import { SatinMark } from './_components/satin-mark';
 import { WorkWeeks } from './_components/work-weeks';
 import { ACTIVITY } from '@/lib/activity';
@@ -27,16 +27,6 @@ function Feature({ item, desc, children }: { item: PortfolioItem; desc?: string;
   );
 }
 
-function Phones({ slug, count }: { slug: string; count: number }) {
-  return (
-    <div className="phones">
-      {screensFor(slug).slice(0, count).map((s) => (
-        <div key={s.src} className="phone"><Image unoptimized src={s.src} alt={s.alt} width={s.width} height={s.height} /></div>
-      ))}
-    </div>
-  );
-}
-
 export default async function HomePage() {
   const content = await getContent();
   const c = content.pages.home;
@@ -51,10 +41,7 @@ export default async function HomePage() {
   const others = portfolio.filter((p) => p.division === 'software' && !p.focus);
   const desktop = desktopFor('meltir')[0];
 
-  const blades = ACTIVITY.products.flatMap((p) => {
-    const item = bySlug.get(p.slug);
-    return item ? [{ item, line: item.line }] : [];
-  });
+  const blades = ACTIVITY.products.flatMap((p) => bySlug.get(p.slug) ?? []);
   const rows = ACTIVITY.products.map((p) => ({ slug: p.slug, name: p.name, weekly: p.weekly, accent: bySlug.get(p.slug)?.accent }));
   const up = probes.filter((p) => p.up).length;
 
@@ -72,7 +59,7 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
-        <Blades blades={blades} />
+        <Blades items={blades} />
       </section>
 
       <section className="section">
@@ -83,10 +70,10 @@ export default async function HomePage() {
         <div className="container features">
           {meltir && (
             <Feature item={meltir} desc={descOf('meltir')}>
-              {desktop && <div className="feature-window"><Image unoptimized src={desktop.src} alt={desktop.alt} width={desktop.width} height={desktop.height} /></div>}
+              {desktop && <Window screen={desktop} />}
             </Feature>
           )}
-          {levios && <Feature item={levios} desc={descOf('levios-ai')}><Phones slug="levios-ai" count={4} /></Feature>}
+          {levios && <Feature item={levios} desc={descOf('levios-ai')}><Phones screens={screensFor('levios-ai').slice(0, 4)} /></Feature>}
           <div className="feature-pair">
             {others.map((item) => <Feature key={item.slug} item={item} desc={descOf(item.slug)} />)}
           </div>
@@ -111,7 +98,7 @@ export default async function HomePage() {
       <section className="section" id="measured">
         <div className="container">
           <h2 className="h-1 mb-8">Measured</h2>
-          <Measured />
+          <Measured names={Object.fromEntries(portfolio.map((p) => [p.slug, p.name]))} />
         </div>
       </section>
 

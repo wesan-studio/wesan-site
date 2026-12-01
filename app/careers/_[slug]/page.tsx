@@ -2,7 +2,8 @@
 // To publish roles again, rename the folder back to [slug].
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { DetailHero, sentence } from '../../_components/detail-hero';
+import { PageHead } from '../../_components/page-head';
+import { sentence } from '@/lib/text';
 import { getContent, getRole, getRoles, staticContent } from '@/lib/content';
 
 export function generateStaticParams() {
@@ -32,14 +33,14 @@ export default async function RolePage({ params }: { params: Promise<{ slug: str
 
   return (
     <>
-      <DetailHero
-        back={{ href: '/careers', label: '← All roles' }}
-        meta={[division, sentence(role.team), sentence(role.type)]}
+      <PageHead
+        back={{ href: '/careers', label: 'All roles' }}
+        meta={[division, sentence(role.team), sentence(role.type)].join(', ')}
         title={role.name}
         lede={role.lede}
       >
         <a href={mail} className="btn solid">Apply by email <span className="arr">→</span></a>
-      </DetailHero>
+      </PageHead>
 
       <article className="read">
         <div className="read-col">

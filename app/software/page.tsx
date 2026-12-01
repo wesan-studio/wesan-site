@@ -1,7 +1,9 @@
-import { sentence } from '../_components/detail-hero';
-import { Principles, ProductRow } from '../_components/portfolio';
+import { Blades } from '../_components/blades';
+import { PageHead, Section, Table, Terms } from '../_components/page-head';
+import { ProductRow } from '../_components/portfolio';
 import { getContent } from '@/lib/content';
 import { getPortfolio } from '@/lib/portfolio';
+import { label } from '@/lib/text';
 
 export const metadata = {
   title: 'Software',
@@ -20,62 +22,28 @@ interface SoftwareContent {
 
 export default async function SoftwarePage() {
   const c = (await getContent()).pages.software as unknown as SoftwareContent;
-  const products = (await getPortfolio()).filter((p) => p.division === 'software');
+  const products = (await getPortfolio()).filter((p) => p.division === 'software').sort((a, b) => Number(b.focus) - Number(a.focus));
 
   return (
     <>
-      <section className="division-head">
-        <div className="container">
-          <h1 className="h-display">{c.hero.title}</h1>
-          <p className="lead">{c.manifesto}</p>
-        </div>
-      </section>
+      <PageHead title={c.hero.title} lede={c.manifesto} />
+      <Blades items={products} label="Software" />
 
-      <section className="section" style={{ paddingTop: 40 }}>
-        <div className="container">
-          <h2 className="h-1 mb-8">{c.productsHead.title}</h2>
-          <ul className="p-list">
-            {products.map((p) => <ProductRow key={p.slug} item={p} />)}
-          </ul>
-        </div>
-      </section>
+      <Section title={c.productsHead.title}>
+        <ul className="p-list">{products.map((p) => <ProductRow key={p.slug} item={p} />)}</ul>
+      </Section>
 
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="container">
-          <h2 className="h-2 mb-6">{sentence(c.releaseLogHead.label)}</h2>
-          <div style={{ overflowX: 'auto' }}>
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Product</th>
-                  <th>Release</th>
-                  <th>Notes</th>
-                  <th className="right">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                {c.releases.map((row, i) => (
-                  <tr key={i}>
-                    <td className="mono">{row[0]}</td>
-                    <td>{row[1]}</td>
-                    <td>{row[2]}</td>
-                    <td className="muted">{row[3]}</td>
-                    <td className="right">{row[4]}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+      <Section title={label(c.releaseLogHead.label)} band>
+        <Table
+          label={label(c.releaseLogHead.label)}
+          head={['Date', 'Product', 'Release', 'Notes', 'Status']}
+          rows={c.releases.map(([when, product, release, notes, status]) => [when, label(product), release, notes, label(status)])}
+        />
+      </Section>
 
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="container">
-          <h2 className="h-2 mb-6">{c.principlesHead.title}</h2>
-          <Principles items={c.principles} />
-        </div>
-      </section>
+      <Section title={c.principlesHead.title}>
+        <Terms items={c.principles.map(([h, b]) => [label(h), b] as const)} />
+      </Section>
     </>
   );
 }

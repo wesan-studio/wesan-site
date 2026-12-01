@@ -25,32 +25,22 @@ export default async function ResearchPage({ params }: { params: Promise<{ slug:
 
   return (
     <>
-      <div className="detail" style={{ paddingBottom: 0 }}>
-        <div className="read-col">
-          <Link href="/research" className="back-link">← Research</Link>
+      <section className="ps rs">
+        <div className="container">
+          <Link href="/research" className="ph-back">Research</Link>
+          <article className="research-prose prose is-long">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>{md}</ReactMarkdown>
+          </article>
+          {others.length > 0 && (
+            <>
+              <h2 className="h-3 onward-head">Other research</h2>
+              <ul className="onward">
+                {others.map((o) => <li key={o.slug}><Link href={`/research/${o.slug}`}>{o.title}</Link></li>)}
+              </ul>
+            </>
+          )}
         </div>
-      </div>
-
-      <section>
-        <article className="read-col research-prose read" style={{ paddingTop: 0 }}>
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>{md}</ReactMarkdown>
-        </article>
       </section>
-
-      {others.length > 0 && (
-        <section className="read" style={{ paddingTop: 0 }}>
-          <div className="read-col">
-            <h2>Other research</h2>
-            <ul className="link-list">
-              {others.map((o) => (
-                <li key={o.slug}>
-                  <Link href={`/research/${o.slug}`}>{o.title}<span className="m">{o.date}</span></Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
     </>
   );
 }

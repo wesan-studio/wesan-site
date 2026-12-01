@@ -2044,8 +2044,8 @@
           "label": "MARK · IVORY",
           "file": "mark-ivory.svg",
           "href": "/brand/mark-ivory.svg",
-          "fg": "#ECE9E2",
-          "bg": "#05080E",
+          "fg": "#f6f1e6",
+          "bg": "#091113",
           "markOnly": true
         }
       ],
@@ -2057,34 +2057,34 @@
       },
       "colors": [
         [
+          "IVORY",
+          "#F6F1E6",
+          "#f6f1e6",
+          "#0b1a1d"
+        ],
+        [
+          "PETROL",
+          "#091113",
+          "#091113",
+          "#f6f1e6"
+        ],
+        [
           "INK",
-          "#0E1116",
-          "var(--ink)",
-          "var(--paper)"
+          "#0B1A1D",
+          "#0b1a1d",
+          "#f6f1e6"
         ],
         [
-          "PAPER",
-          "#E9EAEC",
-          "var(--paper)",
-          "var(--ink)"
-        ],
-        [
-          "SMOKE",
-          "#5B6068",
-          "#5B6068",
-          "var(--paper)"
-        ],
-        [
-          "STEEL",
-          "#2C5282",
-          "var(--accent)",
-          "var(--paper)"
+          "SATIN",
+          "#FFFDF6 to #A38E65",
+          "linear-gradient(107deg, #cdbd9b, #fffdf6 42%, #dccfb3 66%, #a38e65)",
+          "#0b1a1d"
         ]
       ],
       "typeHead": {
         "num": "04",
         "label": "TYPOGRAPHY",
-        "title": "Three families. One voice each."
+        "title": "Two families. One voice each."
       },
       "typography": [
         {
@@ -2094,14 +2094,8 @@
           "cssFam": "var(--font-display)"
         },
         {
-          "fam": "Newsreader",
-          "use": "SERIF · LONG-FORM",
-          "sample": "A century",
-          "cssFam": "var(--font-serif)"
-        },
-        {
           "fam": "JetBrains Mono",
-          "use": "MONO · TELEMETRY",
+          "use": "STATUS LABELS",
           "sample": "2026.05.23",
           "cssFam": "var(--font-mono)"
         }

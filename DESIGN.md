@@ -31,7 +31,7 @@ There are no inverted bands.
 
 ## The blade
 
-The W is cut from blades: a 17.7 degree slant, the top left and bottom right corners rounded, the other two sharp. The home page is built from that one form (`--slant`, `app/home.css`): the portfolio, the weeks, the measurements and the steps. A picture inside a blade is straightened again. Satin marks only what is done or proven; it is never a decoration on its own.
+The W is cut from blades: a 17.7 degree slant, the top left and bottom right corners rounded, the other two sharp. Every page is built from that one form (`--slant`, `app/blade.css`): the portfolio, the weeks, the measurements, the steps, a product's opening, a release's picture. A picture inside a blade is straightened again. Satin marks only what is done or proven; it is never a decoration on its own.
 
 ## Product colour
 
@@ -39,7 +39,11 @@ The W is cut from blades: a 17.7 degree slant, the top left and bottom right cor
 
 ## Imagery
 
-The home hero is the portfolio as blades (`public/blades`, 900 x 1200, the subject in the middle because a closed blade shows a slice). Focus products show their real screens. The weekly work is drawn from `content/activity.json`, written by `bun run activity` on the machine that has the repositories; run it before a release. Measurements live in `lib/measured.ts`, each with the file it comes from. The 1-bit dither scenes (`dither-shader.ts`) remain for news and detail pages.
+The home hero is the portfolio as blades (`public/blades`, 900 x 1200, the subject in the middle because a closed blade shows a slice). Focus products show their real screens. The weekly work is drawn from `content/activity.json`, written by `bun run activity` on the machine that has the repositories; run it before a release. Measurements live in `lib/measured.ts`, each with the file it comes from. A release about a product carries that product's blade (`lib/news.ts`), one about the company carries the mark. The 1-bit dither scenes remain only for the parked Industries page.
+
+## Inner pages
+
+`app/_components/page-head.tsx` holds the four things an inner page is made of: the opening (`PageHead`, the one `h1`), a `Section`, `Terms` and a `Table`. A page adds a figure only when it has one of its own: a product's blade or the mark. Labels that come in capitals from content are put in sentence case by `lib/text.ts`.
 
 ## Motion
 

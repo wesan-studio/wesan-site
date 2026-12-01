@@ -17,5 +17,5 @@ export default async function GameDetailPage({ params }: { params: Promise<{ slu
   const { slug } = await params;
   const p = await getProduct(slug);
   if (!p || productDivision(p) !== 'studio') notFound();
-  return <ProductDetail p={p} back={{ href: '/studio', label: '← Studio' }} />;
+  return <ProductDetail p={p} back={{ href: '/studio', label: 'Studio' }} />;
 }

@@ -1,6 +1,7 @@
 import Link from 'next/link';
-import { DetailHero } from '../_components/detail-hero';
 import { renderBlock } from '../_components/blocks';
+import { PageHead } from '../_components/page-head';
+import { SatinMark } from '../_components/satin-mark';
 import { getContent } from '@/lib/content';
 
 export const metadata = {
@@ -13,20 +14,17 @@ export default async function MissionPage() {
 
   return (
     <>
-      <DetailHero title={c.title} figure={{ scene: 'horizon', seed: 5 }} />
-      <article className="read">
-        <div className="read-col">
-          {c.body.map((b, i) => renderBlock(b, i))}
-          <hr />
-          <ul className="link-list">
+      <PageHead title={c.title} figure={<SatinMark />} />
+      <section className="ps">
+        <div className="container">
+          <article className="prose is-long">{c.body.map((b, i) => renderBlock(b, i))}</article>
+          <ul className="onward">
             {c.continue.links.map((l) => (
-              <li key={l.href + l.label}>
-                <Link href={l.href}>{l.label.replace(/ →$/, '')}<span className="m">→</span></Link>
-              </li>
+              <li key={l.href + l.label}><Link href={l.href}>{l.label.replace(/ →$/, '')}</Link></li>
             ))}
           </ul>
         </div>
-      </article>
+      </section>
     </>
   );
 }

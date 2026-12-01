@@ -17,5 +17,5 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   const { slug } = await params;
   const p = await getProduct(slug);
   if (!p || productDivision(p) !== 'software') notFound();
-  return <ProductDetail p={p} back={{ href: '/software', label: '← Software' }} />;
+  return <ProductDetail p={p} back={{ href: '/software', label: 'Software' }} />;
 }

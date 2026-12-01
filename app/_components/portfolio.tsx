@@ -45,7 +45,7 @@ export function StoreLinks({ item }: { item: PortfolioItem }) {
   );
 }
 
-/** One product in the catalogue: its colour edge, mark, name, line, status and where to get it. */
+/** One product in the catalogue: its mark, name, line, status and where to get it. */
 export function ProductRow({ item }: { item: PortfolioItem }) {
   return (
     <li className="p-row" style={accentStyle(item)}>
@@ -61,40 +61,5 @@ export function ProductRow({ item }: { item: PortfolioItem }) {
         <StatusPill item={item} />
       </div>
     </li>
-  );
-}
-
-/** Games as a store shelf: icon, name, line, status and store buttons. */
-export function GameShelf({ items }: { items: PortfolioItem[] }) {
-  return (
-    <ul className="game-shelf">
-      {items.map((item) => (
-        <li key={item.slug} className="game-tile" style={accentStyle(item)}>
-          <Link href={item.href} className="game-tile-main">
-            <ProductMark item={item} size={64} />
-            <span className="game-tile-name">{item.name}</span>
-            <span className="game-tile-line">{item.line}</span>
-          </Link>
-          <div className="game-tile-foot">
-            <StatusPill item={item} />
-            <StoreLinks item={item} />
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** Short principles as a quiet list: title on the left, sentence beside it. */
-export function Principles({ items }: { items: [string, string][] }) {
-  return (
-    <dl className="principles">
-      {items.map(([h, b]) => (
-        <div key={h}>
-          <dt>{h.charAt(0) + h.slice(1).toLowerCase()}</dt>
-          <dd>{b}</dd>
-        </div>
-      ))}
-    </dl>
   );
 }

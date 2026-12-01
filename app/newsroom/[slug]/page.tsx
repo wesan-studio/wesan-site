@@ -1,8 +1,11 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { DetailHero, sentence } from '../../_components/detail-hero';
-import { NEWS_SCENES } from '../../_components/dither-shader';
+import { BladeCut } from '../../_components/blades';
+import { PageHead } from '../../_components/page-head';
+import { SatinMark } from '../../_components/satin-mark';
 import { getContent, getNewsItem, getNewsItems, staticContent } from '@/lib/content';
+import { newsBlade } from '@/lib/news';
+import { label, sentence } from '@/lib/text';
 
 export function generateStaticParams() {
   return staticContent.collections.newsroom.map((i) => ({ slug: i.slug }));
@@ -29,57 +32,46 @@ export default async function ReleasePage({ params }: { params: Promise<{ slug: 
   const prev = idx < items.length - 1 ? items[idx + 1] : null;
   const next = idx > 0 ? items[idx - 1] : null;
 
+  const blade = newsBlade(it.slug);
+
   return (
     <>
-      <DetailHero
-        back={{ href: '/newsroom', label: '← Newsroom' }}
-        meta={[it.date, sentence(it.who)]}
+      <PageHead
+        back={{ href: '/newsroom', label: 'Newsroom' }}
         title={it.what}
         lede={it.lede}
-        figure={{ scene: NEWS_SCENES[idx % NEWS_SCENES.length], seed: idx + 2 }}
+        meta={`${it.date}, ${label(it.who)}`}
+        figure={blade ? <BladeCut slug={blade} eager /> : <SatinMark />}
       />
 
-      <article className="read">
-        <div className="read-col">
-          {it.body.map((block, i) => renderBlock(block, i))}
+      <section className="ps">
+        <div className="container">
+          <article className="prose is-long">
+            {it.body.map((block, i) => renderBlock(block, i))}
+            {it.contact && <p className="fine">{sentence(labels.pressLabel)}: <a href="/contact?topic=press#write">write to us</a></p>}
+          </article>
 
           {it.links && it.links.length > 0 && (
             <>
-              <h3>{sentence(labels.relatedLabel)}</h3>
-              <ul className="link-list">
+              <h2 className="h-3 onward-head">{sentence(labels.relatedLabel)}</h2>
+              <ul className="onward">
                 {it.links.map((l) => (
                   <li key={l.href}>
-                    {l.href.startsWith('/') ? (
-                      <Link href={l.href}>{l.label}<span className="m">→</span></Link>
-                    ) : (
-                      <a href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">{l.label}<span className="m">↗</span></a>
-                    )}
+                    {l.href.startsWith('/')
+                      ? <Link href={l.href}>{l.label}</Link>
+                      : <a href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">{l.label}</a>}
                   </li>
                 ))}
               </ul>
             </>
           )}
 
-          {it.contact && (
-            <p className="small mt-6">{sentence(labels.pressLabel)}: <a href="/contact?topic=press#write">write to us</a></p>
-          )}
-
-          <nav className="pager mt-12" aria-label="More releases">
-            {prev ? (
-              <Link href={`/newsroom/${prev.slug}`}>
-                <div className="k">← Older · {prev.date}</div>
-                <div className="t">{prev.what}</div>
-              </Link>
-            ) : <span />}
-            {next ? (
-              <Link href={`/newsroom/${next.slug}`} className="next">
-                <div className="k">Newer · {next.date} →</div>
-                <div className="t">{next.what}</div>
-              </Link>
-            ) : <span />}
+          <nav className="pager" aria-label="More releases">
+            {prev ? <Link href={`/newsroom/${prev.slug}`}><span>Older, {prev.date}</span><b>{prev.what}</b></Link> : <span />}
+            {next ? <Link href={`/newsroom/${next.slug}`} className="next"><span>Newer, {next.date}</span><b>{next.what}</b></Link> : <span />}
           </nav>
         </div>
-      </article>
+      </section>
     </>
   );
 }
