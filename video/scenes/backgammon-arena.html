@@ -1,0 +1,75 @@
+<style>
+#root { background: #B8773D; }
+#board { position: absolute; left: -60px; top: 20px; width: 1320px; height: 760px; border-radius: 40px; background: #D69B5E; box-shadow: inset 0 0 0 4px #B8773D; overflow: hidden; }
+.grain { position: absolute; inset: 0; background: url('assets/honey.jpg') 0 0 / 512px; mix-blend-mode: multiply; opacity: .4; pointer-events: none; }
+.field { position: absolute; top: 34px; height: 692px; width: 588px; border-radius: 10px; background: #CFA97E; box-shadow: inset 0 0 0 2px rgba(120,70,30,.4), inset 0 12px 30px rgba(70,35,8,.35); overflow: hidden; }
+.field svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#bar { position: absolute; left: 634px; top: 0; width: 52px; height: 760px; background: #B67A45; box-shadow: inset 2px 0 0 rgba(255,255,255,.2), inset -2px 0 0 rgba(60,30,5,.3); }
+.hinge { position: absolute; left: 13px; width: 26px; height: 92px; border-radius: 10px; background: linear-gradient(90deg, #fff, #E9E4DA 50%, #B9B2A6); box-shadow: 0 3px 8px rgba(50,25,5,.5); }
+.ch { position: absolute; width: 88px; height: 88px; margin: -44px 0 0 -44px; border-radius: 50%; }
+.ch::before { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: 5px 8px 10px rgba(40,18,0,.5); background: var(--rim); }
+.ch::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, var(--in1) 0 44%, var(--gr) 45% 52%, transparent 53%), linear-gradient(135deg, var(--f1), var(--f2)); box-shadow: inset 3px 4px 4px var(--gl), inset 0 0 0 1.5px rgba(0,0,0,.35); }
+.w { --rim: #9A7244; --f1: #FFF9EC; --f2: #EFDFC2; --in1: #F7ECD6; --gr: #C7A77E; --gl: rgba(255,255,255,.9); }
+.k { --rim: #0B0502; --f1: #5C3920; --f2: #24140A; --in1: #392011; --gr: #0E0603; --gl: rgba(255,225,190,.35); }
+.die { position: absolute; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 22px; background: linear-gradient(135deg, #E5383E, #A3161C); box-shadow: 6px 12px 16px rgba(50,15,0,.5), inset 0 3px 0 rgba(255,255,255,.3), inset 0 0 0 2px rgba(70,0,0,.5); }
+.die i { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #fff; box-shadow: 0 2px 0 rgba(80,0,0,.5); opacity: 0; }
+.halo { position: absolute; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%; box-shadow: 0 0 0 6px #FFD873, 0 0 30px 8px rgba(255,200,80,.6); opacity: 0; }
+</style>
+<div id="board"><div class="field" style="left:40px"><svg viewBox="0 0 588 692" id="f0"></svg></div><div class="field" style="left:692px"><svg viewBox="0 0 588 692" id="f1"></svg></div><div id="bar"><div class="hinge" style="top:100px"></div><div class="hinge" style="top:566px"></div></div><div class="grain"></div></div>
+<div id="men"></div>
+<script>
+const P = 98;
+['#f0', '#f1'].forEach((f) => {
+  let s = '<defs><linearGradient id="p" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#B8723C"/><stop offset="1" stop-color="#9A5A2B"/></linearGradient></defs>';
+  for (let i = 0; i < 6; i++) {
+    const x0 = i * P + 7, x1 = (i + 1) * P - 7, m = (x0 + x1) / 2, h = (x1 - x0) / 2;
+    s += `<path fill="#9A5A2B" d="M${x0} ${h}A${h} ${h} 0 0 1 ${x1} ${h}L${m} 300Z"/><path fill="#B8723C" d="M${x0} ${692 - h}A${h} ${h} 0 0 0 ${x1} ${692 - h}L${m} 392Z"/>`;
+  }
+  $(f).innerHTML = s;
+});
+// Stage places: column 0 to 11 across the two fields, row from the top or the bottom edge.
+const cx = (c) => -60 + (c < 6 ? 40 + c * P : 692 + (c - 6) * P) + P / 2;
+const cy = (side, k) => (side === 't' ? 20 + 34 + 50 + k * 90 : 780 - 34 - 50 - k * 90);
+const man = (seat, c, side, k) => { const e = document.createElement('div'); e.className = `ch ${seat}`; e.style.left = cx(c) + 'px'; e.style.top = cy(side, k) + 'px'; $('#men').append(e); return e; };
+const stack = (seat, c, side, n) => Array.from({ length: n }, (_, k) => man(seat, c, side, k));
+stack('k', 1, 't', 2); stack('w', 3, 't', 3); stack('k', 5, 'b', 3); stack('w', 1, 'b', 4);
+const from = stack('w', 4, 'b', 3); stack('k', 7, 't', 3); stack('w', 10, 't', 2); stack('k', 9, 'b', 2); const goal = stack('w', 8, 'b', 1); stack('k', 11, 'b', 4); stack('w', 6, 't', 1);
+const PIPS = { 1: [[50, 50]], 2: [[28, 28], [72, 72]], 3: [[27, 27], [50, 50], [73, 73]], 4: [[28, 28], [72, 28], [28, 72], [72, 72]], 5: [[27, 27], [73, 27], [50, 50], [27, 73], [73, 73]], 6: [[28, 25], [72, 25], [28, 50], [72, 50], [28, 75], [72, 75]] };
+const die = (x, y) => {
+  const e = document.createElement('div'); e.className = 'die'; e.style.left = x + 'px'; e.style.top = y + 'px';
+  const faces = {};
+  for (const v of [1, 2, 3, 4, 5, 6]) faces[v] = PIPS[v].map(([a, b]) => { const i = document.createElement('i'); i.style.left = a + '%'; i.style.top = b + '%'; e.append(i); return i; });
+  $('#men').append(e);
+  return { e, show: (v, at) => { tl.set(e.querySelectorAll('i'), { opacity: 0 }, at); tl.set(faces[v], { opacity: 1 }, at + 0.001); }, first: (v) => gsap.set(faces[v], { opacity: 1 }) };
+};
+const d1 = die(540, 400), d2 = die(662, 400);
+d1.first(4); d2.first(3);
+const halo = document.createElement('div'); halo.className = 'halo'; $('#men').prepend(halo);
+// The dice are thrown across the bar.
+const faces1 = [2, 6, 1, 5, 3, 4], faces2 = [5, 1, 6, 2, 4, 3];
+tl.to([d1.e, d2.e], { x: -420, y: 190, opacity: 0, duration: 0.35, ease: 'power2.in' }, 0.25);
+tl.fromTo(d1.e, { x: 620, y: -210, rotation: -420, opacity: 1 }, { x: 0, y: 0, rotation: 0, duration: 1.15, ease: 'power3.out', immediateRender: false }, 0.75);
+tl.fromTo(d2.e, { x: 640, y: -120, rotation: 360, opacity: 1 }, { x: 0, y: 0, rotation: 0, duration: 1.3, ease: 'power3.out', immediateRender: false }, 0.82);
+faces1.forEach((v, i) => d1.show(v, 0.76 + i * 0.13)); faces2.forEach((v, i) => d2.show(v, 0.84 + i * 0.14));
+// Four and three: one checker goes the whole way, over the bar.
+const mover = from[2];
+const hx = cx(4), hy = cy('b', 2);
+gsap.set(halo, { left: hx, top: hy });
+tl.to(halo, { opacity: 1, duration: 0.3 }, 2.3);
+function go(el, dx, dy, at, dur) {
+  tl.to(el, { x: dx, duration: dur, ease: 'power2.inOut' }, at);
+  tl.to(el, { y: dy - 130, scale: 1.22, duration: dur / 2, ease: 'power2.out' }, at).to(el, { y: dy, scale: 1, duration: dur / 2, ease: 'power2.in' }, at + dur / 2);
+}
+tl.set(mover, { zIndex: 5 }, 2.5);
+tap(hx, hy, 2.75, mover);
+tl.to(halo, { opacity: 0, duration: 0.25 }, 2.95);
+go(mover, cx(8) - hx, cy('b', 1) - hy, 3, 0.95);
+tl.to(d1.e, { opacity: 0.45, duration: 0.3 }, 3.9);
+const second = from[1];
+gsap.set(second, { zIndex: 4 });
+go(second, cx(7) - cx(4), cy('b', 0) - cy('b', 1), 4.35, 0.85);
+tl.to(d2.e, { opacity: 0.45, duration: 0.3 }, 5.15);
+// The game is set back for the next throw.
+tl.to([mover, second], { x: 0, y: 0, duration: 0.9, ease: 'power3.inOut', stagger: 0.12 }, 6.4);
+tl.to([d1.e, d2.e], { opacity: 1, duration: 0.5 }, 6.9);
+</script>

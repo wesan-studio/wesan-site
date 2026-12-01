@@ -1,0 +1,50 @@
+<style>
+#root { background: radial-gradient(120% 120% at 30% 0%, #2a4d54, #050c0e 75%); color: #f6f1e6; }
+.pane { position: absolute; left: 260px; width: 680px; border-radius: 44px; background: #0d181b; box-shadow: inset 0 0 0 2px rgba(246,241,230,.1), 0 40px 80px -24px rgba(0,0,0,.8); }
+.mod { position: absolute; left: 36px; right: 36px; height: 104px; display: flex; align-items: center; gap: 28px; }
+.mod svg { font-size: 44px; color: #cdbd9b; } .mod b { display: block; font-size: 35px; font-weight: 600; } .mod span { font-size: 28px; color: #88928f; }
+.sw { position: relative; margin-left: auto; width: 104px; height: 60px; border-radius: 30px; background: #2a3a3e; overflow: hidden; }
+.sw i { position: absolute; inset: 0; background: linear-gradient(90deg, #cdbd9b, #fffdf6 55%, #dccfb3); opacity: 0; }
+.sw u { position: absolute; left: 6px; top: 6px; width: 48px; height: 48px; border-radius: 50%; background: #f6f1e6; box-shadow: 0 4px 10px rgba(0,0,0,.4); }
+.layer { position: absolute; left: 220px; width: 760px; height: 138px; border-radius: 40px; background: #0d181b; box-shadow: inset 0 0 0 2px rgba(246,241,230,.12), 0 30px 60px -24px rgba(0,0,0,.8); display: flex; align-items: center; justify-content: space-between; padding: 0 48px; font-size: 40px; font-weight: 600; letter-spacing: -0.02em; }
+.layer span { font-size: 28px; font-weight: 500; color: #88928f; letter-spacing: 0; }
+.layer.on::after { content: ''; }
+.glow { position: absolute; inset: 0; border-radius: 40px; box-shadow: inset 0 0 0 4px #dccfb3, 0 0 60px -10px rgba(220,207,179,.7); opacity: 0; }
+#photo { position: absolute; left: 552px; top: 96px; width: 96px; height: 96px; margin-top: -48px; border-radius: 30px; background: linear-gradient(135deg, #fffdf6, #cdbd9b); color: #0d181b; display: grid; place-items: center; font-size: 50px; box-shadow: 0 20px 40px -10px rgba(0,0,0,.7); opacity: 0; }
+</style>
+<div class="scene" id="a">
+  <div class="pane" style="top:54px;height:692px">
+    <div class="mod" style="top:30px">{{icon:layers}}<div><b>Commerce</b><span>Products, orders</span></div><div class="sw on"><i></i><u></u></div></div>
+    <div class="mod" style="top:158px">{{icon:image}}<div><b>Content studio</b><span>Scenes, captions</span></div><div class="sw"><i></i><u></u></div></div>
+    <div class="mod" style="top:286px">{{icon:send}}<div><b>Publishing</b><span>Instagram, TikTok</span></div><div class="sw"><i></i><u></u></div></div>
+    <div class="mod" style="top:414px">{{icon:repeat}}<div><b>Workflows</b><span>Long jobs, a queue</span></div><div class="sw"><i></i><u></u></div></div>
+    <div class="mod" style="top:542px">{{icon:layout-dashboard}}<div><b>Admin panel</b><span>One design system</span></div><div class="sw on"><i></i><u></u></div></div>
+  </div>
+</div>
+<div class="scene" id="b">
+  <div class="layer" style="top:62px">Levios AI<span>The app</span><div class="glow"></div></div>
+  <div class="layer" style="top:240px">Levios<span>Brand, scenes</span><div class="glow"></div></div>
+  <div class="layer" style="top:418px">wesanjs<span>Modules</span><div class="glow"></div></div>
+  <div class="layer" style="top:596px">Ground<span>PostgreSQL, queue</span><div class="glow"></div></div>
+  <div id="photo">{{icon:image}}</div>
+</div>
+<script>
+park('#b');
+gsap.set('.sw.on u', { x: 44 }); gsap.set('.sw.on i', { opacity: 1 });
+[1, 2, 3].forEach((n, k) => {
+  const sw = $$('#a .sw')[n], at = 0.7 + k * 0.75;
+  tap(856, 54 + 30 + n * 128 + 52, at, sw);
+  tl.to(sw.querySelector('u'), { x: 44, duration: 0.45, ease: 'back.out(1.6)' }, at).to(sw.querySelector('i'), { opacity: 1, duration: 0.25 }, at);
+});
+trade('#a', '#b', 3.1);
+// One photo goes down through the layers and comes back up as a post.
+tl.fromTo('#photo', { opacity: 0, scale: 0.6, top: 131 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.8)', immediateRender: false }, 4);
+[0, 1, 2, 3].forEach((n) => {
+  tl.to($$('.glow')[n], { opacity: 1, duration: 0.25 }, 4 + n * 0.55).to($$('.glow')[n], { opacity: n ? 0 : 0.35, duration: 0.6 }, 4.4 + n * 0.55);
+  if (n) tl.to('#photo', { top: 131 + n * 178, duration: 0.45, ease: 'power3.inOut' }, 3.85 + n * 0.55);
+});
+tl.to('#photo', { top: 131, duration: 0.8, ease: 'power3.inOut' }, 6);
+tl.to($$('.glow')[0], { opacity: 1, duration: 0.3 }, 6.45);
+tl.set('#a .sw:not(.on) u', { x: 0 }, 6.5).set('#a .sw:not(.on) i', { opacity: 0 }, 6.5);
+trade('#b', '#a', 7);
+</script>

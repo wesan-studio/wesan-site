@@ -37,7 +37,7 @@ export async function ProductDetail({ p, back }: { p: ProductPage; back: { href:
         title={p.title}
         lede={p.lede}
         meta={`${p.name}, ${sentence(p.status).toLowerCase()}. ${p.meta.split(' · ').join(', ')}`}
-        figure={item && <BladeCut slug={p.slug} eager />}
+        figure={item && <BladeCut slug={p.slug} eager film="play" />}
       >
         {links.map((l, i) => (
           <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={`btn${i === 0 && l.kind !== 'instagram' ? ' solid' : ''}`}>

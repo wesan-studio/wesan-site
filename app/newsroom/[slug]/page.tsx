@@ -41,7 +41,7 @@ export default async function ReleasePage({ params }: { params: Promise<{ slug: 
         title={it.what}
         lede={it.lede}
         meta={`${it.date}, ${label(it.who)}`}
-        figure={blade ? <BladeCut slug={blade} eager /> : <SatinMark />}
+        figure={blade ? <BladeCut slug={blade} eager film="play" /> : <SatinMark />}
       />
 
       <section className="ps">

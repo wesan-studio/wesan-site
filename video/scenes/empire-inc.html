@@ -1,0 +1,54 @@
+<style>
+#root { background: radial-gradient(120% 120% at 30% 0%, #37cf7a, #0f6b3a 75%); color: #111; }
+.card { position: absolute; left: 250px; width: 700px; background: #faf8f5; border-radius: 44px; box-shadow: inset 0 0 0 2px #ebe7e0, 0 36px 70px -28px rgba(0,50,20,.65); }
+.lab { font-size: 28px; font-weight: 700; color: #333; }
+.green { color: #2a9d63; }
+#rev { top: 66px; height: 224px; padding: 34px 46px; }
+#rev .v { font-size: 92px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.15; }
+#rev .v small { font-size: 40px; color: #111; letter-spacing: 0; }
+#pulse { position: absolute; right: 46px; top: 44px; width: 96px; height: 96px; border-radius: 50%; box-shadow: inset 0 0 0 3px #d9e8df; display: grid; place-items: center; font-size: 46px; color: #2a9d63; }
+.biz { height: 190px; display: flex; align-items: center; gap: 30px; padding: 0 40px; }
+.biz .ic { width: 104px; height: 104px; border-radius: 50%; display: grid; place-items: center; font-size: 50px; }
+.biz b { display: block; font-size: 38px; font-weight: 800; letter-spacing: -0.02em; } .biz .p { font-size: 36px; font-weight: 800; } .biz .p small { color: #111; font-size: 26px; }
+.biz .r { margin-left: auto; display: grid; justify-items: end; gap: 14px; } .biz .lvl { font-size: 28px; font-weight: 700; }
+.up { height: 76px; padding: 0 30px; border-radius: 38px; background: #2a9d63; color: #fff; display: grid; place-items: center; font-size: 30px; font-weight: 600; }
+.coin { position: absolute; padding: 8px 24px; border-radius: 34px; font-size: 38px; font-weight: 800; color: #fff; background: #111; box-shadow: 0 14px 30px -8px rgba(0,50,20,.7); opacity: 0; }
+#port { top: 50px; height: 700px; padding: 44px 46px; }
+#port .v { font-size: 96px; font-weight: 800; letter-spacing: -0.04em; }
+#chart { position: absolute; left: 46px; right: 46px; top: 300px; width: 608px; height: 240px; overflow: visible; }
+.mk { position: absolute; bottom: 40px; width: 190px; height: 110px; border-radius: 28px; display: grid; place-items: center; font-size: 30px; font-weight: 600; }
+</style>
+<div class="scene" id="a">
+  <div class="card" id="rev"><div class="lab">Revenue</div><div class="v green num">$<span id="r">41.3</span>K<small>/hr</small></div><div id="pulse">{{icon:activity}}</div></div>
+  <div class="card biz" style="top:318px"><div class="ic" style="background:#e5f6ec;color:#2a9d63">{{icon:briefcase}}</div><div><b>Corner store</b><div class="p green num">+$<span id="p">5.3</span>K<small>/hr</small></div></div><div class="r"><div class="lvl num">LVL <span id="l">3</span></div><div class="up" id="u1">Upgrade</div></div></div>
+  <div class="card biz" style="top:536px"><div class="ic" style="background:#fff0e4;color:#e2712a">{{icon:coffee}}</div><div><b>Lemonade</b><div class="p green num">+$<span id="p2">1.3</span>K<small>/hr</small></div></div><div class="r"><div class="lvl num">LVL <span id="l2">8</span></div><div class="up" id="u2">Upgrade</div></div></div>
+</div>
+<div class="scene" id="b">
+  <div class="card" id="port"><div class="lab">Portfolio value</div><div class="v num">$<span id="pv">6.1</span>K</div><div style="font-size:36px;font-weight:700" class="green">Today up</div>
+    <svg id="chart" viewBox="0 0 608 240"><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a9d63" stop-opacity=".35"/><stop offset="1" stop-color="#2a9d63" stop-opacity="0"/></linearGradient></defs><path id="area" fill="url(#g)" opacity="0"/><path id="line" fill="none" stroke="#2a9d63" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="mk" style="left:46px;background:#eef3ff;color:#2f6df6">Stocks</div><div class="mk" style="left:255px;background:#fff0e4;color:#e2712a">Crypto</div><div class="mk" style="right:46px;background:#e5f9ec;color:#22b35e">Property</div>
+  </div>
+</div>
+<script>
+park('#b');
+const pts = [[0, 205], [80, 180], [150, 192], [230, 130], [300, 148], [380, 92], [450, 104], [530, 46], [608, 24]];
+const d = 'M' + pts.map((p) => p.join(' ')).join('L');
+$('#line').setAttribute('d', d); $('#area').setAttribute('d', d + 'L608 240L0 240Z');
+const len = $('#line').getTotalLength();
+gsap.set('#line', { strokeDasharray: len, strokeDashoffset: len });
+function coin(x, y, text, at) {
+  const c = document.createElement('div'); c.className = 'coin num'; c.textContent = text; c.style.left = x + 'px'; c.style.top = y + 'px'; $('#a').append(c);
+  tl.fromTo(c, { y: 20, opacity: 0, scale: 0.8 }, { y: -50, opacity: 1, scale: 1, duration: 0.4, immediateRender: false }, at).to(c, { y: -110, opacity: 0, duration: 0.5, ease: 'power2.in' }, at + 0.45);
+}
+tap(846, 450, 0.8, '#u1'); coin(650, 344, '+$0.3K', 0.9); count('#l', 4, 0.9, 0.1); count('#p', 5.6, 0.9, 0.5, 0.1); count('#r', 41.6, 1, 0.6, 0.1);
+tl.to('#pulse', { scale: 1.15, duration: 0.15 }, 1).to('#pulse', { scale: 1, duration: 0.5 }, 1.15);
+tap(846, 668, 1.9, '#u2'); coin(650, 562, '+$0.3K', 2); count('#l2', 9, 2, 0.1); count('#p2', 1.6, 2, 0.5, 0.1); count('#r', 41.9, 2.1, 0.6, 0.1);
+tl.to('#pulse', { scale: 1.15, duration: 0.15 }, 2.1).to('#pulse', { scale: 1, duration: 0.5 }, 2.25);
+trade('#a', '#b', 3.2);
+tl.to('#line', { strokeDashoffset: 0, duration: 1.7, ease: 'power2.inOut' }, 3.6);
+tl.to('#area', { opacity: 1, duration: 0.8 }, 4.9);
+count('#pv', 6.5, 3.7, 1.5, 0.1);
+tl.from('.mk', { y: 30, opacity: 0, duration: 0.5, stagger: 0.08, immediateRender: false }, 4.9);
+put('#r', 41.3, 6.5); put('#l', 3, 6.5); put('#p', 5.3, 6.5); put('#l2', 8, 6.5); put('#p2', 1.3, 6.5);
+trade('#b', '#a', 7);
+</script>

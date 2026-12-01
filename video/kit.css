@@ -1,0 +1,12 @@
+/* The stage every blade scene stands on: 1200 x 800, shown about half that size, and as a narrow slice of
+   its middle while the blade is closed. What matters sits in the middle; type is at least 28px. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1200px; height: 800px; overflow: hidden; }
+#root { position: relative; width: 1200px; height: 800px; overflow: hidden; font-family: 'Inter', sans-serif; font-size: 30px; line-height: 1.25; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; }
+.scene { position: absolute; inset: 0; }
+.abs { position: absolute; }
+.row { display: flex; align-items: center; }
+.num { font-variant-numeric: tabular-nums; }
+svg.ico { width: 1em; height: 1em; display: block; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* The finger: a soft disc that comes down on what it taps. */
+.tap { position: absolute; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: rgba(255, 255, 255, 0.34); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55), 0 12px 30px rgba(0, 0, 0, 0.25); opacity: 0; }

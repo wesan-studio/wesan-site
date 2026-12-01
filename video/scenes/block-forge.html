@@ -1,0 +1,59 @@
+<style>
+@font-face { font-family: 'Score'; src: url('assets/score.ttf'); }
+#root { background: radial-gradient(120% 110% at 35% 0%, #2c4a86, #0d1526 70%); color: #fff; }
+#score { position: absolute; left: 0; right: 0; top: 18px; text-align: center; font-family: 'Score'; font-size: 92px; line-height: 1.2; letter-spacing: 0.01em; text-shadow: 0 6px 0 rgba(0,0,0,.35); }
+#board { position: absolute; left: 314px; top: 138px; width: 572px; height: 572px; border-radius: 30px; background: #0b1120; box-shadow: inset 0 0 0 3px rgba(255,255,255,.06), 0 40px 80px -30px #000; }
+.cell { position: absolute; width: 64px; height: 64px; border-radius: 13px; background: #1a2234; }
+.blk { position: absolute; width: 64px; height: 64px; border-radius: 13px; box-shadow: inset 0 5px 0 rgba(255,255,255,.35), inset 0 -7px 0 rgba(0,0,0,.2), inset 5px 0 0 rgba(255,255,255,.1); }
+#piece { position: absolute; left: 0; top: 0; filter: drop-shadow(0 24px 20px rgba(0,0,0,.55)); }
+.beam { position: absolute; background: #8ff3ff; box-shadow: 0 0 50px 10px rgba(80,230,255,.8); border-radius: 12px; opacity: 0; }
+#plus { position: absolute; left: 0; right: 0; top: 380px; text-align: center; font-family: 'Score'; font-size: 120px; color: #fff; text-shadow: 0 0 40px rgba(80,230,255,.9), 0 8px 0 rgba(0,0,0,.35); opacity: 0; }
+</style>
+<div id="score" class="num"><span id="s">4820</span></div>
+<div id="board"></div><div id="piece"></div>
+<div class="beam" id="bh"></div><div class="beam" id="bv"></div>
+<div id="plus">+180</div>
+<script>
+const N = 8, STEP = 69, PAD = 13;
+const COLOR = { r: '#f4525e', o: '#ff9a35', y: '#ffd23f', g: '#58cc5c', b: '#3ba5f7', p: '#9b5cf6', k: '#f765c4' };
+// Row 5 and column 3 each miss the cells the L piece brings.
+const MAP = ['..yy.rrg', 'bb.o..gg', 'b..opp..', 'kk.oppb.', '.kgob.rr', 'ggg..yrr', '..po.kkb', '.ppo..bb'];
+const at = (c, r) => ({ left: PAD + c * STEP, top: PAD + r * STEP });
+const board = $('#board');
+const put_ = (parent, c, r, color, cls) => { const e = document.createElement('div'); e.className = cls; const p = at(c, r); e.style.left = p.left + 'px'; e.style.top = p.top + 'px'; if (color) e.style.background = color; parent.append(e); return e; };
+for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) put_(board, c, r, null, 'cell');
+// Rows are completed where the piece lands: fill what the two lines need.
+const grid = MAP.map((row) => row.split(''));
+grid[5] = 'ggg..yrr'.split(''); // row 5 waits for columns 3 and 4
+['o', 'o', 'o', 'o', 'o', '.', 'o', 'o'].forEach((v, r) => { if (r !== 5) grid[r][3] = r === 0 ? 'y' : r === 1 || r === 2 ? 'o' : r === 3 ? 'b' : r === 4 ? 'b' : 'p'; });
+grid[5][3] = '.'; grid[5][4] = '.'; grid[6][4] = '.'; grid[4][4] = 'b';
+const blocks = [];
+grid.forEach((row, r) => row.forEach((k, c) => { if (k !== '.') { const e = put_(board, c, r, COLOR[k], 'blk'); blocks.push({ e, r, c }); } }));
+// The piece: two cells across and one under the second.
+const piece = $('#piece'), bits = [[3, 5], [4, 5], [4, 6]].map(([c, r]) => ({ e: put_(piece, c, r, COLOR.g, 'blk'), r, c }));
+gsap.set(piece, { x: 314, y: 138 });
+// The film opens on a board with the piece waiting under it.
+gsap.set(piece, { x: 314 - 10, y: 138 + 198, scale: 0.62, transformOrigin: '300px 420px' });
+tl.set('.tap', { left: 596, top: 740, scale: 1.4, opacity: 0 }, 0.2).to('.tap', { scale: 1, opacity: 1, duration: 0.3 }, 0.5);
+tl.to(piece, { scale: 1, y: 138 + 110, x: 314 + 60, duration: 0.55 }, 0.8).to('.tap', { left: 650, top: 640, duration: 0.55 }, 0.8);
+tl.to(piece, { x: 314 + 150, y: 138 - 150, duration: 0.8, ease: 'power2.inOut' }, 1.3).to('.tap', { left: 740, top: 400, duration: 0.8, ease: 'power2.inOut' }, 1.3);
+tl.to(piece, { x: 314, y: 138, duration: 0.6, ease: 'power3.inOut' }, 2.1).to('.tap', { left: 600, top: 560, duration: 0.6, ease: 'power3.inOut' }, 2.1);
+tl.to('.tap', { scale: 1.4, opacity: 0, duration: 0.3 }, 2.75);
+tl.to(piece, { scale: 0.95, duration: 0.08 }, 2.7).to(piece, { scale: 1, duration: 0.35, ease: 'back.out(3)' }, 2.78);
+// The row and the column burn.
+gsap.set('#bh', { left: 314, top: 138 + PAD + 5 * STEP + 14, width: 572, height: 36, scaleX: 0 });
+gsap.set('#bv', { left: 314 + PAD + 3 * STEP + 14, top: 138, width: 36, height: 572, scaleY: 0 });
+tl.to('#bh', { scaleX: 1, opacity: 1, duration: 0.3 }, 3.2).to('#bv', { scaleY: 1, opacity: 1, duration: 0.3 }, 3.28);
+const gone = [...blocks.filter((b) => b.r === 5 || b.c === 3).map((b) => ({ ...b })), ...bits.filter((b) => b.r === 5)];
+gone.forEach((b) => tl.to(b.e, { scale: 0, rotation: 40, opacity: 0, duration: 0.4, ease: 'back.in(1.6)' }, 3.42 + (Math.abs(b.c - 3) + Math.abs(b.r - 5)) * 0.035));
+tl.to('#bh, #bv', { opacity: 0, duration: 0.5 }, 3.75);
+tl.fromTo('#plus', { scale: 0.6, opacity: 0, y: 30 }, { scale: 1, opacity: 1, y: 0, duration: 0.5, ease: 'back.out(2)', immediateRender: false }, 3.7).to('#plus', { y: -70, opacity: 0, duration: 0.5, ease: 'power2.in' }, 4.6);
+count('#s', 5000, 3.8, 0.9, 10);
+tl.to('#score', { scale: 1.12, duration: 0.2 }, 3.8).to('#score', { scale: 1, duration: 0.6 }, 4.1);
+// The board fills again, and the next piece comes up.
+tl.to(bits[2].e, { scale: 0, duration: 0.3, ease: 'back.in(1.6)' }, 5.6);
+gone.filter((b) => !bits.some((x) => x.e === b.e)).forEach((b) => tl.fromTo(b.e, { scale: 0, rotation: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: 'back.out(1.7)', immediateRender: false }, 6 + (b.r + b.c) * 0.04));
+tl.set(piece, { x: 304, y: 336 + 160, scale: 0.62 }, 6.4).set(bits.map((b) => b.e), { scale: 1, rotation: 0, opacity: 1 }, 6.4);
+tl.to(piece, { y: 336, duration: 0.8 }, 7);
+tl.to('#s', { textContent: 4820, duration: 0.6, ease: 'power2.inOut', snap: { textContent: 10 } }, 7.2);
+</script>

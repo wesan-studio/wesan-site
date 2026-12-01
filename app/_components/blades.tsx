@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState, type CSSProperties } from 'react';
+import { BladeFilm } from './blade-film';
 import type { PortfolioItem } from '@/lib/portfolio';
 
 /**
@@ -23,7 +24,7 @@ export function Blades({ items, label = 'Products' }: { items: PortfolioItem[]; 
           onPointerEnter={(e) => { if (e.pointerType === 'mouse') setOpen(i); }}
         >
           <Link href={item.href} className="blade-link" aria-label={`${item.name}, ${item.statusLabel}`} onFocus={() => setOpen(i)}>
-            <BladeCut slug={item.slug} eager={i === 0} />
+            <BladeCut slug={item.slug} eager={i === 0} film={i === open ? 'play' : 'wait'} />
             <span className="blade-text" aria-hidden="true">
               <span className="blade-name">{item.name}</span>
               <span className="blade-line">{item.line}</span>
@@ -36,11 +37,12 @@ export function Blades({ items, label = 'Products' }: { items: PortfolioItem[]; 
   );
 }
 
-/** One blade with a product's picture, straightened inside the slant. */
-export function BladeCut({ slug, eager = false }: { slug: string; eager?: boolean }) {
+/** One blade with a product's picture, straightened inside the slant. The picture is the film's first frame. */
+export function BladeCut({ slug, eager = false, film }: { slug: string; eager?: boolean; film?: 'play' | 'wait' }) {
   return (
     <span className="blade-cut">
-      <Image unoptimized className="blade-art" src={`/blades/${slug}.webp`} alt="" width={900} height={1200} preload={eager} />
+      <Image unoptimized className="blade-art" src={`/blades/${slug}.webp`} alt="" width={1200} height={800} preload={eager} />
+      {film && <BladeFilm slug={slug} open={film === 'play'} />}
     </span>
   );
 }

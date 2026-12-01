@@ -16,8 +16,9 @@ main { overflow-x: clip; }
 .ph.has-figure { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); min-height: min(calc(100dvh - var(--nav-h)), 820px); }
 .ph.has-figure h1 { font-size: clamp(36px, 4.6vw, 68px); }
 .ph-figure > svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 24px 32px light-dark(rgba(11, 26, 29, 0.22), rgba(0, 0, 0, 0.5))); }
-/* The blade runs off the right edge, the way the hero's row does. */
-.ph-figure > .blade-cut { --bh: clamp(320px, 58vh, 560px); width: calc(100% + (100vw - min(100vw, var(--frame) + 2 * var(--gutter))) / 2 + var(--gutter) - var(--bh) * var(--lean) / 2 - 12px); margin-left: calc(var(--bh) * var(--lean) / 2); border-radius: 88px 6px 88px 6px; }
+/* The blade runs off the right edge, the way the hero's row does. Its height follows the width so that the
+   slant leaves the middle of the film whole. */
+.ph-figure > .blade-cut { --bh: clamp(320px, min(34vw, 74vh), 640px); width: calc(100% + (100vw - min(100vw, var(--frame) + 2 * var(--gutter))) / 2 + var(--gutter) - var(--bh) * var(--lean) / 2 - 12px); margin-left: calc(var(--bh) * var(--lean) / 2); border-radius: 88px 6px 88px 6px; }
 /* Nothing dims a blade that stands alone. */
 .ph-figure .blade-art, .release-cut .blade-art { filter: none; }
 @media (max-width: 860px) {

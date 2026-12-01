@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // One scope per film, shared by the scenes that are pasted after it.
+    "video/kit.js",
   ]),
 ]);
 

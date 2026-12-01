@@ -39,7 +39,7 @@ The W is cut from blades: a 17.7 degree slant, the top left and bottom right cor
 
 ## Imagery
 
-The home hero is the portfolio as blades (`public/blades`, 900 x 1200, the subject in the middle because a closed blade shows a slice). Focus products show their real screens. The weekly work is drawn from `content/activity.json`, written by `bun run activity` on the machine that has the repositories; run it before a release. Measurements live in `lib/measured.ts`, each with the file it comes from. A release about a product carries that product's blade (`lib/news.ts`), one about the company carries the mark. The 1-bit dither scenes remain only for the parked Industries page.
+The home hero is the portfolio as blades. Each blade is a film of its product, drawn from the product's own interface parts rather than recorded: 1200 x 800, eight seconds, silent, ending on the frame it starts with, the subject in the middle because a closed blade shows a slice. A scene lives in `video/scenes/<slug>.html`; `bun run films [slug]` takes fonts, icons and artwork from the product repositories next to this one and writes `public/blades/<slug>.mp4` and its first frame as `<slug>.webp`. Focus products show their real screens. The weekly work is drawn from `content/activity.json`, written by `bun run activity` on the machine that has the repositories; run it before a release. Measurements live in `lib/measured.ts`, each with the file it comes from. A release about a product carries that product's blade (`lib/news.ts`), one about the company carries the mark. The 1-bit dither scenes remain only for the parked Industries page.
 
 ## Inner pages
 
@@ -47,4 +47,4 @@ The home hero is the portfolio as blades (`public/blades`, 900 x 1200, the subje
 
 ## Motion
 
-Nothing starts hidden. The hero's blades rise once, in order; a blade gives its room to the next on a 520ms ease-out; the light on the closing W follows the pointer on a spring (`satin-mark.tsx`). The measurement tabs are Smooth Tab from `@wesanjs/interactive`. UI transitions stay under 300ms, nothing moves under reduced motion.
+Nothing starts hidden. The hero's blades rise once, in order; a blade gives its room to the next on a 520ms ease-out, and only the open blade's film plays (`blade-film.tsx`: on a phone the one in the middle, never off screen, the first frame alone under reduced motion or data saving); the light on the closing W follows the pointer on a spring (`satin-mark.tsx`). The measurement tabs are Smooth Tab from `@wesanjs/interactive`. UI transitions stay under 300ms, nothing moves under reduced motion.

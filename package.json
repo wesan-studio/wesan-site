@@ -8,7 +8,8 @@
     "start": "next start -H 127.0.0.1",
     "lint": "eslint",
     "test": "bun test lib",
-    "activity": "bun scripts/activity.ts"
+    "activity": "bun scripts/activity.ts",
+    "films": "bun video/build.ts"
   },
   "dependencies": {
     "motion": "12.23.25",
@@ -24,6 +25,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.6",
+    "gsap": "3.15.0",
     "typescript": "^5"
   },
   "ignoreScripts": [

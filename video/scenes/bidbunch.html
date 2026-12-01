@@ -1,0 +1,52 @@
+<style>
+@font-face { font-family: 'Display'; src: url('assets/display.ttf'); }
+#root { background: radial-gradient(70% 70% at 20% 0%, #6f8f16, transparent 70%), radial-gradient(70% 80% at 100% 100%, #4b6110, transparent 70%), #101216; color: #f5f7ef; }
+b, .d { font-family: 'Display'; }
+.pl { position: absolute; top: 30px; width: 158px; height: 120px; border-radius: 28px; background: #1c1f26; box-shadow: inset 0 0 0 3px #2b2f38; display: grid; place-items: center; align-content: center; gap: 2px; font-size: 30px; font-weight: 600; }
+.pl span { font-size: 28px; color: #8b919d; }
+.pl i { position: absolute; inset: 0; border-radius: 28px; box-shadow: inset 0 0 0 5px #c8f43a; opacity: 0; }
+#card { position: absolute; left: 340px; top: 172px; width: 520px; height: 378px; perspective: 1600px; }
+.face { position: absolute; inset: 0; border-radius: 40px; overflow: hidden; background: #2b2417; box-shadow: 0 0 0 8px #c8f43a, 0 40px 80px -24px #000; backface-visibility: hidden; }
+.face img { display: block; width: 100%; height: 286px; object-fit: cover; object-position: 50% 22%; }
+.face div { padding: 14px 30px; font-family: 'Display'; font-size: 48px; line-height: 1.2; }
+#clock { position: absolute; left: 726px; top: 186px; width: 116px; height: 116px; }
+#clock svg { position: absolute; inset: 0; transform: rotate(-90deg); } #clock b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 48px; }
+#bid { position: absolute; left: 340px; top: 560px; width: 520px; display: flex; align-items: baseline; justify-content: space-between; }
+#bid .d { font-size: 92px; line-height: 1.1; color: #c8f43a; } #lead { font-size: 34px; font-weight: 600; color: #c8f43a; }
+.add { position: absolute; top: 668px; height: 100px; border-radius: 34px; background: #c8f43a; color: #13160a; display: grid; place-items: center; font-family: 'Display'; font-size: 44px; box-shadow: 0 8px 0 #7c9c14; }
+#sold { position: absolute; left: 50%; top: 292px; transform: translateX(-50%) rotate(-8deg); padding: 6px 44px 14px; border-radius: 26px; background: #c8f43a; color: #13160a; font-family: 'Display'; font-size: 110px; line-height: 1.15; box-shadow: 0 30px 60px -10px #000; opacity: 0; }
+</style>
+<div class="pl" style="left:248px"><b>Eli</b><span class="num">100</span><i></i></div><div class="pl" style="left:430px"><b>Finn</b><span class="num">89</span><i></i></div><div class="pl" style="left:612px"><b>You</b><span class="num" id="you">88</span><i></i></div><div class="pl" style="left:794px"><b>Zoe</b><span class="num">100</span><i></i></div>
+<div id="card"><div class="face" id="f2"><img src="assets/fenrir.webp"><div>Fenrir</div></div><div class="face" id="f1"><img src="assets/odin.webp"><div>Odin</div></div></div>
+<div id="clock"><svg viewBox="0 0 116 116"><circle cx="58" cy="58" r="54" fill="#101216"/><circle cx="58" cy="58" r="50" fill="none" stroke="#3a4413" stroke-width="10"/><circle id="arc" cx="58" cy="58" r="50" fill="none" stroke="#c8f43a" stroke-width="10" stroke-linecap="round"/></svg><b class="num" id="sec">14</b></div>
+<div id="bid"><span class="d num" id="n">12</span><span id="lead">You lead</span></div>
+<div class="add" id="one" style="left:340px;width:250px">+1</div><div class="add" id="two" style="left:610px;width:250px">+2</div>
+<div id="sold">Sold</div>
+<script>
+const C = 2 * Math.PI * 50;
+gsap.set('#arc', { strokeDasharray: C, strokeDashoffset: 0 });
+gsap.set('#f2', { rotationY: 180 });
+const ring = $$('.pl i');
+gsap.set(ring[2], { opacity: 1 });
+const lead = (i, at) => { tl.to(ring, { opacity: 0, duration: 0.15 }, at).to(ring[i], { opacity: 1, duration: 0.2 }, at + 0.05); };
+tl.to('#arc', { strokeDashoffset: C, duration: 4.4, ease: 'none' }, 0.4);
+tl.to('#sec', { textContent: 0, duration: 4.4, ease: 'none', snap: { textContent: 1 } }, 0.4);
+// Finn raises, you answer, and answer again.
+tl.to('.pl:nth-of-type(2)', { y: -14, duration: 0.2 }, 1).to('.pl:nth-of-type(2)', { y: 0, duration: 0.5 }, 1.2);
+lead(1, 1.05); count('#n', 13, 1.05, 0.15); tl.set('#lead', { textContent: 'Finn leads' }, 1.1);
+tap(735, 718, 1.95, '#two'); lead(2, 2); count('#n', 15, 2, 0.2); tl.set('#lead', { textContent: 'You lead' }, 2.05);
+tl.to('#n', { scale: 1.2, transformOrigin: '0 60%', duration: 0.15 }, 2).to('#n', { scale: 1, duration: 0.5 }, 2.2);
+tl.to('.pl:nth-of-type(4)', { y: -14, duration: 0.2 }, 2.8).to('.pl:nth-of-type(4)', { y: 0, duration: 0.5 }, 3);
+lead(3, 2.85); count('#n', 16, 2.85, 0.15); tl.set('#lead', { textContent: 'Zoe leads' }, 2.9);
+tap(465, 718, 3.6, '#one'); lead(2, 3.65); count('#n', 17, 3.65, 0.15); tl.set('#lead', { textContent: 'You lead' }, 3.7);
+tl.to('#n', { scale: 1.2, transformOrigin: '0 60%', duration: 0.15 }, 3.65).to('#n', { scale: 1, duration: 0.5 }, 3.85);
+tl.fromTo('#sold', { scale: 2.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'power4.in', immediateRender: false }, 4.8);
+tl.to('#card', { scale: 0.96, duration: 0.1 }, 5.15).to('#card', { scale: 1, duration: 0.5, ease: 'back.out(2)' }, 5.25);
+count('#you', 71, 5.2, 0.5);
+tl.to('#sold', { y: -60, opacity: 0, duration: 0.35, ease: 'power2.in' }, 5.95);
+// The next card turns over; by the last frame the round has come back to the first.
+tl.to('#f1', { rotationY: -180, duration: 0.8, ease: 'power3.inOut' }, 6.1).to('#f2', { rotationY: 0, duration: 0.8, ease: 'power3.inOut' }, 6.1);
+tl.to('#arc', { strokeDashoffset: 0, duration: 0.7, ease: 'power3.inOut' }, 6.2).to('#sec', { textContent: 14, duration: 0.7, snap: { textContent: 1 }, ease: 'power2.inOut' }, 6.2);
+tl.to('#f1', { rotationY: -360, duration: 0.7, ease: 'power3.inOut' }, 7.2).to('#f2', { rotationY: -180, duration: 0.7, ease: 'power3.inOut' }, 7.2);
+count('#n', 12, 7.2, 0.5); count('#you', 88, 7.2, 0.5);
+</script>

@@ -1,0 +1,60 @@
+<style>
+#root { background: radial-gradient(130% 120% at 25% 0%, #5c78ff, #1630d8 70%); color: #101216; }
+.card { position: absolute; background: #fff; border-radius: 44px; box-shadow: 0 40px 80px -28px rgba(0,8,80,.65); overflow: hidden; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#shot { left: 340px; top: 60px; width: 520px; height: 520px; border: 14px solid #fff; }
+#scan { position: absolute; left: 0; right: 0; height: 160px; top: -160px; background: linear-gradient(transparent, rgba(92,140,255,.55) 92%, #cfe0ff); }
+.chip { position: absolute; display: flex; align-items: center; gap: 14px; height: 72px; padding: 0 28px; border-radius: 36px; background: #fff; font-size: 30px; font-weight: 600; white-space: nowrap; box-shadow: 0 18px 40px -16px rgba(0,8,80,.5); }
+.chip svg { color: #2b4bff; }
+#bar { left: 300px; top: 622px; width: 600px; height: 120px; display: flex; align-items: center; gap: 24px; padding: 0 26px 0 36px; border-radius: 60px; font-size: 32px; color: #7a808b; }
+#bar b { margin-left: auto; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: #101216; color: #fff; font-size: 34px; }
+.pick { width: 280px; height: 372px; top: 100px; border: 10px solid #fff; }
+#post { left: 330px; top: 34px; width: 540px; height: 750px; }
+#post .pic { position: relative; height: 470px; overflow: hidden; }
+#post .cap { padding: 26px 34px 0; font-size: 32px; line-height: 1.36; }
+#post .cap span { display: inline-block; white-space: pre; }
+#send { position: absolute; left: 34px; bottom: 30px; height: 84px; width: 190px; border-radius: 42px; background: #101216; color: #fff; display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 32px; font-weight: 600; }
+#sent { position: absolute; left: 250px; bottom: 30px; height: 84px; display: flex; align-items: center; gap: 12px; color: #16935a; font-size: 32px; font-weight: 600; opacity: 0; }
+</style>
+<div class="scene" id="a">
+  <div class="card" id="shot"><img src="assets/photo.jpg"><div id="scan"></div></div>
+  <div class="chip" style="left:372px;top:484px">Main product</div>
+  <div class="card" id="bar"><span id="hint">Let Levios pick the scene</span><b>{{icon:camera}}</b></div>
+</div>
+<div class="scene" id="b">
+  <div class="card" id="post">
+    <div class="pic"><img src="assets/scene.jpg" id="pic" style="object-position:50% 46%"></div>
+    <p class="cap" id="cap"></p>
+    <div id="send">{{icon:send}}Post</div><div id="sent">{{icon:circle-check-big}}Posted</div>
+  </div>
+</div>
+<script>
+park('#b');
+$('#cap').innerHTML = 'Tea, morning light and a velvet sofa made for long talks.'.split(' ').map((w) => `<span>${w} </span>`).join('');
+// Three scenes fan out from behind the photo once it has been read.
+const picks = ['inuse.jpg', 'scene.jpg', 'macro.jpg'].map((src, i) => {
+  const el = document.createElement('div');
+  el.className = 'card pick'; el.style.left = '460px'; el.innerHTML = `<img src="assets/${src}">`;
+  $('#a').insertBefore(el, $('#shot'));
+  gsap.set(el, { y: 60, scale: 0.82, opacity: 0 });
+  return el;
+});
+tap(842, 682, 0.55, '#bar');
+tl.to('#scan', { top: 520, duration: 1.25, ease: 'power1.inOut' }, 0.75);
+tl.to('#shot', { scale: 0.56, y: 250, duration: 0.7, ease: 'power3.inOut' }, 2);
+tl.to('#a .chip', { opacity: 0, duration: 0.2 }, 1.95);
+tl.to('#bar', { y: 60, opacity: 0, duration: 0.35, ease: 'power2.in' }, 1.95);
+picks.forEach((el, i) => tl.to(el, { x: (i - 1) * 310, y: -60, rotation: (i - 1) * 4, scale: 1, opacity: 1, duration: 0.8, ease: 'back.out(1.3)' }, 2.1 + i * 0.07));
+tap(600, 250, 3.3, picks[1]);
+tl.to([picks[0], picks[2]], { opacity: 0.25, duration: 0.3 }, 3.35);
+trade('#a', '#b', 3.7);
+tl.from('#pic', { scale: 1.22, duration: 2.6, ease: 'power2.out', immediateRender: false }, 3.8);
+tl.from('#cap span', { opacity: 0, duration: 0.3, stagger: 0.055, immediateRender: false }, 4.5);
+tap(460, 712, 5.8, '#send');
+tl.to('#sent', { opacity: 1, duration: 0.3 }, 5.95);
+tl.from('#sent svg', { scale: 0.4, transformOrigin: '50% 50%', duration: 0.6, ease: 'back.out(2.2)', immediateRender: false }, 5.95);
+// Everything is put back while it is out of sight.
+tl.set('#scan', { top: -160 }, 6.5).set('#shot', { scale: 1, y: 0 }, 6.5).set('#bar', { y: 0, opacity: 1 }, 6.5).set('#a .chip', { opacity: 1 }, 6.5);
+tl.set(picks, { x: 0, y: 60, rotation: 0, scale: 0.82, opacity: 0 }, 6.5);
+trade('#b', '#a', 7);
+</script>
