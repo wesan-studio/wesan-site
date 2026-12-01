@@ -25,7 +25,7 @@ const ART: Record<string, { src: string; alt: string }> = {
 
 const COVER: Record<string, { src: string; alt: string }> = {
   'levios-ai': { src: '/screens/levios-scene.webp', alt: 'A sofa with cream cushions on a woven rug beside a marble table, a post made in Levios AI' },
-  meltir: { src: '/screens/meltir-sky.webp', alt: 'The Meltir shield on its sky blue app tile' },
+  meltir: { src: '/screens/meltir-m.webp', alt: 'The Meltir M in satin on its blue app tile' },
 };
 
 export interface Screen { src: string; alt: string }
