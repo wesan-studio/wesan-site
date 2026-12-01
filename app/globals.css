@@ -159,8 +159,8 @@ img { display: block; max-width: 100%; }
 ul { margin: 0; padding-left: 18px; }
 li { margin-bottom: 6px; }
 
-/* The mark is the MELTIR shield (logo kit). A CSS mask paints it in --ink, so it reads dark on the light theme
-   and light on the dark one; the 16-32 px cut keeps the inner wave legible at nav size. */
+/* The mark is the Wesan W. A CSS mask paints it in --ink, so it reads dark on the light theme
+   and light on the dark one. */
 .brand-mark { display: block; flex: none; background: var(--ink); -webkit-mask: url(/brand/mark-small.svg) center / contain no-repeat; mask: url(/brand/mark-small.svg) center / contain no-repeat; }
 .brand-mark.full { -webkit-mask-image: url(/brand/mark-black.svg); mask-image: url(/brand/mark-black.svg); }
 

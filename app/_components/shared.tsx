@@ -12,7 +12,7 @@ export function Wordmark({ size = 18 }: { size?: number }) {
   const mark = size + 10;
   return (
     <Link href="/" className="nav-mark">
-      <span className="brand-mark" style={{ width: mark, height: mark }} aria-hidden="true" />
+      <span className="brand-mark" style={{ width: mark * 1.25, height: mark }} aria-hidden="true" />
       <span className="word">{brand}</span>
     </Link>
   );
@@ -140,7 +140,7 @@ export function Footer() {
       <div className="foot-inner">
         <div>
           <Link href="/" className="foot-mark">
-            <span className="brand-mark" style={{ width: 28, height: 28 }} aria-hidden="true" />
+            <span className="brand-mark" style={{ width: 35, height: 28 }} aria-hidden="true" />
             <span className="word">{c.common.brand}</span>
           </Link>
           <p style={{ color: 'var(--ink-3)', fontSize: '14px', maxWidth: '300px', marginBottom: '20px' }}>

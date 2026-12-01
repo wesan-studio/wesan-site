@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', siteName: 'Wesan', locale: 'en_GB', description: DESCRIPTION },
   twitter: { card: 'summary_large_image' },
   icons: {
-    // MELTIR shield on night navy (logo kit); the same tile reads on light and dark browser chrome.
+    // Wesan mark on night navy; the same tile reads on light and dark browser chrome.
     icon: [{ url: '/favicon.ico', sizes: '16x16 32x32 48x48' }],
     apple: { url: '/brand/apple-touch-icon.png', sizes: '180x180' },
   },

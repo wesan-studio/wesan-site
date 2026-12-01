@@ -13,7 +13,7 @@ const DOTS = Array.from({ length: 140 }, (_, i) => ({
   o: 0.15 + ((i * 13) % 10) / 20,
 }));
 
-// The MELTIR shield (logo kit), inlined: ImageResponse fetches no files on its own.
+// The Wesan mark, inlined: ImageResponse fetches no files on its own.
 const MARK = `data:image/svg+xml;base64,${readFileSync(join(process.cwd(), 'public/brand/mark-ivory.svg')).toString('base64')}`;
 
 export default function OpengraphImage() {
@@ -25,7 +25,7 @@ export default function OpengraphImage() {
         ))}
         <div style={{ display: 'flex', alignItems: 'center', gap: 18, fontSize: 30, letterSpacing: 6, fontWeight: 600 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={MARK} width={46} height={48} alt="" />
+          <img src={MARK} width={72} height={40} alt="" />
           WESAN
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>

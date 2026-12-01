@@ -30,9 +30,9 @@ interface PressContent {
   factsRight: [string, string][];
 }
 
-// The mark is the MELTIR shield from the logo kit, painted through a CSS mask so the colour follows the card.
+// The mark is the Wesan W, painted through a CSS mask so the colour follows the card.
 function Mark({ color, size }: { color: string; size: number }) {
-  return <span className="brand-mark full" style={{ width: size, height: size, background: color }} aria-hidden="true" />;
+  return <span className="brand-mark full" style={{ width: size * 1.25, height: size, background: color }} aria-hidden="true" />;
 }
 
 function Lockup({ color, size }: { color: string; size: number }) {
