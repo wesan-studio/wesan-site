@@ -1,7 +1,7 @@
 /* Wesan, identity v2: a monochrome parent. Wesan itself carries no colour; every product brings
    its own single accent (--p on a product tile), so the portfolio reads as one family on one ground.
    Shared with every Wesan product site: Inter Tight + JetBrains Mono, 6px radius, hairlines,
-   graphite dark ground, the same nav and footer anatomy. Source of the system: DESIGN.md. */
+   petrol dark ground, the same nav and footer anatomy. Source of the system: DESIGN.md. */
 
 :root {
   /* One frame for every page: content is --frame wide, with --gutter on each side. */
@@ -11,31 +11,31 @@
   --r: 6px;
   --r-lg: 12px;
 
-  --paper:   #f3f4f6;
-  --paper-2: #eaecef;
-  --paper-3: #fbfbfc;
-  --paper-4: #dcdfe3;
+  --paper:   #f1f3f2;
+  --paper-2: #e7ebea;
+  --paper-3: #fafbfa;
+  --paper-4: #d8dedd;
 
-  --ink:     #0c0d10;
-  --ink-2:   #2f333a;
-  --ink-3:   #5a6069;
-  --ink-4:   #858b94;
-  --ink-5:   #b3b8bf;
+  --ink:     #0b1a1d;
+  --ink-2:   #2b3b3e;
+  --ink-3:   #556467;
+  --ink-4:   #7f8d8f;
+  --ink-5:   #aeb9ba;
 
-  --rule:        rgba(12, 13, 16, 0.10);
-  --rule-strong: rgba(12, 13, 16, 0.22);
+  --rule:        rgba(11, 26, 29, 0.10);
+  --rule-strong: rgba(11, 26, 29, 0.22);
 
   /* Monochrome: the accent is the ink itself. */
-  --accent:      #0c0d10;
-  --accent-soft: rgba(12, 13, 16, 0.06);
-  --accent-ink:  #0c0d10;
+  --accent:      #0b1a1d;
+  --accent-soft: rgba(11, 26, 29, 0.06);
+  --accent-ink:  #0b1a1d;
   --signal:      #9a6a12;
   --ok:          #1d7f4e;
 
-  --glass-bg:     rgba(243, 244, 246, 0.86);
+  --glass-bg:     rgba(241, 243, 242, 0.86);
   --glass-edge:   rgba(255, 255, 255, 0.6);
-  --glass-line:   rgba(12, 13, 16, 0.08);
-  --glass-shadow: 0 12px 32px -18px rgba(12, 13, 16, 0.25);
+  --glass-line:   rgba(11, 26, 29, 0.08);
+  --glass-shadow: 0 12px 32px -18px rgba(11, 26, 29, 0.25);
 
   /* Dither imagery reads these, so pictures follow the theme like text does. */
   --dither-ink:    40 44 52;
@@ -52,54 +52,54 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper:   #0b0c0e;
-    --paper-2: #111317;
-    --paper-3: #171a1f;
-    --paper-4: #22262d;
-    --ink:     #f1f2f4;
-    --ink-2:   #c3c7cd;
-    --ink-3:   #8c919a;
-    --ink-4:   #656b74;
-    --ink-5:   #454a52;
-    --rule:        rgba(241, 242, 244, 0.09);
-    --rule-strong: rgba(241, 242, 244, 0.20);
-    --accent:      #f1f2f4;
-    --accent-soft: rgba(241, 242, 244, 0.07);
-    --accent-ink:  #f1f2f4;
+    --paper:   #091113;
+    --paper-2: #0d181b;
+    --paper-3: #132125;
+    --paper-4: #1e2f34;
+    --ink:     #f6f1e6;
+    --ink-2:   #cfcabd;
+    --ink-3:   #959b98;
+    --ink-4:   #68726f;
+    --ink-5:   #3c4a4b;
+    --rule:        rgba(246, 241, 230, 0.09);
+    --rule-strong: rgba(246, 241, 230, 0.20);
+    --accent:      #f6f1e6;
+    --accent-soft: rgba(246, 241, 230, 0.07);
+    --accent-ink:  #f6f1e6;
     --signal:      #e0b54a;
     --ok:          #5fcf8f;
-    --glass-bg:     rgba(11, 12, 14, 0.86);
+    --glass-bg:     rgba(9, 17, 19, 0.86);
     --glass-edge:   rgba(255, 255, 255, 0.06);
-    --glass-line:   rgba(241, 242, 244, 0.09);
+    --glass-line:   rgba(246, 241, 230, 0.09);
     --glass-shadow: 0 16px 40px -18px rgba(0, 0, 0, 0.7);
-    --dither-ink:    200 205 212;
-    --dither-ground: 17 19 23;
+    --dither-ink:    220 210 188;
+    --dither-ground: 13 24 27;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper:   #0b0c0e;
-  --paper-2: #111317;
-  --paper-3: #171a1f;
-  --paper-4: #22262d;
-  --ink:     #f1f2f4;
-  --ink-2:   #c3c7cd;
-  --ink-3:   #8c919a;
-  --ink-4:   #656b74;
-  --ink-5:   #454a52;
-  --rule:        rgba(241, 242, 244, 0.09);
-  --rule-strong: rgba(241, 242, 244, 0.20);
-  --accent:      #f1f2f4;
-  --accent-soft: rgba(241, 242, 244, 0.07);
-  --accent-ink:  #f1f2f4;
+  --paper:   #091113;
+  --paper-2: #0d181b;
+  --paper-3: #132125;
+  --paper-4: #1e2f34;
+  --ink:     #f6f1e6;
+  --ink-2:   #cfcabd;
+  --ink-3:   #959b98;
+  --ink-4:   #68726f;
+  --ink-5:   #3c4a4b;
+  --rule:        rgba(246, 241, 230, 0.09);
+  --rule-strong: rgba(246, 241, 230, 0.20);
+  --accent:      #f6f1e6;
+  --accent-soft: rgba(246, 241, 230, 0.07);
+  --accent-ink:  #f6f1e6;
   --signal:      #e0b54a;
   --ok:          #5fcf8f;
-  --glass-bg:     rgba(11, 12, 14, 0.86);
+  --glass-bg:     rgba(9, 17, 19, 0.86);
   --glass-edge:   rgba(255, 255, 255, 0.06);
-  --glass-line:   rgba(241, 242, 244, 0.09);
+  --glass-line:   rgba(246, 241, 230, 0.09);
   --glass-shadow: 0 16px 40px -18px rgba(0, 0, 0, 0.7);
-  --dither-ink:    200 205 212;
-  --dither-ground: 17 19 23;
+  --dither-ink:    220 210 188;
+  --dither-ground: 13 24 27;
   color-scheme: dark;
 }
 
@@ -150,8 +150,6 @@ p, li, blockquote { text-wrap: pretty; }
 .skip-link:focus-visible { transform: none; }
 
 main:focus { outline: none; }
-main { animation: page-in 0.4s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
-@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 .mono, a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; }
@@ -1072,40 +1070,6 @@ canvas.dither { display: block; width: 100%; height: 100%; image-rendering: pixe
   .nav-burger { display: inline-block; margin-left: 4px; border-radius: var(--r); }
 }
 
-/* ── Home ── */
-.home-hero { padding: 72px var(--gutter) 40px; }
-.home-hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr); gap: 64px; align-items: start; }
-.home-hero-copy .h-display { max-width: 17ch; font-size: clamp(42px, 5.4vw, 78px); letter-spacing: -0.045em; }
-.hero-lead { margin-top: 24px; font-size: 18px; line-height: 1.55; color: var(--ink-2); max-width: 52ch; }
-.hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
-
-/* Progress beside the hero: what is done, what is next, in dated steps. */
-.hero-progress { border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--paper-3); overflow: hidden; }
-.progress-head { padding: 14px 18px; border-bottom: 1px solid var(--rule); font-size: 13.5px; font-weight: 550; color: var(--ink); }
-.progress-focus { padding: 16px 18px 4px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
-.progress-steps { list-style: none; margin: 0; padding: 10px 18px 6px; }
-.progress-steps li { position: relative; display: grid; grid-template-columns: 76px 1fr; gap: 12px; margin: 0; padding: 9px 0 9px 18px; font-size: 14px; line-height: 1.45; }
-.progress-steps li::before { content: ''; position: absolute; left: 0; top: 15px; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
-.progress-steps li::after { content: ''; position: absolute; left: 3px; top: 26px; bottom: -9px; width: 1px; background: var(--rule-strong); }
-.progress-steps li:last-child::after { display: none; }
-.progress-steps li.is-next::before { background: transparent; border: 1.5px solid var(--ink-3); width: 5px; height: 5px; }
-.progress-when { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-3); padding-top: 2px; }
-.progress-what { color: var(--ink); }
-.progress-steps li.is-next .progress-what { color: var(--ink-2); }
-.progress-cta { display: flex; justify-content: space-between; padding: 13px 18px; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--ink-3); transition: color 0.15s; }
-.progress-cta:hover { color: var(--ink); }
-
-/* Direction: the three rules that decide what gets built, as columns split by hairlines. */
-.goals { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1.2fr 1fr 1fr; border-top: 1px solid var(--ink); }
-.goals li { margin: 0; padding: 24px 28px 8px 0; display: grid; align-content: start; gap: 10px; }
-.goals li + li { padding-left: 28px; border-left: 1px solid var(--rule); }
-.goals h3 { font-family: var(--font-display); font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -0.025em; color: var(--ink); }
-.goals li:first-child h3 { font-size: clamp(24px, 2.4vw, 30px); }
-.goals p { font-size: 15.5px; line-height: 1.6; color: var(--ink-2); max-width: 42ch; }
-.goals .text-link { margin-top: 6px; }
-@media (max-width: 860px) { .goals { grid-template-columns: 1fr; } .goals li, .goals li + li { padding: 22px 0; border-left: 0; border-bottom: 1px solid var(--rule); } }
-
-.statement { font-family: var(--font-display); font-weight: 500; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.3; letter-spacing: -0.025em; color: var(--ink); max-width: 34ch; }
 .text-link { font-size: 14.5px; color: var(--ink-3); transition: color 0.15s; white-space: nowrap; }
 .text-link:hover { color: var(--ink); }
 
@@ -1121,29 +1085,9 @@ canvas.dither { display: block; width: 100%; height: 100%; image-rendering: pixe
 .p-links a { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border: 1px solid var(--rule); border-radius: var(--r); font-size: 12.5px; color: var(--ink-2); transition: border-color 0.15s, color 0.15s; }
 .p-links a:hover { color: var(--ink); border-color: var(--rule-strong); }
 
-/* Products in focus: two large panels, each washed in its own colour. */
-.focus-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
-.focus-card {
-  position: relative; display: flex; flex-direction: column; gap: 28px; min-height: 340px; padding: 24px;
-  border: 1px solid var(--rule); border-radius: var(--r-lg);
-  background:
-    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--p, var(--ink)) 16%, transparent), transparent 60%),
-    var(--paper-3);
-  transition: border-color 0.2s;
-}
-.focus-card:hover { border-color: color-mix(in srgb, var(--p, var(--ink)) 45%, var(--rule)); }
-.focus-link { position: absolute; inset: 0; border-radius: inherit; z-index: 1; }
-.focus-card .p-links { position: relative; z-index: 2; }
-.focus-top { display: flex; justify-content: space-between; align-items: flex-start; }
-.focus-body { flex: 1; }
-.focus-name { font-family: var(--font-display); font-weight: 650; font-size: 30px; letter-spacing: -0.03em; color: var(--ink); }
-.focus-line { margin-top: 4px; font-size: 15px; color: var(--ink-3); }
-.focus-desc { margin-top: 16px; font-size: 16px; line-height: 1.6; color: var(--ink-2); max-width: 48ch; }
-
-/* Everything else: one row per product, its colour on the left edge. */
+/* The catalogue: one row per product. */
 .p-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
-.p-row { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 0; padding: 14px 0 14px 16px; border-bottom: 1px solid var(--rule); }
-.p-row::before { content: ''; position: absolute; left: 0; top: 18px; bottom: 18px; width: 2px; border-radius: 2px; background: var(--p, var(--rule-strong)); }
+.p-row { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 0; padding: 14px 0; border-bottom: 1px solid var(--rule); }
 .p-row-main { display: flex; align-items: center; gap: 14px; min-width: 0; }
 .p-row-text { display: grid; min-width: 0; }
 .p-name { font-weight: 600; font-size: 16px; letter-spacing: -0.015em; color: var(--ink); }
@@ -1162,20 +1106,7 @@ canvas.dither { display: block; width: 100%; height: 100%; image-rendering: pixe
 .game-tile-line { font-size: 13.5px; color: var(--ink-3); }
 .game-tile-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
-/* News: one lead story with its picture, the rest as a list. */
-.news-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; }
-.news-side { display: grid; align-content: start; border-top: 1px solid var(--rule); }
-.news-card { display: block; color: inherit; }
-.news-row { padding: 20px 0; border-bottom: 1px solid var(--rule); }
-.news-media { aspect-ratio: 16 / 9; border-radius: var(--r-lg); margin-bottom: 16px; }
-.news-meta { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); margin-bottom: 8px; }
-.news-title { font-family: var(--font-display); font-weight: 600; font-size: 26px; line-height: 1.2; letter-spacing: -0.025em; color: var(--ink); }
-.news-title.small { font-size: 18px; letter-spacing: -0.015em; }
-.news-card:hover .news-title { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--rule-strong); }
 .chapter { background: var(--paper-2); }
-
-.founder { display: grid; justify-items: start; gap: 28px; border-top: 1px solid var(--rule); padding-top: 56px; }
-.founder-quote { font-family: var(--font-display); font-weight: 500; font-size: clamp(22px, 2.3vw, 30px); line-height: 1.4; letter-spacing: -0.02em; color: var(--ink); max-width: 40ch; }
 
 /* Division pages keep these. */
 .division-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
@@ -1185,13 +1116,9 @@ canvas.dither { display: block; width: 100%; height: 100%; image-rendering: pixe
 .division-desc { font-size: 15px; line-height: 1.55; color: var(--ink-3); max-width: 38ch; }
 
 @media (max-width: 1000px) {
-  .home-hero-grid { grid-template-columns: 1fr; gap: 40px; }
   .game-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
-  .home-hero { padding-top: 40px; }
-  .focus-grid, .news-grid { grid-template-columns: 1fr; }
-  .focus-card { min-height: 0; }
   .p-row { flex-direction: column; align-items: flex-start; gap: 10px; }
   .p-row-side { flex-wrap: wrap; }
   .division-links { grid-template-columns: 1fr; }
@@ -1282,14 +1209,6 @@ canvas.dither { display: block; width: 100%; height: 100%; image-rendering: pixe
 .principles dt { font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
 .principles dd { margin: 0; color: var(--ink-2); line-height: 1.6; max-width: 60ch; }
 @media (max-width: 700px) { .principles > div { grid-template-columns: 1fr; gap: 6px; } }
-
-/* A focus panel can carry a picture its product made, bleeding off the bottom right. */
-.focus-card { overflow: hidden; }
-.focus-card.has-cover .focus-body, .focus-card.has-cover .focus-top { max-width: 62%; }
-.focus-cover { position: absolute; right: -28px; bottom: -28px; width: 42%; aspect-ratio: 1; border-radius: 16px; overflow: hidden; transform: rotate(-4deg); box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--p, #000) 80%, transparent); transition: transform 400ms var(--ease); }
-.focus-cover img { width: 100%; height: 100%; object-fit: cover; }
-@media (hover: hover) and (pointer: fine) { .focus-card:hover .focus-cover { transform: rotate(-2deg) translateY(-4px); } }
-@media (max-width: 760px) { .focus-card.has-cover { padding-bottom: 200px; } .focus-card.has-cover .focus-body, .focus-card.has-cover .focus-top { max-width: none; } .focus-cover { width: 190px; } }
 
 /* Tiles answer the cursor with a lift, never on touch. */
 .game-tile { transition: border-color 0.2s ease, transform 200ms var(--ease), background-color 0.15s ease; }

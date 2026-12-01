@@ -1,4 +1,4 @@
-# Wesan site design (identity v2)
+# Wesan site design (identity v3)
 
 Wesan is a monochrome parent. The company itself carries no colour; every product brings its own single accent, so the portfolio reads as one family on one ground. Every Wesan product site (levios.co first) uses the same system and adds only its accent and its own imagery.
 
@@ -15,25 +15,32 @@ Wesan is a monochrome parent. The company itself carries no colour; every produc
 
 Both modes are first-class. The default follows the OS; the footer switch stores an override in `localStorage` and sets `data-theme` on `<html>`.
 
+The ground and the ink come from the satin W: petrol and ivory in the dark, a cool paper and petrol ink in the light.
+
 | Token | Light | Dark | Role |
 |---|---|---|---|
-| `--paper` | `#f3f4f6` | `#0b0c0e` | page ground |
-| `--paper-2` | `#eaecef` | `#111317` | band (games) |
-| `--paper-3` | `#fbfbfc` | `#171a1f` | panel, card |
-| `--ink` | `#0c0d10` | `#f1f2f4` | text, solid button |
-| `--ink-2` / `--ink-3` | `#2f333a` / `#5a6069` | `#c3c7cd` / `#8c919a` | body / secondary |
+| `--paper` | `#f1f3f2` | `#091113` | page ground |
+| `--paper-2` | `#e7ebea` | `#0d181b` | band (games, closing) |
+| `--paper-3` | `#fafbfa` | `#132125` | panel, card |
+| `--ink` | `#0b1a1d` | `#f6f1e6` | text, solid button |
+| `--ink-2` / `--ink-3` | `#2b3b3e` / `#556467` | `#cfcabd` / `#959b98` | body / secondary |
+| `--satin` (home) | petrol satin | champagne satin | the mark, a finished step, a measured result |
 | `--accent` | ink | ink | wesan.co has no colour of its own |
 
-Dark is graphite, never pure black. There are no inverted bands.
+There are no inverted bands.
+
+## The blade
+
+The W is cut from blades: a 17.7 degree slant, the top left and bottom right corners rounded, the other two sharp. The home page is built from that one form (`--slant`, `app/home.css`): the portfolio, the weeks, the measurements and the steps. A picture inside a blade is straightened again. Satin marks only what is done or proven; it is never a decoration on its own.
 
 ## Product colour
 
-`lib/portfolio.ts` holds each product's accent, taken from the product's own app (`wesan/design-system`): Levios `#2b4bff`, Dante `#fa403f`, Empire Inc. `#22c55e`, Block Forge `#7b9fee`. A tile sets it as `--p`: the left edge of a catalogue row, the wash on a focus panel, the hover edge of a game tile, the letter mark when there is no icon. A product without a brand colour stays in ink.
+`lib/portfolio.ts` holds each product's accent, taken from the product's own app (`wesan/design-system`): Levios `#2b4bff`, Dante `#fa403f`, Empire Inc. `#22c55e`, Block Forge `#7b9fee`. A tile sets it as `--p`: a blade's ground, its share of a week, the hover edge of a game tile, the letter mark when there is no icon. A product without a brand colour stays in ink.
 
 ## Imagery
 
-Product icons (`public/products`, 256px) and store links are the main pictures: the home hero is the product index, the catalogue is one row per product, games are a store shelf. The 1-bit dither scenes (`dither-shader.ts`) remain as the still picture for news and detail pages, in the theme's ink.
+The home hero is the portfolio as blades (`public/blades`, 900 x 1200, the subject in the middle because a closed blade shows a slice). Focus products show their real screens. The weekly work is drawn from `content/activity.json`, written by `bun run activity` on the machine that has the repositories; run it before a release. Measurements live in `lib/measured.ts`, each with the file it comes from. The 1-bit dither scenes (`dither-shader.ts`) remain for news and detail pages.
 
 ## Motion
 
-GSAP in `motion.tsx`: the hero settles in, content below the fold rises once. Ease-out `cubic-bezier(0.2, 0.7, 0.3, 1)`, UI transitions at or under 300ms, nothing for reduced motion.
+Nothing starts hidden. The hero's blades rise once, in order; a blade gives its room to the next on a 520ms ease-out; the light on the closing W follows the pointer on a spring (`satin-mark.tsx`). The measurement tabs are Smooth Tab from `@wesanjs/interactive`. UI transitions stay under 300ms, nothing moves under reduced motion.

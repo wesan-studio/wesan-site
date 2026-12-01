@@ -251,7 +251,7 @@
         ],
         "fig": "FIG 01 / 09 · WESAN",
         "title": "Practical AI.\nUseful software.\nBuilt around your work.",
-        "lead": "Wesan is an independent software studio building Meltir, an AI workspace for desktop and mobile, and Levios AI, a social content assistant for small businesses. Alongside them, we build wesanjs, the commerce platform Levios runs on, Dante, an AI health coach, and mobile games.",
+        "lead": "An independent software studio in London. Meltir, an AI workspace, and Levios AI, social content for small businesses, come first.",
         "ctas": [
           {
             "href": "/software",
@@ -427,29 +427,6 @@
           "label": "Read the monthly note",
           "href": "/now"
         }
-      },
-      "direction": {
-        "title": "How we decide what comes next",
-        "goals": [
-          {
-            "title": "Two products, done properly",
-            "text": "Meltir and Levios AI get the time, with wesanjs, the platform Levios runs on, built alongside. Dante waits until these two are out.",
-            "href": "/now",
-            "link": "This month"
-          },
-          {
-            "title": "Every product earns its next stage",
-            "text": "Each budget comes with a date by which the product has to pay for itself. Profits go back into the work.",
-            "href": "/investors",
-            "link": "Financial principles"
-          },
-          {
-            "title": "Numbers in the open",
-            "text": "Every April from 2027, a field report with what we shipped, what we stopped and what it cost.",
-            "href": "/reports",
-            "link": "Field reports"
-          }
-        ]
       }
     },
     "mission": {

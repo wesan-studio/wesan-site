@@ -218,10 +218,8 @@ export interface HomeContent {
     ctaHref: string;
     ctaLabel: string;
   };
-  /** Dated steps done and next, shown beside the hero. */
+  /** Dated steps done and next. */
   progress: { title: string; focus: string; steps: { when: string; what: string; done: boolean }[]; cta: CTA };
-  /** The rules that decide what gets built next. */
-  direction: { title: string; goals: { title: string; text: string; href: string; link: string }[] };
 }
 
 export interface MissionContent {
