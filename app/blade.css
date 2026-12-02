@@ -23,13 +23,15 @@ main { overflow-wrap: anywhere; }
 /* Straightened inside the cut, and wide enough that its corners never show. */
 .blade-art { position: absolute; top: 50%; left: 50%; width: auto; max-width: none; height: 100%; aspect-ratio: 9 / 5; min-width: calc(100% + var(--bh) * var(--lean)); object-fit: cover; transform: translate(-50%, -50%) skewX(calc(var(--slant) * -1)); }
 /* A closed blade: the product's colour lit like its film, the icon at the foot and the name running up the
-   blade's own axis, the way the W is drawn. The name turns dark or light with the colour. */
-.blade-face { --c: var(--p, var(--paper-4)); position: absolute; inset: 0; container-type: size; display: flex; flex-direction: column-reverse; align-items: center; gap: 16px; padding-bottom: clamp(18px, 7%, 30px); background: radial-gradient(120% 90% at 30% 0%, color-mix(in oklab, var(--c), white 16%), var(--c) 55%, color-mix(in oklab, var(--c), black 20%)); color: oklch(from var(--c) clamp(0.17, (0.6 - l) * 1000, 0.98) 0 0); transition: opacity 200ms ease 180ms; }
+   blade's own axis, the way the W is drawn. The name turns dark or light with the colour. The icon stands
+   clear of the rounded corner (--foot follows the radius). */
+.blade-face { --foot: 50px; --lift: 56px; --c: var(--p, var(--paper-4)); position: absolute; inset: 0; container-type: size; display: flex; flex-direction: column-reverse; align-items: center; gap: 16px; padding-bottom: var(--foot); background: radial-gradient(120% 90% at 30% 0%, color-mix(in oklab, var(--c), white 16%), var(--c) 55%, color-mix(in oklab, var(--c), black 20%)); color: oklch(from var(--c) clamp(0.17, (0.6 - l) * 1000, 0.98) 0 0); transition: opacity 200ms ease 180ms; }
 .blade-face img { flex: none; width: clamp(38px, 3.2vw, 50px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 23%; transform: skewX(calc(var(--slant) * -1)); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22), 0 14px 24px -12px rgba(0, 0, 0, 0.55); }
 /* Vertical writing keeps the layout honest; undoing the skew and turning it 17.7 degrees lays it on the axis. */
 .blade-face b { min-height: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; writing-mode: vertical-rl; transform: skewX(calc(var(--slant) * -1)) rotate(calc(180deg - var(--slant))); font-family: var(--font-display); font-weight: 600; line-height: 1; letter-spacing: -0.01em;
-  /* The longest name, Backgammon Arena, is 8.6 of these long: it fits above the icon on the shortest blade. */
-  font-size: clamp(12px, (100cqh - 76px) / 8.6, 18px); }
+  /* The longest name, Backgammon Arena, is 9.8 of these long: it fits above the icon on the shortest blade.
+     cqh counts the face without its --foot; --lift is the icon and the gap under the name. */
+  font-size: clamp(11px, (100cqh - var(--lift)) / 9.8, 18px); }
 .blade[data-open] .blade-face { opacity: 0; transition: opacity 160ms ease; }
 /* The edge of light the satin has along its upper rim. */
 .blade-cut::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 1px 0 0 rgba(255, 255, 255, 0.12); }
@@ -50,6 +52,7 @@ main { overflow-wrap: anywhere; }
   .blades { --bh: 25vw; flex-direction: column; gap: 20px; }
   .blade-row { display: flex; gap: var(--gap); }
   .blade-cut { border-radius: 40px 4px 40px 4px; }
+  .blade-face { --foot: 38px; }
   .blade-text { margin-top: 12px; }
   .blade-name { font-size: 20px; }
 }
@@ -59,6 +62,7 @@ main { overflow-wrap: anywhere; }
   .blades::-webkit-scrollbar { display: none; }
   .blade-row { display: contents; }
   .blade { flex: 0 0 84px; }
+  .blade-face { gap: 8px; --lift: 46px; }
   .blade-line { display: none; }
 }
 
