@@ -31,7 +31,7 @@ export function Nav() {
   // At the top the bar is only its hairline over the ground; once the page moves under it, a light veil
   // keeps the labels readable.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 0);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);

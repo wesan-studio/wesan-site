@@ -909,7 +909,8 @@ canvas.dither { display: block; width: 100%; height: 100%; image-rendering: pixe
   background: var(--l) var(--rail) 0 / 1px 100% no-repeat, var(--l) calc(100% - var(--rail)) 0 / 1px 100% no-repeat;
   transition: background-color 200ms ease, backdrop-filter 200ms ease;
 }
-.nav[data-scrolled] { background-color: color-mix(in srgb, var(--paper) 62%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+/* Only the standard property: with the prefixed one beside it the minifier keeps the prefixed one alone, which Chrome ignores. */
+.nav[data-scrolled] { background-color: color-mix(in srgb, var(--paper) 62%, transparent); backdrop-filter: blur(14px); }
 .nav::before, .nav::after { content: ''; position: absolute; bottom: calc(var(--tick) * -1 - 0.5px); width: calc(var(--tick) * 2 + 1px); height: calc(var(--tick) * 2 + 1px); pointer-events: none;
   background: linear-gradient(var(--ink-3), var(--ink-3)) center / 1px 100% no-repeat, linear-gradient(var(--ink-3), var(--ink-3)) center / 100% 1px no-repeat; }
 .nav::before { left: calc(var(--rail) - var(--tick)); }
