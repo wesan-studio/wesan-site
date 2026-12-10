@@ -28,7 +28,7 @@ const archivoItalic = localFont({
   preload: false,
 });
 
-const DESCRIPTION = 'Wesan is a London software company building Meltir, an AI workspace, and Levios AI, a social content assistant for small businesses.';
+const DESCRIPTION = 'Wesan is a London software company building Meltir, an AI workspace, Levios AI, a social content assistant for small businesses, and Dante, a health coach.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

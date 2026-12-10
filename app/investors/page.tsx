@@ -2,7 +2,7 @@ import { getContent } from '@/lib/content';
 import { InvestorsClient, type InvestorsContent } from './investors-client';
 import { pageMeta } from '@/lib/meta';
 
-export const metadata = pageMeta('/investors', 'Investors', 'Wesan is founder-owned and based in England, open to conversations with long-horizon investors.');
+export const metadata = pageMeta('/investors', 'Investors', 'Wesan is founder-owned and based in London. We are not raising from investors right now.');
 
 export default async function InvestorsPage() {
   const c = ((await getContent()).pages.investors as unknown) as InvestorsContent;

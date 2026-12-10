@@ -235,7 +235,7 @@
         ],
         "fig": "FIG 01 / 09 · WESAN",
         "title": "Practical AI.\nUseful software.\nBuilt around your work.",
-        "lead": "An independent software studio in London. Meltir, an AI workspace, and Levios AI, social content for small businesses, come first.",
+        "lead": "An independent software studio in London. In 2027, Meltir, an AI workspace, Levios AI, social content for small businesses, and Dante, a health coach, come first.",
         "ctas": [
           {
             "href": "/software",
@@ -292,7 +292,7 @@
       "manifesto": {
         "num": "02",
         "label": "A SENTENCE FROM US",
-        "body": "We build around a useful result: a clearer working day, a photo ready to share, or a business workflow that takes less effort. Meltir and Levios AI are our current focus, with products in development and early testing."
+        "body": "We build around a useful result: a clearer working day, a photo ready to share, or a business workflow that takes less effort. Meltir, Levios AI and Dante come first in 2027, with the games beside them."
       },
       "newsroomHead": {
         "num": "04",
@@ -314,21 +314,16 @@
       },
       "progress": {
         "title": "Where we are",
-        "focus": "Until the end of 2026, everything goes into two products: Meltir and Levios AI.",
+        "focus": "In 2027, Meltir, Levios AI and Dante come first.",
         "steps": [
           {
             "when": "Mar 2026",
-            "what": "Empire Inc. live on the App Store and Google Play",
-            "done": true
-          },
-          {
-            "when": "May 2026",
-            "what": "The mission written: patient time, one standard, numbers in the open",
+            "what": "Empire Inc. live on the App Store, then Google Play",
             "done": true
           },
           {
             "when": "Jun 2026",
-            "what": "Block Forge live on the App Store and Google Play",
+            "what": "Block Forge live on the App Store, then Google Play",
             "done": true
           },
           {
@@ -337,8 +332,13 @@
             "done": true
           },
           {
+            "when": "Dec 2026",
+            "what": "Levios AI and Dante live on the App Store; Meltir 5.0 builds for the Mac",
+            "done": true
+          },
+          {
             "when": "Next",
-            "what": "Levios AI in the App Store and Google Play, and the first version of Meltir",
+            "what": "Levios AI and Dante on Google Play, Okey 101 Arena and Backgammon Arena in the stores",
             "done": false
           },
           {
@@ -385,7 +385,7 @@
         },
         {
           "kind": "p",
-          "text": "Wesan is one person right now. That is the design, not the limitation. Meltir and Levios AI in build, Dante and three games in the stores, all run by the same hand, on the same calendar, under the same standard. This is only possible because the tools have caught up: AI lets one engineer hold what used to need five. Wesan is built to take that leverage seriously - and to keep being honest about what it is the day before the second person joins, and the day after."
+          "text": "Wesan is one person right now. That is the design, not the limitation. Meltir in public builds, Levios AI, Dante and three games in the stores, all run by the same hand, on the same calendar, under the same standard. This is only possible because the tools have caught up: AI lets one engineer hold what used to need five. Wesan is built to take that leverage seriously - and to keep being honest about what it is the day before the second person joins, and the day after."
         },
         {
           "kind": "p",
@@ -452,33 +452,33 @@
       },
       "tags": [
         {
-          "label": "UPDATED · OCTOBER 2026",
+          "label": "UPDATED · DECEMBER 2026",
           "variant": "accent"
         },
         {
-          "label": "NEXT UPDATE · NOVEMBER",
+          "label": "NEXT UPDATE · JANUARY",
           "variant": "default"
         }
       ],
-      "lead": "Two products, two months. Until the end of the year everything at Wesan goes into Meltir and Levios AI.",
+      "lead": "In 2027, Meltir, Levios AI and Dante come first. December put two of them in the App Store and the third on the Mac.",
       "thisMonth": {
         "heading": "What I am doing this month",
         "items": [
           {
             "n": "01",
-            "text": "Meltir - an AI workspace that brings calendar, email, tasks and notes into one assistant. Shaping the first version."
+            "text": "Levios AI - live on the App Store since 4 December, free to start. Android is on its way."
           },
           {
             "n": "02",
-            "text": "Levios AI - turning a small business's product photos into finished posts. The iPhone and Android apps are on their way to the stores, and levios.co is live."
+            "text": "Dante - live on the App Store for iPhone and iPad since 4 December. Android is in a closed test."
           },
           {
             "n": "03",
-            "text": "Wesan - setting up the company in England and getting this site ready to show the work."
+            "text": "Meltir - version 5.0 is the first build anyone can download for an Apple Silicon Mac, signed and notarised, out on 10 December. The iPhone companion is in TestFlight."
           },
           {
             "n": "04",
-            "text": "Everything else stays where it is until these two are out. wesanjs moves with Levios, because Levios runs on it."
+            "text": "Studio - Okey 101 Arena went to App Review and came back with changes to make. Backgammon Arena follows it."
           }
         ]
       },
@@ -487,7 +487,7 @@
         "cards": [
           {
             "label": "SOFTWARE",
-            "body": "Meltir and Levios AI in focus, with wesanjs underneath Levios. Dante live on the App Store."
+            "body": "Meltir in public builds for the Mac; Levios AI and Dante live on the App Store; wesanjs underneath Levios."
           },
           {
             "label": "STUDIO",
@@ -497,9 +497,9 @@
       },
       "onMyMind": {
         "heading": "One thing on my mind",
-        "body": "Focus. In May I wrote that I was not sure how to do three products well alone. The answer was to stop trying: two products, done properly, then the next."
+        "body": "Shipping. In October I said two products, done properly, then the next. Levios AI went out, Meltir 5.0 followed within a week, and Dante came with them. In 2027 the work is keeping them good: the first users, Android, and what they ask for."
       },
-      "sign": "- Can Akyuz · London · October 2026",
+      "sign": "- Can Akyuz · London · December 2026",
       "convention": "This page follows the <a class=\"link\" href=\"https://nownownow.com\" target=\"_blank\" rel=\"noreferrer\">/now page</a> convention. One per month, no more."
     },
     "contact": {
@@ -507,18 +507,18 @@
         "num": "01",
         "label": "REACH US",
         "title": "There are three\ngood ways.",
-        "sub": "Pick the one that fits. We answer all three."
+        "sub": "Pick the one that fits. We read all three."
       },
       "channels": [
         {
           "label": "PRESS",
           "addr": "press",
-          "hint": "Anything quotable. Reply within 24h."
+          "hint": "Anything quotable."
         },
         {
           "label": "PARTNERSHIPS",
           "addr": "investors",
-          "hint": "Investors and partners. Reply within a week."
+          "hint": "Investors and partners."
         },
         {
           "label": "EVERYTHING ELSE",
@@ -536,8 +536,7 @@
           "label": "LONDON",
           "lines": [
             "Wesan",
-            "London, United Kingdom",
-            "By appointment"
+            "London, United Kingdom"
           ],
           "telemetry": [
             [
@@ -587,8 +586,8 @@
       "head": {
         "num": "01",
         "label": "ABOUT WESAN",
-        "title": "One company. Three rooms. Built by a small group with a long view.",
-        "sub": "Wesan is a holding for long-horizon work. We are organised so that three different kinds of company - software, studio, industries - can each take the time they need to do their work well."
+        "title": "One company. Built by one person with a long view.",
+        "sub": "Wesan makes software and games for the long run: apps and tools in Software, mobile games in Studio. Every product keeps its own name and shares one standard."
       },
       "founder": {
         "eyebrow": "FOUNDER",
@@ -599,9 +598,9 @@
           "label": "FOUNDER · 2026",
           "caption": "Can Akyuz · Founder"
         },
-        "lead": "Engineer by self-teaching, founder by need. I started Wesan because the work I wanted to do didn't fit cleanly in any of the rooms that already existed.",
+        "lead": "Engineer by self-teaching, founder by need. I started Wesan because the work I wanted to do did not fit in any company that already existed.",
         "paragraphs": [
-          "Background in mathematics - formal degree, then everything after that taught to myself. Five-plus years writing software across products and tools I needed. Wesan is the first thing I have started that I want to finish.",
+          "Wesan is the first thing I have started that I want to finish. I work alone, with AI doing the work a small team once did.",
           "Building Wesan from London, with a focus on useful products and the engineering foundation behind them."
         ],
         "social": [
@@ -635,28 +634,32 @@
         },
         "timeline": [
           [
-            "BEFORE",
-            "Mathematics degree. Then five-plus years teaching myself software while building things people used."
-          ],
-          [
-            "2024-2025",
-            "Built Dante and the first internal tools in parallel. Realised they needed a roof, not separate launches."
+            "2025 · DEC",
+            "Work starts on Empire Inc., the first game."
           ],
           [
             "2026 · JAN",
-            "Wesan starts taking shape on paper. The structure first, the products under it."
+            "Wesan starts taking shape: one person, one desk, one mission."
           ],
           [
-            "2026 · MAY",
-            "Three software products in build. Studio and Industries written down as long-term."
+            "2026 · MAR",
+            "Dante's first commit. Empire Inc. goes live on the App Store."
           ],
           [
-            "2026 · Q3",
-            "Based in London. The company is being set up in England."
+            "2026 · JUN",
+            "Block Forge goes live on the App Store."
+          ],
+          [
+            "2026 · NOV",
+            "BidBunch goes live on the App Store and the web."
+          ],
+          [
+            "2026 · DEC",
+            "Levios AI and Dante go live on the App Store; Meltir 5.0 ships for the Mac."
           ],
           [
             "-",
-            "The next century."
+            "The first field report, April 2027."
           ]
         ]
       },
@@ -669,15 +672,15 @@
         "cards": [
           [
             "THE COMPANY",
-            "Wesan is a private company being set up in England. The founder is the sole decision-maker today."
+            "Wesan is the trading name of Can Akyuz, a sole trader in England. He makes every decision today."
           ],
           [
             "THE DIVISIONS",
-            "Each division is being scoped to operate independently - its own brand, its own roadmap, its own runway. Today this is one person with three divisions in mind."
+            "Software and Studio each keep their own products, brands and roadmaps. Today both are run by the same one person."
           ],
           [
             "THE REPORTING",
-            "Annual field reports, intended for April, every year, on this site. The first report - April 2027 - will be the first real one. Honest, even if small."
+            "Annual field reports, every April, on this site. The first one, April 2027, will be small and honest."
           ]
         ]
       },
@@ -798,7 +801,7 @@
           "London"
         ]
       ],
-      "manifesto": "Our current focus is Meltir and Levios AI: an AI workspace for everyday work and a social content assistant for small businesses. Levios AI is the first step of Levios and runs on wesanjs, our commerce platform. Alongside them, Dante brings health coaching into one app. Products are developed and tested separately.",
+      "manifesto": "In 2027, Meltir, Levios AI and Dante come first: an AI workspace for everyday work, a social content assistant for small businesses and a health coach. Levios AI is the first step of Levios and runs on wesanjs, our commerce platform. Products are developed and tested separately.",
       "productsHead": {
         "num": "02",
         "label": "PRODUCTS · IN BUILD",
@@ -923,7 +926,7 @@
       ],
       "footerStamp": {
         "eyebrow": "SOFTWARE IS A WESAN DIVISION",
-        "line": "Started 2026 · London · Meltir and Levios AI in focus"
+        "line": "Started 2026 · London · Meltir, Levios AI and Dante first"
       }
     },
     "studio": {
@@ -1629,7 +1632,7 @@
         "num": "01",
         "label": "INVESTORS",
         "title": "Founder-owned today. Built for a long horizon.",
-        "sub": "Wesan is founder-funded and based in England. Our focus is two products, Meltir and Levios AI, and we are open to conversations with investors who think in decades, not quarters."
+        "sub": "Wesan is founder-funded and based in London. In 2027, Meltir, Levios AI and Dante come first. We are not raising from investors right now."
       },
       "structure": [
         [
@@ -1638,14 +1641,14 @@
         ],
         [
           "WHAT WE ARE BUILDING",
-          "Meltir, an AI workspace for everyday work, and Levios AI, a social content assistant for small businesses. Both are in development and are our focus for the rest of 2026."
+          "Meltir, an AI workspace with public builds for the Mac; Levios AI, a social content assistant for small businesses; and Dante, a health coach. Levios AI and Dante are live on the App Store, and three games are live in the Studio."
         ],
         [
           "WHO WE WANT TO MEET",
-          "Investors and partners who back long-horizon companies and care about how software is built, not only how fast it grows. Use the form below; we reply to every message."
+          "Investors and partners who back long-horizon companies and care about how software is built, not only how fast it grows. Use the form below."
         ]
       ],
-      "capTableEyebrow": "CAPITAL TABLE · OCTOBER 2026",
+      "capTableEyebrow": "CAPITAL TABLE · DECEMBER 2026",
       "capTable": [
         [
           "Can Akyuz",
@@ -1666,7 +1669,7 @@
           "0.0%"
         ]
       ],
-      "capTableFooter": "* Wesan is being incorporated in England and Wales. Employee equity will be designed with the first hires; no pool exists today.",
+      "capTableFooter": "* Wesan is the trading name of Can Akyuz, a sole trader in England. Employee equity will be designed with the first hires; no pool exists today.",
       "principlesHead": {
         "num": "03",
         "label": "FINANCIAL PRINCIPLES",
@@ -1702,15 +1705,15 @@
       "faq": [
         [
           "Are you raising?",
-          "Not actively. We are open to conversations with long-horizon investors. Use the form at the end of this page."
+          "We are not raising from investors right now. If you back long-horizon companies, you can still write to us through the form at the end of this page."
         ],
         [
           "What is the focus?",
-          "Meltir and Levios AI. Everything else in our portfolio is in development and comes after these two."
+          "In 2027, Meltir, Levios AI and Dante come first. Levios AI and Dante are live on the App Store, and the Studio has three games live; Okey 101 Arena and Backgammon Arena are next."
         ],
         [
           "Where is Wesan based?",
-          "In England, United Kingdom. The company is being incorporated there."
+          "In London, United Kingdom."
         ],
         [
           "Can we talk to the founder?",
@@ -1727,7 +1730,7 @@
         "num": "01",
         "label": "PRESS KIT",
         "title": "Everything a journalist needs in one place.",
-        "sub": "Logo files, founder photos, colours, type and the boilerplate, in one place. All assets are free to use, with attribution preferred but not required."
+        "sub": "Logo files, colours, type and the boilerplate, in one place. All assets are free to use, with attribution preferred but not required."
       },
       "contactLabel": "Press contact",
       "logosHead": {
@@ -1826,15 +1829,15 @@
       "boilerplate": [
         {
           "len": "ONE SENTENCE",
-          "body": "Wesan is a London-based software company building Meltir, an AI workspace, and Levios AI, a social content assistant for small businesses."
+          "body": "Wesan is a London software company building Meltir, an AI workspace, Levios AI, a social content assistant for small businesses, and Dante, a health coach."
         },
         {
           "len": "ONE PARAGRAPH",
-          "body": "Wesan is a founder-led software company based in London, started in 2026 by Can Akyuz. Its focus is two products: Meltir, an AI workspace that brings calendar, email, tasks and notes into one assistant, and Levios AI, which turns small-business photos into ready-to-share social content. Wesan also develops Dante and wesanjs, the commerce platform Levios runs on, and its Studio has three mobile games live, Empire Inc., Block Forge and BidBunch, with Okey 101 Arena and Backgammon Arena on the way."
+          "body": "Wesan is a founder-led software company based in London, started in 2026 by Can Akyuz. In 2027 its focus is three products: Meltir, an AI workspace that brings calendar, email, tasks and notes into one assistant; Levios AI, which turns small-business photos into ready-to-share social content; and Dante, a local-first fitness and health coach. Levios AI and Dante are live on the App Store. Wesan also develops wesanjs, the commerce platform Levios runs on, and its Studio has three mobile games live, Empire Inc., Block Forge and BidBunch, with Okey 101 Arena and Backgammon Arena on the way."
         },
         {
           "len": "TWO PARAGRAPHS",
-          "body": "Wesan is a founder-led software company based in London, started in 2026 by Can Akyuz. Its focus is two products: Meltir, an AI workspace that brings calendar, email, tasks and notes into one assistant, and Levios AI, which turns small-business photos into ready-to-share social content. Wesan also develops Dante and wesanjs, the commerce platform Levios runs on, and its Studio has three mobile games live, Empire Inc., Block Forge and BidBunch, with Okey 101 Arena and Backgammon Arena on the way.\n\nWesan is founder-funded and is being incorporated in England. It builds for a long horizon: every April from 2027 it will publish a field report with its revenue, costs, headcount and runway."
+          "body": "Wesan is a founder-led software company based in London, started in 2026 by Can Akyuz. In 2027 its focus is three products: Meltir, an AI workspace that brings calendar, email, tasks and notes into one assistant; Levios AI, which turns small-business photos into ready-to-share social content; and Dante, a local-first fitness and health coach. Levios AI and Dante are live on the App Store. Wesan also develops wesanjs, the commerce platform Levios runs on, and its Studio has three mobile games live, Empire Inc., Block Forge and BidBunch, with Okey 101 Arena and Backgammon Arena on the way.\n\nWesan is founder-funded and run by one person. It builds for a long horizon: every April from 2027 it will publish a field report with its revenue, costs, headcount and runway."
         }
       ],
       "factsEyebrow": "FAST FACTS",
@@ -1844,7 +1847,7 @@
           "Wesan"
         ],
         [
-          "Headquarters",
+          "Based in",
           "London, United Kingdom"
         ],
         [
@@ -1857,11 +1860,11 @@
         ],
         [
           "Status",
-          "Private · founder-funded · incorporating in England"
+          "Sole trader trading as Wesan · founder-funded"
         ],
         [
           "Focus",
-          "Meltir and Levios AI"
+          "Meltir, Levios AI and Dante"
         ]
       ],
       "factsRight": [

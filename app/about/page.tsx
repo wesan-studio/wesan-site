@@ -8,7 +8,7 @@ import { getPortfolio } from '@/lib/portfolio';
 import { label } from '@/lib/text';
 import { pageMeta } from '@/lib/meta';
 
-export const metadata = pageMeta('/about', 'About', 'Wesan is a founder-led software company in London, building Meltir and Levios AI for a long horizon.');
+export const metadata = pageMeta('/about', 'About', 'Wesan is a one-person software company in London, building Meltir, Levios AI, Dante and mobile games for a long horizon.');
 
 interface AboutContent {
   head: { title: string; sub: string };
