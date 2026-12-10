@@ -3199,7 +3199,7 @@
           ],
           [
             "Price",
-            "Free, with optional purchases"
+            "Free, with ads and in-app purchases"
           ]
         ],
         "links": [
@@ -3309,7 +3309,7 @@
           ],
           [
             "Price",
-            "Free"
+            "Free, with ads and in-app purchases"
           ]
         ],
         "links": [
@@ -3375,7 +3375,7 @@
           },
           {
             "kind": "p",
-            "text": "Play now puts you at a gold table in seconds, and bots fill empty seats. If you step away, a bot keeps your seat until you are back."
+            "text": "Play now puts you at a table in seconds, and bots fill empty seats. If you step away, a bot keeps your seat until you are back."
           },
           {
             "kind": "h2",
@@ -3389,7 +3389,7 @@
         "features": [
           {
             "title": "Play now",
-            "text": "One tap to a gold table, with bots filling seats."
+            "text": "One tap to a table, with bots filling seats."
           },
           {
             "title": "Friends tables",
@@ -3427,7 +3427,7 @@
           ],
           [
             "Price",
-            "Free. No real-money gambling."
+            "Free, with ads and in-app purchases. No real-money gambling."
           ]
         ],
         "links": [
@@ -3491,7 +3491,7 @@
           },
           {
             "kind": "p",
-            "text": "Join a gold table with one tap, or open a friends table and share it with a code or QR."
+            "text": "Join a table with one tap, or open a friends table and share it with a code or QR."
           }
         ],
         "features": [
@@ -3515,7 +3515,7 @@
         "facts": [
           [
             "Status",
-            "In store review"
+            "Coming soon to the App Store and Google Play"
           ],
           [
             "Genre",
@@ -3527,7 +3527,7 @@
           ],
           [
             "Price",
-            "Free"
+            "Free, with ads and in-app purchases"
           ]
         ],
         "links": [
@@ -3604,8 +3604,8 @@
             "text": "Card packs of 8 to 40 characters."
           },
           {
-            "title": "Leagues",
-            "text": "Gold leagues with entry fees and a daily streak."
+            "title": "Quick matches",
+            "text": "A quick match costs a life; rooms with friends are free."
           },
           {
             "title": "Pro",
@@ -3627,7 +3627,7 @@
           ],
           [
             "Price",
-            "Free, with optional purchases"
+            "Free, with ads and in-app purchases"
           ]
         ],
         "links": [
