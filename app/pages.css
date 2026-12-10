@@ -37,6 +37,11 @@ main { overflow-x: clip; }
 .ps-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 32px; margin-bottom: 32px; }
 .ps-head .h-1 { max-width: 24ch; }
 .ps-lede { margin: -12px 0 32px; }
+.ps-spread { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 20px clamp(32px, 6vw, 112px); align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
+.ps-spread .ps-head { margin-bottom: 0; }
+.ps-spread .h-1 { font-size: clamp(34px, 4.6vw, 72px); max-width: 14ch; }
+.ps-spread .ps-lede { margin: 0; max-width: 36ch; padding-top: 16px; border-top: 1px solid var(--frame-line); }
+@media (max-width: 860px) { .ps-spread { grid-template-columns: minmax(0, 1fr); } }
 .blades + .ps { padding-top: clamp(48px, 6vw, 88px); }
 .pull { max-width: 30em; font-family: var(--font-display); font-weight: 500; font-size: clamp(22px, 2.4vw, 34px); line-height: 1.3; letter-spacing: -0.02em; color: var(--ink); }
 .fine { margin-top: 20px; max-width: var(--measure); font-size: 15px; line-height: 1.6; color: var(--ink-3); }

@@ -23,7 +23,11 @@ function isActive(l: NavLink, pathname: string) {
 }
 
 export function Nav() {
-  const nav = useContent().nav;
+  const content = useContent();
+  const nav = content.nav;
+  // The site's one primary action, the hero's solid button, stands in the bar on every page.
+  const ctas = content.pages.home.hero.ctas;
+  const main = ctas.find((c) => c.variant === 'solid') ?? ctas[0];
   const pathname = usePathname() || '/';
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -71,6 +75,7 @@ export function Nav() {
             <button type="button" className="nav-search" onClick={() => window.dispatchEvent(new Event('wesan:search'))}>
               <Icon name="search" size={14} /> {nav.search} <kbd>⌘K</kbd>
             </button>
+            {main && <Link href={main.href} className="nav-cta">{main.label} <span aria-hidden="true">→</span></Link>}
           </div>
           <button
             className="nav-burger"

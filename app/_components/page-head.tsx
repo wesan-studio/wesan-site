@@ -56,13 +56,27 @@ export function Section({ title, lede, aside, band = false, id, children }: { ti
   return (
     <section className={`ps${band ? ' is-band' : ''}`} id={id}>
       <div className="container">
-        {title && (
-          <div className="ps-head">
-            <h2 className="h-1"><Dot>{title}</Dot></h2>
-            {aside}
+        {title && lede ? (
+          // A heading with a lede is set as an editorial spread: the heading on the left, the lede in a narrow
+          // column on the right, both on the grid.
+          <div className="ps-spread">
+            <div className="ps-head">
+              <h2 className="h-1"><Dot>{title}</Dot></h2>
+              {aside}
+            </div>
+            <p className="lead ps-lede">{lede}</p>
           </div>
+        ) : (
+          <>
+            {title && (
+              <div className="ps-head">
+                <h2 className="h-1"><Dot>{title}</Dot></h2>
+                {aside}
+              </div>
+            )}
+            {lede && <p className="lead ps-lede">{lede}</p>}
+          </>
         )}
-        {lede && <p className="lead ps-lede">{lede}</p>}
         {children}
       </div>
     </section>

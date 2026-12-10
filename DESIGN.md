@@ -54,6 +54,17 @@ One ground, top to bottom (`app/page.tsx`, `app/home.css`):
 6. **Progress, Newsroom:** heading on the left (sticky on desktop), a ledger on the right: mono date, the words at up to 30px, a satin mark on what is done.
 7. **The letter:** the founder's words large, the satin W beside them, the closing lockup row.
 
+Between the hero and the first product, a **proof row** (`PROOF` in `app/page.tsx`): the last measured result of each case in `lib/measured.ts` in big mono numerals with its accent period, the product and what was measured in a label above, what it was before below. Its section is the panel the hero opens into. Between Dante and the quote, the **statement band**.
+
+### Craft
+
+- **The panel opening.** As the proof section scrolls up it widens from the middle to the full page (`clip-path: inset(0 32%)` to `inset(0)`), a near-solid band of the ground over the contours. Scroll-driven (`animation-timeline: view()`, range `entry 0%` to `entry 90%`); full width where that is not supported and under reduced motion. Once on the page, not more.
+- **Line reveals** (`app/_components/reveal.tsx`) on the big headings only: the hero title, the product names and the section titles. Each word sits in its own clip; a line rises 0.6em into place with an opacity fade, 720ms on `--ease`, each line 70ms after the one above. The hero plays from CSS on load. The others are held down only when script runs, motion is allowed and the heading is still below the screen when the page loads; the observer's root reaches far above the screen, so a fast scroll past a heading still releases it. Without script or under reduced motion the headings are plain and visible.
+- **Tonal shifts,** three and no more: the proof panel (the ground almost solid), Measured (the contours lit, a soft ivory light screened over them) and the statement band (ink and ground swapped).
+- **The statement band:** the hero's two lines in Inter Tight 700 at up to 152px, running sideways with the focus products' screens between them, small and tilted. Ivory with the paper contour drawing on the dark theme, dark with the dark drawing on paper. 70 seconds a loop; it stops on hover and under reduced motion. Decoration, hidden from assistive technology (the words are the hero's).
+- **One action:** the hero's solid button ("Explore our products") is the site's one primary action. It stands in the nav as the only solid button (square, ink on the ground), and on the home page in a slim bar along the foot of the screen that comes up once the hero has gone and goes down when the footer arrives (desktop only, `app/_components/action-bar.tsx`).
+- **Editorial spreads:** an inner section with a heading and a lede sets the heading on the left and the lede in a narrow column on the right under a hairline (`Section` in `page-head.tsx`); on the home page, Progress sets its focus line under its heading the same way.
+
 ## Live grounds
 
 The contour map is the site's signature. Three textures have a live engine from `@wesanjs/interactive` (Kokonut UI, MIT), copied as source into `app/_components/live/` with the author header kept:

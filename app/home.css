@@ -151,3 +151,75 @@
 @media (max-width: 640px) {
   .links { gap: 0 24px; }
 }
+
+/* ── Proof, high on the page: four measured results in big mono numerals, each with what it was. It is the
+   panel the hero opens into: as it scrolls up it widens from the middle to the full page, a solid band
+   over the contours (scroll-driven, compositor only; full width where unsupported or under reduced motion). ── */
+.proof { background: color-mix(in srgb, var(--paper) 86%, transparent); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .proof { animation: panel-open linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  }
+}
+@keyframes panel-open { from { clip-path: inset(0 32% 0 32%); } to { clip-path: inset(0 0 0 0); } }
+.proof-in { padding-block: clamp(40px, 5vw, 80px); }
+.proof-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--frame-line); }
+.proof-row > div { display: grid; align-content: start; gap: 10px; padding: 20px clamp(12px, 1.6vw, 28px) 4px 0; border-right: 1px solid var(--frame-line); min-width: 0; }
+.proof-row > div + div { padding-left: clamp(12px, 1.6vw, 28px); }
+.proof-row > div:last-child { border-right: 0; }
+.proof-row dt { white-space: normal; line-height: 1.5; }
+.proof-row dd { margin: 0; }
+.proof-value { font-family: var(--font-mono); font-weight: 400; font-size: clamp(40px, 5.2vw, 88px); line-height: 1; letter-spacing: -0.04em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.proof-value::after { content: '.'; color: var(--p, var(--dot)); }
+.proof-was { color: var(--ink-3); }
+.proof-more { margin-top: clamp(16px, 2vw, 28px); }
+
+/* ── A lit stretch: the contours under Measured catch more light, one of the page's tonal shifts ── */
+.sec.is-lit::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(ellipse 70% 60% at 30% 45%, rgba(243, 241, 235, 0.11), transparent 72%), linear-gradient(rgba(243, 241, 235, 0.03), rgba(243, 241, 235, 0.03)); }
+:root[data-theme="light"] .sec.is-lit::before { mix-blend-mode: multiply; background: radial-gradient(ellipse 70% 60% at 30% 45%, rgba(8, 10, 12, 0.08), transparent 72%); }
+
+/* ── The statement band: ink and ground swapped (an ivory band with the dark contour drawing on dark,
+   the dark band on paper), the hero's two lines running sideways with the products' screens between
+   them. Pauses on hover and under reduced motion. ── */
+.band { position: relative; z-index: 1; overflow: hidden; padding: clamp(40px, 5vw, 80px) 0; background: #f3f1eb var(--tex) center / cover; color: #080a0c; border-block: 1px solid var(--frame-line); }
+:root[data-theme="light"] .band { background: #080a0c var(--tex-dark) center / cover; color: #f3f1eb; }
+@media (prefers-color-scheme: light) { :root[data-theme="auto"] .band { background: #080a0c var(--tex-dark) center / cover; color: #f3f1eb; } }
+.band-track { display: flex; width: max-content; animation: band-run 70s linear infinite; }
+.band:hover .band-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .band-track { animation: none; } }
+@keyframes band-run { to { transform: translateX(-50%); } }
+.band-set { display: flex; align-items: center; }
+.band-item { display: flex; align-items: center; }
+.band-words { padding-inline: clamp(20px, 2.4vw, 40px); font-family: var(--font-display); font-weight: 700; font-size: clamp(56px, 9vw, 152px); line-height: 1; letter-spacing: -0.055em; white-space: nowrap; }
+.band-words::after { content: '.'; color: var(--dot); }
+.band-shot { flex: none; height: clamp(96px, 11vw, 176px); overflow: hidden; border-radius: clamp(10px, 1.1vw, 16px); border: 1px solid rgba(8, 10, 12, 0.18); box-shadow: 0 24px 48px -16px rgba(8, 10, 12, 0.45); rotate: 5deg; }
+.band-shot.is-left { rotate: -5deg; }
+.band-shot img { display: block; width: auto; height: 100%; }
+
+/* ── The action bar: the page's one action along the foot of the screen, after the hero, desktop only ── */
+.action-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 52px; padding: 0 var(--pad-x);
+  border-top: 1px solid var(--frame-line); background: color-mix(in srgb, var(--paper) 72%, transparent); backdrop-filter: blur(14px);
+  transform: translateY(100%); transition: transform 280ms var(--ease); }
+.action-bar[data-shown] { transform: none; }
+.action-go { display: inline-flex; align-items: center; gap: 10px; height: 34px; padding: 0 14px; background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; transition: background-color 0.15s, scale 160ms var(--ease); }
+.action-go:hover { background: var(--ink-2); }
+.action-go:active { scale: 0.97; }
+@media (max-width: 860px) { .action-bar { display: none; } }
+@media (prefers-reduced-motion: reduce) { .action-bar { transition: none; } }
+
+.split-lede { max-width: 30ch; padding-top: 16px; border-top: 1px solid var(--frame-line); }
+
+@media (max-width: 860px) {
+  .proof-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proof-row > div:nth-child(2) { border-right: 0; }
+  .proof-row > div:nth-child(3) { padding-left: 0; }
+  .proof-row > div:nth-child(n + 3) { border-top: 1px solid var(--frame-line); }
+}
+@media (max-width: 420px) {
+  .proof-row { grid-template-columns: minmax(0, 1fr); }
+  .proof-row > div, .proof-row > div + div { padding-left: 0; border-right: 0; }
+  .proof-row > div + div { border-top: 1px solid var(--frame-line); }
+}
+/* Under 360px the bio would squeeze the lockup; the lockup carries the foot alone, as on a post. */
+@media (max-width: 359px) { .rule.is-foot > span + span { display: none; } }
