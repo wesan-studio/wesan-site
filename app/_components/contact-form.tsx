@@ -70,7 +70,7 @@ export function ContactForm({ topic: initialTopic = 'general', showTopic = true 
     return (
       <div className="contact-form glass" role="status">
         <h3 className="card-title">Thank you. Your message is on its way.</h3>
-        <p className="contact-note">We reply to every message, usually within a week.</p>
+        <p className="contact-note">Every message reaches the founder.</p>
       </div>
     );
   }

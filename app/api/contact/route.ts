@@ -114,7 +114,7 @@ async function humanVerified(body: Body, ip: string) {
 function reply(isJson: boolean, status: number, payload: { ok?: true; error?: string }) {
   if (isJson) return NextResponse.json(payload, { status });
   // A plain form post (JavaScript not loaded yet) gets a readable page instead of JSON.
-  const text = payload.ok ? 'Thank you. Your message reached Wesan; we reply within a week.' : payload.error;
+  const text = payload.ok ? 'Thank you. Your message reached Wesan.' : payload.error;
   return new NextResponse(text, { status, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }
 
