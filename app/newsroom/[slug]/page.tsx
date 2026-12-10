@@ -6,6 +6,7 @@ import { getContent, getNewsItem, getNewsItems, staticContent } from '@/lib/cont
 import { newsBlade } from '@/lib/news';
 import { screensFor } from '@/lib/portfolio';
 import { label, sentence } from '@/lib/text';
+import { pageMeta } from '@/lib/meta';
 
 export function generateStaticParams() {
   return staticContent.collections.newsroom.map((i) => ({ slug: i.slug }));
@@ -15,10 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const it = await getNewsItem(slug);
   if (!it) return { title: 'Release not found' };
-  return {
-    title: it.what,
-    description: it.lede,
-  };
+  return pageMeta(`/newsroom/${it.slug}`, it.what, it.lede);
 }
 
 export default async function ReleasePage({ params }: { params: Promise<{ slug: string }> }) {

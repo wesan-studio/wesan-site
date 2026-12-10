@@ -1,11 +1,9 @@
 import { PageHead, Section } from '../_components/page-head';
 import { getContent } from '@/lib/content';
 import { label } from '@/lib/text';
+import { pageMeta } from '@/lib/meta';
 
-export const metadata = {
-  title: 'Calendar',
-  description: 'Public dates from Wesan: releases, talks and the annual field report.',
-};
+export const metadata = pageMeta('/calendar', 'Calendar', 'Public dates from Wesan: releases, talks and the annual field report.');
 
 interface CalendarContent {
   head: { title: string; sub: string };

@@ -4,11 +4,9 @@ import { PageHead } from '../_components/page-head';
 import { getContent } from '@/lib/content';
 import { getPortfolio } from '@/lib/portfolio';
 import { sentence } from '@/lib/text';
+import { pageMeta } from '@/lib/meta';
 
-export const metadata = {
-  title: 'Divisions',
-  description: 'How Wesan is organised: Software in build today, a Studio with games live on the App Store.',
-};
+export const metadata = pageMeta('/divisions', 'Divisions', 'How Wesan is organised: Software in build today, a Studio with games live on the App Store.');
 
 interface DivRow {
   spine: string;

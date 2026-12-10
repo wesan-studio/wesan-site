@@ -2,11 +2,9 @@ import Link from 'next/link';
 import { PageHead, Section, Terms } from '../_components/page-head';
 import { getContent } from '@/lib/content';
 import { label } from '@/lib/text';
+import { pageMeta } from '@/lib/meta';
 
-export const metadata = {
-  title: 'Press',
-  description: 'Press kit for Wesan: boilerplate, facts, logos and contacts.',
-};
+export const metadata = pageMeta('/press', 'Press', 'Press kit for Wesan: boilerplate, facts, logos and contacts.');
 
 interface Logo { label: string; file: string; href?: string; fg: string; bg: string; markOnly: boolean }
 interface TypeDef { fam: string; use: string; sample: string; cssFam: string }

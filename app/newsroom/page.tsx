@@ -1,10 +1,8 @@
 import { getContent, getNewsItems, type NewsroomIndexContent } from '@/lib/content';
 import { NewsroomClient } from './newsroom-client';
+import { pageMeta } from '@/lib/meta';
 
-export const metadata = {
-  title: 'Newsroom',
-  description: 'Every release Wesan and its divisions have published, newest first.',
-};
+export const metadata = pageMeta('/newsroom', 'Newsroom', 'Every release Wesan and its divisions have published, newest first.');
 
 export default async function NewsroomPage() {
   const content = await getContent();

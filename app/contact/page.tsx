@@ -2,11 +2,9 @@ import { ContactForm } from '../_components/contact-form';
 import { PageHead, Section } from '../_components/page-head';
 import { getContent } from '@/lib/content';
 import { label } from '@/lib/text';
+import { pageMeta } from '@/lib/meta';
 
-export const metadata = {
-  title: 'Contact',
-  description: 'How to reach Wesan in London: general, press, partners and security.',
-};
+export const metadata = pageMeta('/contact', 'Contact', 'How to reach Wesan in London: general, press, partners and security.');
 
 export default async function ContactPage() {
   const c = (await getContent()).pages.contact;

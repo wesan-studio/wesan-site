@@ -6,6 +6,7 @@ import { Nav, Footer } from './_components/shared';
 import { CommandPalette } from './_components/cmdk';
 import { ContentProvider } from '@/lib/content-provider';
 import { getContent } from '@/lib/content';
+import { SITE_OG, SITE_URL } from '@/lib/meta';
 import './globals.css';
 import './blade.css';
 import './pages.css';
@@ -30,10 +31,11 @@ const archivoItalic = localFont({
 const DESCRIPTION = 'Wesan is a London software company building Meltir, an AI workspace, and Levios AI, a social content assistant for small businesses.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://wesan.co'),
+  metadataBase: new URL(SITE_URL),
   title: { default: 'Wesan · Practical AI, useful software', template: '%s · Wesan' },
   description: DESCRIPTION,
-  openGraph: { type: 'website', siteName: 'Wesan', locale: 'en_GB', description: DESCRIPTION },
+  alternates: { canonical: '/' },
+  openGraph: { ...SITE_OG, url: '/', description: DESCRIPTION },
   twitter: { card: 'summary_large_image' },
   icons: {
     // Wesan mark on night navy; the same tile reads on light and dark browser chrome.

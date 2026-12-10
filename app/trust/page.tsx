@@ -1,11 +1,9 @@
 import { PageHead, Section, Table, Terms } from '../_components/page-head';
 import { getContent } from '@/lib/content';
 import { label } from '@/lib/text';
+import { pageMeta } from '@/lib/meta';
 
-export const metadata = {
-  title: 'Trust & security',
-  description: 'What is true today about how Wesan handles data and security, and what comes next.',
-};
+export const metadata = pageMeta('/trust', 'Trust & security', 'What is true today about how Wesan handles data and security, and what comes next.');
 
 interface TrustContent {
   head: { title: string; sub: string };

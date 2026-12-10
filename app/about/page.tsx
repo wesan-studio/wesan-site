@@ -4,11 +4,9 @@ import { PageHead, Section, Terms } from '../_components/page-head';
 import { SatinMark } from '../_components/satin-mark';
 import { getContent } from '@/lib/content';
 import { label } from '@/lib/text';
+import { pageMeta } from '@/lib/meta';
 
-export const metadata = {
-  title: 'About',
-  description: 'Wesan is a founder-led software company in London, building Meltir and Levios AI for a long horizon.',
-};
+export const metadata = pageMeta('/about', 'About', 'Wesan is a founder-led software company in London, building Meltir and Levios AI for a long horizon.');
 
 interface AboutContent {
   head: { title: string; sub: string };

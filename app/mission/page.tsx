@@ -3,11 +3,9 @@ import { renderBlock } from '../_components/blocks';
 import { PageHead } from '../_components/page-head';
 import { SatinMark } from '../_components/satin-mark';
 import { getContent } from '@/lib/content';
+import { pageMeta } from '@/lib/meta';
 
-export const metadata = {
-  title: 'Mission',
-  description: 'What Wesan means when it says it builds for the next century.',
-};
+export const metadata = pageMeta('/mission', 'Mission', 'What Wesan means when it says it builds for the next century.');
 
 export default async function MissionPage() {
   const c = (await getContent()).pages.mission;

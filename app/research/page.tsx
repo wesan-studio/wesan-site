@@ -1,11 +1,9 @@
 import Link from 'next/link';
 import { PageHead } from '../_components/page-head';
 import { getAllResearchMeta } from '@/lib/research';
+import { pageMeta } from '@/lib/meta';
 
-export const metadata = {
-  title: 'Research',
-  description: 'Internal research notes on brand positioning, product competition, and market timing.',
-};
+export const metadata = pageMeta('/research', 'Research', 'Internal research notes on brand positioning, product competition, and market timing.');
 
 export default async function ResearchIndex() {
   const items = await getAllResearchMeta();

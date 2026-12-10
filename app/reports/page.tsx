@@ -2,11 +2,9 @@ import Link from 'next/link';
 import { PageHead, Section, Table, Terms } from '../_components/page-head';
 import { getContent } from '@/lib/content';
 import { label } from '@/lib/text';
+import { pageMeta } from '@/lib/meta';
 
-export const metadata = {
-  title: 'Field reports',
-  description: "Every April, each Wesan division publishes what worked, what didn't and what it spent.",
-};
+export const metadata = pageMeta('/reports', 'Field reports', "Every April, each Wesan division publishes what worked, what didn't and what it spent.");
 
 interface ReportsContent {
   head: { title: string; sub: string };

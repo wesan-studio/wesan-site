@@ -4,11 +4,9 @@ import { ProductRow } from '../_components/portfolio';
 import { getContent } from '@/lib/content';
 import { getPortfolio } from '@/lib/portfolio';
 import { label } from '@/lib/text';
+import { pageMeta } from '@/lib/meta';
 
-export const metadata = {
-  title: 'Studio',
-  description: 'Wesan Studio makes mobile games: Empire Inc., Block Forge and BidBunch are live, with Okey 101 Arena and Backgammon Arena on the way.',
-};
+export const metadata = pageMeta('/studio', 'Studio', 'Wesan Studio makes mobile games: Empire Inc., Block Forge and BidBunch are live, with Okey 101 Arena and Backgammon Arena on the way.');
 
 interface StudioContent {
   hero: { title: string };

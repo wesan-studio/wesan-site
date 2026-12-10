@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { getAllResearchMeta, getResearchContent, getResearchMeta, getResearchSlugs } from '@/lib/research';
+import { pageMeta } from '@/lib/meta';
 
 export async function generateStaticParams() {
   const slugs = await getResearchSlugs();
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const meta = await getResearchMeta(slug);
   if (!meta) return { title: 'Research note not found' };
-  return { title: `${meta.title} · Research`, description: meta.topic };
+  return pageMeta(`/research/${meta.slug}`, `${meta.title} · Research`, meta.topic);
 }
 
 export default async function ResearchPage({ params }: { params: Promise<{ slug: string }> }) {

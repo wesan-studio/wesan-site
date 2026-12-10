@@ -1,11 +1,9 @@
 import { PageHead, Section, Terms } from '../_components/page-head';
 import { getContent } from '@/lib/content';
 import { label } from '@/lib/text';
+import { pageMeta } from '@/lib/meta';
 
-export const metadata = {
-  title: 'Now',
-  description: 'What the founder of Wesan is working on this month.',
-};
+export const metadata = pageMeta('/now', 'Now', 'What the founder of Wesan is working on this month.');
 
 export default async function NowPage() {
   const c = (await getContent()).pages.now;

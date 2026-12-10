@@ -1,11 +1,9 @@
 import Link from 'next/link';
 import { PageHead } from '../_components/page-head';
 import { SatinMark } from '../_components/satin-mark';
+import { pageMeta } from '@/lib/meta';
 
-export const metadata = {
-  title: 'Careers',
-  description: 'Wesan is not hiring yet. Introduce yourself if you want to build long-horizon software with us.',
-};
+export const metadata = pageMeta('/careers', 'Careers', 'Wesan is not hiring yet. Introduce yourself if you want to build long-horizon software with us.');
 
 export default function CareersPage() {
   return (

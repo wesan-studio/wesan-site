@@ -4,11 +4,9 @@ import { ProductRow } from '../_components/portfolio';
 import { getContent } from '@/lib/content';
 import { getPortfolio } from '@/lib/portfolio';
 import { label } from '@/lib/text';
+import { pageMeta } from '@/lib/meta';
 
-export const metadata = {
-  title: 'Software',
-  description: 'Meltir and Levios AI in focus, Dante live on the App Store, and wesanjs, the platform Levios runs on, in development.',
-};
+export const metadata = pageMeta('/software', 'Software', 'Meltir and Levios AI in focus, Dante live on the App Store, and wesanjs, the platform Levios runs on, in development.');
 
 interface SoftwareContent {
   hero: { title: string };
