@@ -5,7 +5,7 @@ export function sentence(label: string) {
 }
 
 /* Names that stay as they are when a label is put in sentence case. */
-const NAMES = ['Levios AI', 'Dante', 'Meltir', 'wesanjs', 'Wesan', 'SOC 2', 'ISO 27001', 'HIPAA', 'BAA', 'TestFlight', 'iPhone', 'Android', 'London', 'January', 'April', 'May', 'June', 'October', 'November', 'DPA', 'AI', 'Jan', 'Q3', 'GitHub', 'LinkedIn', 'Instagram'];
+const NAMES = ['Levios AI', 'Dante', 'Meltir', 'wesanjs', 'Wesan', 'SOC 2', 'ISO 27001', 'HIPAA', 'BAA', 'TestFlight', 'iPhone', 'Android', 'London', 'January', 'April', 'May', 'June', 'October', 'November', 'December', 'AI', 'Jan', 'Mar', 'Jun', 'Nov', 'Dec', 'Q3', 'GitHub', 'LinkedIn', 'Instagram'];
 const NAME = new RegExp(`\\b(${NAMES.join('|')})\\b`, 'gi');
 
 /** Sentence case that keeps the names in it. */
