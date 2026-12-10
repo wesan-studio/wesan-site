@@ -655,12 +655,12 @@
         {
           "label": "PARTNERSHIPS",
           "addr": "investors",
-          "hint": "Direct line to division leads. Reply within a week."
+          "hint": "Investors and partners. Reply within a week."
         },
         {
           "label": "EVERYTHING ELSE",
           "addr": "general",
-          "hint": "We read it. We probably reply. Sometimes it takes a while."
+          "hint": "We read everything."
         }
       ],
       "officesHead": {
@@ -1532,7 +1532,7 @@
         "num": "01",
         "label": "CALENDAR · PUBLIC EVENTS",
         "title": "The things we do in public.",
-        "sub": "Wesan is quiet by design. When we do show up - to give a talk, run a demo, or publish a report - it goes here, in advance. Usually three or four times a year."
+        "sub": "Wesan is quiet by design. When we do show up - to give a talk, run a demo, or publish a report - it goes here, in advance."
       },
       "events": [
         {
@@ -1541,9 +1541,9 @@
           "time": "-",
           "where": "TBD",
           "type": "SHOWING",
-          "title": "Wesan Studio · first prototype showing (when the studio forms)",
-          "who": "Future team",
-          "lede": "Studio is still an idea. When it forms and the first prototype is ready, the showing will be small and announced here.",
+          "title": "Wesan Studio · the next two games",
+          "who": "Wesan Studio",
+          "lede": "The studio has three games live: Empire Inc., Block Forge and BidBunch. Okey 101 Arena and Backgammon Arena come next; their release dates go here once they are set.",
           "cta": "-",
           "status": "NOT YET"
         },
@@ -1564,7 +1564,7 @@
       "speakBlock": {
         "eyebrow": "SOMETHING WE FORGOT?",
         "title": "If you'd like us to speak at your event -",
-        "body": "We say yes to about one in five. We don't speak at conferences with a paid stage, sponsored panels, or ten-minute keynotes - but if your event has a real audience and an hour for a real conversation, write to us.",
+        "body": "We don't speak at conferences with a paid stage, sponsored panels, or ten-minute keynotes - but if your event has a real audience and an hour for a real conversation, write to us.",
         "email": "general"
       }
     },
@@ -1649,7 +1649,7 @@
       "subscribeBlock": {
         "eyebrow": "WHEN A REPORT DROPS",
         "title": "You can be the first to read it.",
-        "body": "We don't run a newsletter. But each report is announced on our newsroom, on X, and via RSS on the day it drops. No reminders, no follow-ups - one signal, on one day a year."
+        "body": "We don't run a newsletter. Each report is announced in our newsroom on the day it drops. No reminders, no follow-ups - one signal, on one day a year."
       }
     },
     "trust": {
