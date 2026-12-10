@@ -10,7 +10,8 @@
     "test": "bun test lib",
     "activity": "bun scripts/activity.ts",
     "films": "bun video/build.ts",
-    "textures": "bun scripts/textures.ts"
+    "textures": "bun scripts/textures.ts",
+    "posters": "bun scripts/posters.ts"
   },
   "dependencies": {
     "motion": "12.23.25",

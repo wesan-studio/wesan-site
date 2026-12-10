@@ -1,152 +1,289 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { Blades } from './_components/blades';
+import type { CSSProperties, ReactNode } from 'react';
 import { Dot } from './_components/dot';
-import { Post } from './_components/post';
-import { GameRail } from './_components/game-rail';
+import { Floats, type Float } from './_components/floats';
+import { Ground } from './_components/ground';
 import { Measured } from './_components/measured';
-import { StatusPill, StoreLinks } from './_components/portfolio';
-import { Phones, Window } from './_components/screens';
 import { SatinMark } from './_components/satin-mark';
 import { WorkWeeks } from './_components/work-weeks';
 import { ACTIVITY } from '@/lib/activity';
 import { getContent, getNewsBySlugs } from '@/lib/content';
 import { desktopFor, getPortfolio, screensFor, type PortfolioItem } from '@/lib/portfolio';
+import { BIO } from '@/lib/posts';
 import { readServices } from '@/lib/services';
+import { sentence } from '@/lib/text';
 import './home.css';
 
 export const revalidate = 300;
 
-function Feature({ item, desc, children }: { item: PortfolioItem; desc?: string; children?: React.ReactNode }) {
+const pad = (n: number) => String(n).padStart(2, '0');
+const oneLine = (s: string) => s.replace(/\s*\n\s*/g, ' ');
+const accent = (item?: PortfolioItem) => (item?.accent ? ({ '--p': item.accent } as CSSProperties) : undefined);
+
+/* The products with a section of their own. Each lays its real screens differently, so the three do not
+   read as one template: a desk with phones, a fan on the other side, a straight row. Positions are percent
+   of the floats box. */
+const FOCUS: { slug: string; layout: 'desk' | 'fan' | 'row'; shots: (slug: string) => Float[] }[] = [
+  {
+    slug: 'meltir',
+    layout: 'desk',
+    shots: (slug) => {
+      const [desk] = desktopFor(slug);
+      const s = screensFor(slug);
+      return [
+        ...(desk ? [{ ...desk, x: 0, y: 10, h: 58, r: -2, z: 1 }] : []),
+        { ...s[1], x: 50, y: 24, h: 76, r: -3.5, z: 3 },
+        { ...(s[4] ?? s[0]), x: 75, y: 0, h: 86, r: 3, z: 2 },
+      ];
+    },
+  },
+  {
+    slug: 'levios-ai',
+    layout: 'fan',
+    shots: (slug) => {
+      const s = screensFor(slug);
+      return [
+        { ...s[0], x: 0, y: 14, h: 80, r: -4, z: 1 },
+        { ...s[2], x: 32, y: 0, h: 94, r: 2, z: 3 },
+        { ...s[3], x: 64, y: 18, h: 80, r: 5, z: 2 },
+      ];
+    },
+  },
+  {
+    slug: 'dante',
+    layout: 'row',
+    shots: (slug) => {
+      const s = screensFor(slug);
+      return [
+        { ...s[0], x: 2, y: 6, h: 88, r: 0 },
+        { ...s[3], x: 36, y: 0, h: 94, r: 0 },
+        { ...s[2], x: 70, y: 12, h: 84, r: 0 },
+      ];
+    },
+  },
+];
+
+/** A hairline the full width of the page with a mono label at each end. With the two long rails it is the
+    page's drawing grid: the sections are divided by lines, not put in boxes. */
+function Rule({ left, right, className }: { left: ReactNode; right?: ReactNode; className?: string }) {
   return (
-    <article className="feature-card" id={item.slug} style={item.accent ? ({ '--p': item.accent } as React.CSSProperties) : undefined}>
-      <div className="feature-copy">
-        <h3><Link href={item.href}><Dot>{item.name}</Dot></Link></h3>
-        <p>{desc}</p>
-        <div className="feature-meta"><StatusPill item={item} /><StoreLinks item={item} /></div>
-      </div>
-      {children}
-    </article>
+    <div className={`rule${className ? ` ${className}` : ''}`} aria-hidden="true">
+      <span className="lbl">{left}</span>
+      {right && <span className="lbl">{right}</span>}
+    </div>
   );
 }
+
+const Lockup = <span className="lockup"><span className="brand-mark" />Wesan</span>;
 
 export default async function HomePage() {
   const content = await getContent();
   const c = content.pages.home;
   const software = (content.pages.software as unknown as { products: { slug?: string; name: string; desc: string }[] }).products;
   const descOf = (slug: string) => software.find((p) => (p.slug ?? p.name.toLowerCase()) === slug)?.desc;
+  const titleOf = (slug: string) => oneLine(content.collections.products.find((p) => p.slug === slug)?.title ?? '');
 
   const [portfolio, probes, news] = await Promise.all([getPortfolio(), readServices(), getNewsBySlugs(c.newsroomSlugs)]);
   const bySlug = new Map(portfolio.map((p) => [p.slug, p]));
-  const games = portfolio.filter((p) => p.division === 'studio');
-  const meltir = bySlug.get('meltir');
-  const levios = bySlug.get('levios-ai');
-  const others = portfolio.filter((p) => p.division === 'software' && !p.focus);
-  const desktop = desktopFor('meltir')[0];
-
-  const blades = ACTIVITY.products.flatMap((p) => bySlug.get(p.slug) ?? []);
+  const focus = FOCUS.flatMap((f) => (bySlug.has(f.slug) ? [{ ...f, item: bySlug.get(f.slug)! }] : []));
+  const rest = portfolio.filter((p) => !focus.some((f) => f.slug === p.slug));
   const rows = ACTIVITY.products.map((p) => ({ slug: p.slug, name: p.name, weekly: p.weekly, accent: bySlug.get(p.slug)?.accent }));
   const up = probes.filter((p) => p.up).length;
 
+  // The hero's first two lines are the headline; the third is its kicker.
+  const [lineA, lineB, ...kicker] = c.hero.title.split('\n');
+  // Hero, the focus products, quote, portfolio, work, measured, progress, the newsroom when it has news, letter.
+  const total = 1 + focus.length + 5 + (news.length > 0 ? 1 : 0) + 1;
+  // Each section's number in the run; the ones after the products shift with the product count.
+  const at = (i: number) => ({ k: pad(i), of: `${pad(i)} / ${pad(total)}` });
+  const after = 1 + focus.length;
+
   return (
     <div className="home">
-      <Post as="section" className="hero" texture="dunes" interactive tl="N° 01 · Wesan" tr={content.common.founded}>
-        <div className="container hero-copy">
-          <h1 className="h-display"><Dot>{c.hero.title}</Dot></h1>
-          <div className="hero-side">
-            <p>{c.hero.lead}</p>
-            <div className="hero-ctas">
+      <Ground texture="contours" />
+
+      <section className="hero">
+        <Rule left="N° 01 · Wesan" right={content.common.founded} />
+        <div className="sec-in hero-in">
+          {kicker.length > 0 && <p className="lbl kick">{kicker.join(' ')}</p>}
+          <h1 className="giant hero-title">{lineA}<br /><Dot>{lineB}</Dot></h1>
+          <div className="hero-foot">
+            <p className="say">{c.hero.lead}</p>
+            <nav className="links" aria-label="Start here">
               {c.hero.ctas.map((cta) => (
-                <Link key={cta.href} href={cta.href} className={`btn${cta.variant === 'solid' ? ' solid' : ''}`}>{cta.label}</Link>
+                <Link key={cta.href} href={cta.href} className={`mono-link${cta.variant === 'solid' ? ' is-main' : ''}`}>{cta.label} <span aria-hidden="true">→</span></Link>
               ))}
+            </nav>
+          </div>
+        </div>
+        <Rule className="is-foot" left={Lockup} right={BIO} />
+      </section>
+
+      {focus.map(({ slug, layout, shots, item }, i) => {
+        const { k, of } = at(2 + i);
+        return (
+          <section key={slug} id={slug} className={`sec prod is-${layout}`} style={accent(item)}>
+            <Rule left={`N° ${k} · ${item.statusLabel}`} right={of} />
+            <div className="sec-in prod-in">
+              <div className="prod-copy">
+                <p className="lbl kick">{titleOf(slug)}</p>
+                <h2 className="giant prod-name"><Link href={item.href}><Dot>{item.name}</Dot></Link></h2>
+                <p className="say">{descOf(slug)}</p>
+                <nav className="links" aria-label={item.name}>
+                  <Link href={item.href} className="mono-link is-main">{item.name} <span aria-hidden="true">→</span></Link>
+                  {item.links.filter((l) => l.kind !== 'instagram').map((l) => (
+                    <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="mono-link">{l.kind === 'appstore' ? 'App Store' : l.kind === 'play' ? 'Google Play' : l.label} <span aria-hidden="true">↗</span></a>
+                  ))}
+                </nav>
+              </div>
+              <Floats items={shots(slug)} className="prod-floats" />
             </div>
-          </div>
-        </div>
-        <Blades items={blades} />
-      </Post>
+          </section>
+        );
+      })}
 
-      <Post as="section" className="statement-post" texture="contours" tl={c.manifesto.label} br={null} foot={false}>
-        <div className="container"><p className="statement"><Dot>{c.manifesto.body}</Dot></p></div>
-      </Post>
+      {(() => {
+        const { k, of } = at(after + 1);
+        return (
+          <section className="sec quote">
+            <Rule left={`N° ${k} · Quote`} right={of} />
+            <figure className="sec-in quote-in">
+              <span className="quote-mark" aria-hidden="true"><i /><i /></span>
+              <blockquote><p className="quote-text"><Dot>{c.manifesto.body}</Dot></p></blockquote>
+              <figcaption className="lbl by"><span aria-hidden="true" />{c.manifesto.label}</figcaption>
+            </figure>
+          </section>
+        );
+      })()}
 
-      <section className="section" id="products">
-        <div className="container">
-          <div className="features">
-            {meltir && (
-              <Feature item={meltir} desc={descOf('meltir')}>
-                {desktop && <Window screen={desktop} />}
-              </Feature>
-            )}
-            {levios && <Feature item={levios} desc={descOf('levios-ai')}><Phones screens={screensFor('levios-ai').slice(0, 4)} /></Feature>}
-            <div className="feature-pair">
-              {others.map((item) => <Feature key={item.slug} item={item} desc={descOf(item.slug)} />)}
+      {(() => {
+        const { k, of } = at(after + 2);
+        return (
+          <section className="sec" id="products">
+            <Rule left={`N° ${k} · Portfolio`} right={of} />
+            <div className="sec-in">
+              <h2 className="sec-title"><Dot>{sentence(c.marquee.label)}</Dot></h2>
+              <ol className="index">
+                {rest.map((item, i) => {
+                  const shot = screensFor(item.slug)[0] ?? item.art;
+                  return (
+                    <li key={item.slug}>
+                      <Link href={item.href} className="ix" style={accent(item)}>
+                        <span className="lbl ix-no">{pad(i + 1)} · {item.statusLabel}</span>
+                        <span className="ix-name"><Dot>{item.name}</Dot></span>
+                        <span className="ix-line">{titleOf(item.slug)}</span>
+                        <span className="lbl ix-meta">{item.line}</span>
+                        {shot && (
+                          <span className={`ix-shot${i % 2 ? ' is-tilt-left' : ''}`} aria-hidden="true">
+                            <Image unoptimized src={shot.src} alt="" width={'width' in shot ? shot.width : 640} height={'height' in shot ? shot.height : 800} loading="lazy" />
+                          </span>
+                        )}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ol>
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
+        );
+      })()}
 
-      <Post as="section" className="section games-band" texture="smoke" tl={null} foot={false}>
-        <GameRail items={games} title="Wesan Studio" lead="Mobile games made to be played a few minutes a day, for years." more={{ href: '/studio', label: 'Studio' }} />
-      </Post>
-
-      <section className="section" id="work">
-        <div className="container">
-          <h2 className="h-1 mb-8"><Dot>Half a year of work</Dot></h2>
-          <WorkWeeks weeks={ACTIVITY.weeks} rows={rows} />
-          <div className="services">
-            <p>{up} of {probes.length} services answering</p>
-            <ul>{probes.map((p) => <li key={p.host}>{p.host} <b>{p.up ? `${p.ms} ms` : 'no answer'}</b></li>)}</ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="measured">
-        <div className="container">
-          <h2 className="h-1 mb-8"><Dot>Measured</Dot></h2>
-          <Measured names={Object.fromEntries(portfolio.map((p) => [p.slug, p.name]))} />
-        </div>
-      </section>
-
-      <section className="section" id="progress">
-        <div className="container">
-          <div className="between mb-8">
-            <h2 className="h-1"><Dot>{c.progress.title}</Dot></h2>
-            <Link href={c.progress.cta.href} className="text-link">{c.progress.cta.label} →</Link>
-          </div>
-          <ol className="steps">
-            {c.progress.steps.map((s) => (
-              <li key={s.when + s.what} data-done={s.done || undefined}>
-                <i aria-hidden="true" />
-                <b>{s.when}</b>
-                <span>{s.what}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {news.length > 0 && (
-        <section className="section">
-          <div className="container">
-            <div className="between mb-8">
-              <h2 className="h-1"><Dot>{c.newsroomHead.title}</Dot></h2>
-              <Link href={c.newsroomHead.viewAllHref!} className="text-link">{c.newsroomHead.viewAllLabel} →</Link>
+      {(() => {
+        const { k, of } = at(after + 3);
+        return (
+          <section className="sec" id="work">
+            <Rule left={`N° ${k} · Work`} right={of} />
+            <div className="sec-in">
+              <h2 className="sec-title"><Dot>Half a year of work</Dot></h2>
+              <div className="sec-body"><WorkWeeks weeks={ACTIVITY.weeks} rows={rows} /></div>
+              <div className="services lbl">
+                <p>{up} of {probes.length} services answering</p>
+                <ul>{probes.map((s) => <li key={s.host}>{s.host} <b>{s.up ? `${s.ms} ms` : 'no answer'}</b></li>)}</ul>
+              </div>
             </div>
-            <ol className="news">
-              {news.map((n) => (
-                <li key={n.slug}><Link href={`/newsroom/${n.slug}`}><span>{n.date}</span><b>{n.what}</b></Link></li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      )}
+          </section>
+        );
+      })()}
 
-      <Post as="section" className="section closing" texture="clouds-moon" tl={c.founderLetter.label} foot={false}>
-        <div className="container">
-          <SatinMark className="closing-mark" />
-          <p className="founder-quote">&ldquo;{c.founderLetter.quote}&rdquo;</p>
-          <Link href={c.founderLetter.ctaHref} className="btn">{c.founderLetter.ctaLabel}</Link>
-        </div>
-      </Post>
+      {(() => {
+        const { k, of } = at(after + 4);
+        return (
+          <section className="sec" id="measured">
+            <Rule left={`N° ${k} · Measured`} right={of} />
+            <div className="sec-in">
+              <h2 className="sec-title"><Dot>Measured</Dot></h2>
+              <div className="sec-body"><Measured names={Object.fromEntries(portfolio.map((x) => [x.slug, x.name]))} /></div>
+            </div>
+          </section>
+        );
+      })()}
+
+      {(() => {
+        const { k, of } = at(after + 5);
+        return (
+          <section className="sec" id="progress">
+            <Rule left={`N° ${k} · Progress`} right={of} />
+            <div className="sec-in split">
+              <div className="split-head">
+                <h2 className="sec-title"><Dot>{c.progress.title}</Dot></h2>
+                <Link href={c.progress.cta.href} className="mono-link is-main">{c.progress.cta.label} <span aria-hidden="true">→</span></Link>
+              </div>
+              <ol className="ledger">
+                {c.progress.steps.map((s, i) => (
+                  <li key={s.when + s.what} data-done={s.done || undefined}>
+                    <span className="lbl">{pad(i + 1)} · {s.when}</span>
+                    <b>{s.what}</b>
+                    <i aria-label={s.done ? 'Done' : undefined} />
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+        );
+      })()}
+
+      {news.length > 0 && (() => {
+        const { k, of } = at(after + 6);
+        return (
+          <section className="sec">
+            <Rule left={`N° ${k} · Newsroom`} right={of} />
+            <div className="sec-in split">
+              <div className="split-head">
+                <h2 className="sec-title"><Dot>{c.newsroomHead.title}</Dot></h2>
+                <Link href={c.newsroomHead.viewAllHref!} className="mono-link is-main">{c.newsroomHead.viewAllLabel} <span aria-hidden="true">→</span></Link>
+              </div>
+              <ol className="ledger is-news">
+                {news.map((s) => (
+                  <li key={s.slug}>
+                    <Link href={`/newsroom/${s.slug}`}>
+                      <span className="lbl">{s.date}</span>
+                      <b>{s.what}</b>
+                      <span className="ledger-go" aria-hidden="true">→</span>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+        );
+      })()}
+
+      {(() => {
+        const { k, of } = at(total);
+        return (
+          <section className="sec letter">
+            <Rule left={`N° ${k} · Letter`} right={of} />
+            <figure className="sec-in letter-in">
+              <blockquote><p className="letter-text">{c.founderLetter.quote}</p></blockquote>
+              <figcaption className="lbl by"><span aria-hidden="true" />{c.founderLetter.label}</figcaption>
+              <Link href={c.founderLetter.ctaHref} className="mono-link is-main letter-go">{c.founderLetter.ctaLabel} <span aria-hidden="true">→</span></Link>
+              <SatinMark className="letter-mark" />
+            </figure>
+            <Rule className="is-foot is-end" left={Lockup} right={BIO} />
+          </section>
+        );
+      })()}
     </div>
   );
 }

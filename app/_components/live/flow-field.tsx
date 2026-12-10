@@ -3,7 +3,8 @@
 
 /*
  * Flow Field from @wesanjs/interactive (Kokonut UI by @dorianbaffier, MIT, https://kokonutui.com), taken as
- * source like smooth-tab.tsx. The engine is the package's, unchanged; only the markup is this site's: no
+ * source like smooth-tab.tsx. The engine is the package's, with one addition: a shaded ground under the streams
+ * (relief.ts), so no photograph sits under them. The markup is this site's: no
  * Tailwind, no demo content, colours from live-ground.css. Mounted only by live-ground.tsx.
  */
 
@@ -18,6 +19,7 @@
  */
 
 import { type ReactNode, useEffect, useRef } from "react";
+import { channels, createReliefPainter, type ReliefLook } from "./relief";
 
 export interface FlowFieldProps {
   className?: string;
@@ -64,7 +66,7 @@ const GUST_SPEED = 0.62; // px per ms
 const GUST_WIDTH = 64;
 const GUST_STRENGTH = 560; // px/s at the crest
 // Four alpha levels: each is one stroked path, so a frame is four draw calls.
-const BUCKETS = [0.18, 0.34, 0.54, 0.8] as const;
+export const BUCKETS = [0.18, 0.34, 0.54, 0.8] as const;
 // Segments longer than this are a wrap or a push, not motion.
 const MAX_SEGMENT = 40;
 // The drift alone is slow; half the frame rate looks the same and costs
@@ -78,6 +80,13 @@ const CLEANUP_ALPHA = 0.24;
 const STILL_LINES = 340;
 const STILL_STEPS = 18;
 const STILL_DT = 0.05;
+
+// The ground under the wind: a height field read from the same noise that turns it, with a ridged
+// octave for dune crests, shaded by relief.ts on a second canvas under the streams.
+export const FLOW_CELL = 16;
+export const FLOW_RELIEF: ReliefLook = { base: 0.07, height: 0.06, light: 0.14, slope: 0.008 };
+// The ground drifts with the wind but slowly; redrawing it this often is enough.
+const RELIEF_MS = 120;
 
 /** Seeded 3D gradient noise (Ken Perlin's improved noise), about -1 to 1. */
 function createNoise(seed: number) {
@@ -197,6 +206,16 @@ interface Air {
 // Scratch vector the field functions write into, so a frame allocates
 // nothing per particle.
 const out = { x: 0, y: 0 };
+
+/** The height of the ground under the wind at a point, about -1 to 1. */
+export function windHeight(air: Air, x: number, y: number) {
+  const t = air.time;
+  const sx = (x - t * WIND * 0.6) / NOISE_SCALE;
+  const sy = y / NOISE_SCALE;
+  const swell = air.noise(sx, sy, t * 0.06);
+  const crest = 1 - Math.abs(air.noise(sx * 2.4 + 5.3, sy * 2.4 + 9.1, t * 0.08));
+  return swell * 0.75 + (crest - 0.5) * 0.35;
+}
 
 /** The undisturbed wind: left to right, turned by slowly drifting noise. */
 function baseWind(air: Air, x: number, y: number) {
@@ -471,17 +490,17 @@ function strokeBuckets(ctx: CanvasRenderingContext2D, paths: Path2D[]) {
   ctx.globalAlpha = 1;
 }
 
-/** Streamlines traced from random seeds: a still picture of the wind. */
-function drawStill(
-  ctx: CanvasRenderingContext2D,
+/** Streamlines traced from random seeds into the alpha buckets: a still picture of the wind. */
+export function traceStill(
   air: Air,
   size: { width: number; height: number },
-  lines: number
+  lines: number,
+  paths: Path2D[],
+  random: () => number = Math.random
 ) {
-  const paths = BUCKETS.map(() => new Path2D());
   for (let n = 0; n < lines; n++) {
-    let x = Math.random() * size.width;
-    let y = Math.random() * size.height;
+    let x = random() * size.width;
+    let y = random() * size.height;
     for (let s = 0; s < STILL_STEPS; s++) {
       baseWind(air, x, y);
       const nx = x + out.x * STILL_DT;
@@ -494,10 +513,20 @@ function drawStill(
       y = ny;
     }
   }
+}
+
+function drawStill(
+  ctx: CanvasRenderingContext2D,
+  air: Air,
+  size: { width: number; height: number },
+  lines: number
+) {
+  const paths = BUCKETS.map(() => new Path2D());
+  traceStill(air, size, lines, paths);
   strokeBuckets(ctx, paths);
 }
 
-function createAir(speed: number): Air {
+export function createAir(speed: number): Air {
   return {
     noise: createNoise(7),
     time: 0,
@@ -626,12 +655,15 @@ export default function FlowField({
 }: FlowFieldProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const groundRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const root = rootRef.current;
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
-    if (!(root && canvas && ctx)) {
+    const ground = groundRef.current;
+    const gctx = ground?.getContext("2d");
+    if (!(root && canvas && ctx && ground && gctx)) {
       return;
     }
 
@@ -645,7 +677,22 @@ export default function FlowField({
     let raf = 0;
     let lastStep = 0;
     let lastCleanup = 0;
+    let lastGround = 0;
     let visible = true;
+    const paintRelief = createReliefPainter();
+    let field = new Float32Array(0);
+    let cols = 0;
+    let rows = 0;
+
+    const paintGround = () => {
+      for (let j = 0; j < rows; j++) {
+        for (let i = 0; i < cols; i++) {
+          field[j * cols + i] = windHeight(air, i * FLOW_CELL, j * FLOW_CELL);
+        }
+      }
+      gctx.clearRect(0, 0, size.width, size.height);
+      paintRelief(gctx, field, cols, rows, FLOW_CELL, FLOW_RELIEF, channels(color));
+    };
 
     const countFor = (w: number) =>
       Math.round(BASE_COUNT * Math.max(density, 0) * (w < 520 ? 0.6 : 1));
@@ -668,6 +715,13 @@ export default function FlowField({
       ctx.lineCap = "butt";
       ctx.lineWidth = 1.2;
       color = getComputedStyle(canvas).color;
+      // The ground needs no more than one pixel per CSS px.
+      ground.width = Math.round(size.width);
+      ground.height = Math.round(size.height);
+      cols = Math.ceil(size.width / FLOW_CELL) + 2;
+      rows = Math.ceil(size.height / FLOW_CELL) + 2;
+      field = new Float32Array(cols * rows);
+      paintGround();
       particles.resize(countFor(size.width), size.width, size.height);
       if (still) {
         paintStill();
@@ -727,6 +781,10 @@ export default function FlowField({
       }
       ctx.strokeStyle = color;
       strokeBuckets(ctx, paths);
+      if (now - lastGround >= RELIEF_MS) {
+        lastGround = now;
+        paintGround();
+      }
     };
 
     const start = () => {
@@ -737,6 +795,7 @@ export default function FlowField({
     };
 
     resize();
+    ground.style.opacity = "1";
     canvas.style.opacity = "1";
     start();
 
@@ -782,6 +841,7 @@ export default function FlowField({
       const next = getComputedStyle(canvas).color;
       if (next !== color) {
         color = next;
+        paintGround();
         if (still) {
           paintStill();
         }
@@ -808,6 +868,7 @@ export default function FlowField({
 
   return (
     <div className={className} ref={rootRef}>
+      <canvas aria-hidden="true" ref={groundRef} />
       <canvas aria-hidden="true" ref={canvasRef} />
       {children ?? null}
     </div>

@@ -4,29 +4,32 @@
 /* A blade or a window may run past the column; the page itself never scrolls sideways. */
 main { overflow-x: clip; }
 
-/* ── Opening: a post (post.css) with the words low in it, the way the set sets a name ── */
-.ph { display: grid; align-items: end; min-height: clamp(540px, 78dvh, 840px); padding-block: calc(var(--label-y) + clamp(64px, 8vw, 104px)) calc(var(--label-y) + clamp(56px, 6vw, 80px)); padding-inline: var(--gutter); }
-.ph-inner { display: grid; align-items: end; gap: clamp(32px, 5vw, 72px); width: 100%; max-width: var(--frame); margin: 0 auto; }
-.ph h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 6vw, 96px); line-height: 0.95; letter-spacing: -0.055em; max-width: 15ch; white-space: pre-line; text-wrap: balance; text-shadow: var(--hl-shadow); }
-.ph-lede { margin-top: clamp(28px, 3vw, 40px); padding-top: clamp(24px, 2.6vw, 32px); max-width: 58ch; border-top: 1px solid var(--frame-line); font-weight: 500; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.45; letter-spacing: -0.015em; color: var(--ink-2); }
-.ph-meta { margin-top: 20px; font-family: var(--font-mono); font-size: 12px; line-height: 1.6; letter-spacing: 0.08em; text-transform: uppercase; color: var(--label); }
-.ph-back { display: inline-block; margin-bottom: 28px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--label); transition: color 150ms ease; }
-.ph-back::before { content: '← '; }
-.ph-back:hover { color: var(--ink); }
-.ph-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
-.ph.has-figure .ph-inner { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); align-items: center; }
-.ph.has-figure h1 { font-size: clamp(38px, 5vw, 80px); }
+/* ── Opening: a full-screen post (post.css) built like the home hero: the texture at full strength, the
+   headline at post scale low in the frame, a hairline, the lede, the actions ── */
+.ph.pg { min-height: max(640px, calc(100svh - var(--nav-h))); }
+.ph-title { font-size: clamp(44px, min(7.2vw, 12.5svh), 128px); max-width: 13em; white-space: pre-line; }
+.ph.is-name .ph-title { font-size: clamp(58px, min(12vw, 21svh), 208px); white-space: nowrap; }
+.ph.has-figure .ph-title { max-width: 10.5em; }
+.ph.has-floats:not(.is-name) .ph-title { max-width: 9em; }
+.ph-back { margin-bottom: clamp(12px, 2vh, 24px); }
+.ph-back:not(.mono-link) { display: inline-block; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--label); transition: color 150ms ease; }
+.ph-back:not(.mono-link)::before { content: '\2190  '; }
+.ph-back:not(.mono-link):hover { color: var(--ink); }
+.ph-side { display: grid; justify-items: end; gap: 16px; }
+.ph-meta.lbl { white-space: normal; text-align: right; line-height: 1.6; max-width: 46ch; }
+.ph-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.ph-floats { inset: calc(var(--label-y) + clamp(28px, 4vh, 48px)) max(var(--gutter), (100vw - 1720px) / 2) 36% 58%; }
+.ph-figure { position: absolute; z-index: 1; right: max(var(--gutter), (100vw - 1720px) / 2); top: calc(var(--label-y) + clamp(40px, 7vh, 80px)); width: clamp(140px, 22vw, 360px); }
 .ph-figure > svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 24px 32px light-dark(rgba(8, 10, 12, 0.22), rgba(0, 0, 0, 0.5))); }
-/* The blade runs out over the frame to the screen edge, the way a card runs off a post. Its height follows
-   the width so that the whole film shows. */
-.ph-figure > .blade-cut { --bh: clamp(240px, min(27vw, 64vh), 500px); width: calc(100% + (100vw - min(100vw, var(--frame) + 2 * var(--gutter))) / 2 + var(--gutter) - var(--bh) * var(--lean) / 2 - 12px); margin-left: calc(var(--bh) * var(--lean) / 2); border-radius: 88px 6px 88px 6px; box-shadow: var(--card-shadow); }
 @media (max-width: 860px) {
-  .ph { min-height: 0; }
-  .ph.has-figure .ph-inner { grid-template-columns: minmax(0, 1fr); }
-  .ph-figure > .blade-cut { --bh: calc((100vw - 2 * var(--gutter)) / 1.8); width: calc(100% - var(--bh) * var(--lean)); border-radius: 56px 5px 56px 5px; }
-  .ph-figure > svg { max-width: 300px; }
+  .ph.has-floats { justify-content: flex-start; }
+  .ph .ph-floats { position: relative; inset: auto; height: clamp(280px, 84vw, 440px); width: 88%; margin: 8px 0 28px; }
+  .ph.has-floats .pg-body { margin-top: auto; }
+  .ph.is-name .ph-title { white-space: normal; }
+  .ph-figure { width: 120px; opacity: 0.6; }
+  .ph-side { justify-items: start; }
+  .ph-meta.lbl { text-align: left; }
 }
-@media (max-width: 640px) { .ph { padding-block: 88px 92px; } }
 
 /* ── Sections ── */
 .ps { padding: clamp(56px, 7vw, 104px) var(--gutter); }

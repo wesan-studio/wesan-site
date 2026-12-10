@@ -26,6 +26,16 @@ export function Nav() {
   const nav = useContent().nav;
   const pathname = usePathname() || '/';
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // At the top the bar is only its hairline over the ground; once the page moves under it, a light veil
+  // keeps the labels readable.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => setMobileOpen(false));
@@ -47,7 +57,7 @@ export function Nav() {
 
   return (
     <>
-      <header className="nav">
+      <header className="nav" data-scrolled={scrolled || mobileOpen || undefined}>
         <div className="nav-inner">
           <Wordmark />
           <nav className="nav-groups" aria-label="Main">

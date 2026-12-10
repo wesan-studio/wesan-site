@@ -1,10 +1,10 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { BladeCut } from '../../_components/blades';
 import { PageHead } from '../../_components/page-head';
 import { SatinMark } from '../../_components/satin-mark';
 import { getContent, getNewsItem, getNewsItems, staticContent } from '@/lib/content';
 import { newsBlade } from '@/lib/news';
+import { screensFor } from '@/lib/portfolio';
 import { label, sentence } from '@/lib/text';
 
 export function generateStaticParams() {
@@ -32,7 +32,9 @@ export default async function ReleasePage({ params }: { params: Promise<{ slug: 
   const prev = idx < items.length - 1 ? items[idx + 1] : null;
   const next = idx > 0 ? items[idx - 1] : null;
 
+  // A release about a product shows that product's screens; the rest carry the mark.
   const blade = newsBlade(it.slug);
+  const shots = blade ? screensFor(blade).slice(0, 2) : [];
 
   return (
     <>
@@ -41,7 +43,8 @@ export default async function ReleasePage({ params }: { params: Promise<{ slug: 
         title={it.what}
         lede={it.lede}
         meta={`${it.date}, ${label(it.who)}`}
-        figure={blade ? <BladeCut slug={blade} eager film="play" /> : <SatinMark />}
+        floats={shots.map((s, i) => ({ ...s, ...[{ x: 24, y: 10, h: 86, r: -3, z: 2 }, { x: 60, y: 0, h: 92, r: 3, z: 1 }][i] }))}
+        figure={shots.length ? undefined : <SatinMark />}
       />
 
       <section className="ps">

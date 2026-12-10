@@ -10,13 +10,13 @@ const OUT = 'public/textures';
 const W = 1600;
 const H = 1000;
 
+/* Contours, dunes and silk are not graded here: their pictures come from their live engines
+   (scripts/posters.ts), so the still and the live ground are the same drawing. */
+
 /* Exposure in stops, from the Instagram compositions, a little lower where text runs over fine lines;
    blur is a Gaussian sigma at 1600 wide. */
 const GRADE: Record<string, { exposure: number; blur: number; position?: string }> = {
-  dunes: { exposure: -1, blur: 16 },
-  contours: { exposure: -1, blur: 1.2 },
   smoke: { exposure: 0, blur: 3 },
-  silk: { exposure: -0.35, blur: 10 },
   ink: { exposure: -0.54, blur: 4 },
   'clouds-moon': { exposure: -0.7, blur: 2, position: 'north' },
   water: { exposure: -0.9, blur: 6 },

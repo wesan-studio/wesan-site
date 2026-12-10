@@ -1,36 +1,51 @@
 import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
 import { Dot } from './dot';
+import { Floats, type Float } from './floats';
 import { Post } from './post';
 
 interface PageHeadProps {
   title: ReactNode;
   lede?: ReactNode;
   back?: { href: string; label: string };
+  /** One mono line over the headline: a product's own line, say. */
+  kicker?: ReactNode;
   /** One quiet line over the actions: a date, a status, the platforms. */
   meta?: ReactNode;
   /** Actions. */
   children?: ReactNode;
-  /** A blade or the mark, standing to the right of the words. */
+  /** The satin mark, standing in the upper right of the post. */
   figure?: ReactNode;
+  /** Real screens floating over the post, as on the home page. */
+  floats?: Float[];
+  /** The title is a product name: set at the size of the home page's product posts. */
+  name?: boolean;
   /** The product's colour. */
   accent?: string;
 }
 
-/** The opening of every inner page: a post with the page's texture, the words, and beside them one figure
-    when the page has one. */
-export function PageHead({ title, lede, back, meta, children, figure, accent }: PageHeadProps) {
+/** The opening of every inner page: a full-screen post with the page's texture at full strength, the
+    headline at post scale low in the frame, a hairline, the lede and the actions. */
+export function PageHead({ title, lede, back, kicker, meta, children, figure, floats, name, accent }: PageHeadProps) {
+  const cls = ['pg', 'ph', floats?.length ? 'has-floats' : '', figure ? 'has-figure' : '', name ? 'is-name' : ''].filter(Boolean).join(' ');
   return (
-    <Post as="header" className={`ph${figure ? ' has-figure' : ''}`} numberOnly={!!back} style={accent ? ({ '--p': accent } as CSSProperties) : undefined}>
-      <div className="ph-inner">
-        <div className="ph-copy">
-          {back && <Link href={back.href} className="ph-back">{back.label}</Link>}
-          <h1><Dot>{title}</Dot></h1>
-          {lede && <p className="ph-lede">{lede}</p>}
-          {meta && <p className="ph-meta">{meta}</p>}
-          {children && <div className="ph-actions">{children}</div>}
+    <Post as="header" className={cls} numberOnly={!!back} style={accent ? ({ '--p': accent } as CSSProperties) : undefined}>
+      {floats && floats.length > 0 && <Floats items={floats} className="ph-floats" eager />}
+      {figure && <div className="ph-figure">{figure}</div>}
+      <div className="pg-body">
+        {back && <Link href={back.href} className="ph-back mono-link"><span aria-hidden="true">←</span> {back.label}</Link>}
+        {kicker && <p className="lbl pg-kick">{kicker}</p>}
+        <h1 className="giant ph-title"><Dot>{title}</Dot></h1>
+        {(lede || meta || children) && <span className="pg-rule" aria-hidden="true" />}
+        <div className="pg-foot">
+          {lede && <p className="pg-line ph-lede">{lede}</p>}
+          {(meta || children) && (
+            <div className="ph-side">
+              {meta && <p className="ph-meta lbl">{meta}</p>}
+              {children && <div className="ph-actions">{children}</div>}
+            </div>
+          )}
         </div>
-        {figure && <div className="ph-figure">{figure}</div>}
       </div>
     </Post>
   );

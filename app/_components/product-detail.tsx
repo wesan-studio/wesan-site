@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
-import { BladeCut, Blades } from './blades';
+import { Blades } from './blades';
+import type { Float } from './floats';
 import { renderBlock } from './blocks';
 import { Icon } from './icons';
 import { CASES } from './measured';
@@ -19,6 +20,20 @@ const LINK_ICON: Record<ProductLink['kind'], 'apple' | 'googleplay' | 'instagram
   appstore: 'apple', play: 'googleplay', testflight: 'apple', instagram: 'instagram', web: 'ext',
 };
 
+/* The opening's screens, laid out the way the home page lays a focus product: a desktop capture behind two
+   phones where there is one, otherwise three phones fanned. */
+function opening(desktop: ReturnType<typeof desktopFor>, phones: ReturnType<typeof screensFor>): Float[] {
+  if (desktop[0]) {
+    return [
+      { ...desktop[0], x: 0, y: 8, h: 58, r: -2, z: 1 },
+      ...(phones[1] ? [{ ...phones[1], x: 56, y: 26, h: 78, r: -3.5, z: 3 }] : []),
+      ...(phones[0] ? [{ ...phones[0], x: 80, y: 0, h: 88, r: 3, z: 2 }] : []),
+    ];
+  }
+  const fan = [{ x: 2, y: 16, h: 80, r: -4, z: 1 }, { x: 34, y: 0, h: 92, r: 2, z: 3 }, { x: 67, y: 20, h: 78, r: 5, z: 2 }];
+  return phones.slice(0, 3).map((s, i) => ({ ...s, ...fan[i] }));
+}
+
 /** The page of one product, for both divisions. */
 export async function ProductDetail({ p, back }: { p: ProductPage; back: { href: string; label: string } }) {
   const portfolio = await getPortfolio();
@@ -34,10 +49,12 @@ export async function ProductDetail({ p, back }: { p: ProductPage; back: { href:
     <div className="pd" style={item?.accent ? ({ '--p': item.accent } as CSSProperties) : undefined}>
       <PageHead
         back={back}
-        title={p.title}
+        name
+        title={p.name}
+        kicker={p.title.replace(/\s*\n\s*/g, ' ')}
         lede={p.lede}
-        meta={`${p.name}, ${sentence(p.status).toLowerCase()}. ${p.meta.split(' · ').join(', ')}`}
-        figure={item && <BladeCut slug={p.slug} eager film="play" />}
+        meta={`${sentence(p.status)} · ${p.meta}`}
+        floats={opening(desktop, screens)}
       >
         {links.map((l, i) => (
           <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={`btn${i === 0 && l.kind !== 'instagram' ? ' solid' : ''}`}>

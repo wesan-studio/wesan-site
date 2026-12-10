@@ -3,7 +3,8 @@
 
 /*
  * Topo Background from @wesanjs/interactive (Kokonut UI by @dorianbaffier, MIT, https://kokonutui.com), taken as
- * source like smooth-tab.tsx. The engine is the package's, unchanged; only the markup is this site's: no
+ * source like smooth-tab.tsx. The engine is the package's, with one addition: the terrain is shaded under the
+ * lines (relief.ts), so no photograph sits under them. The markup is this site's: no
  * Tailwind, no demo content, colours from live-ground.css. Mounted only by live-ground.tsx.
  */
 
@@ -18,6 +19,7 @@
  */
 
 import { type ReactNode, useEffect, useRef } from "react";
+import { channels, createReliefPainter, type ReliefLook } from "./relief";
 
 export interface TopoBackgroundProps {
   /**
@@ -41,9 +43,22 @@ export interface TopoBackgroundProps {
 
 // Distance between field samples, in CSS px. Contours are traced through
 // this grid, so it trades smoothness for work per frame.
-const CELL = 12;
+export const CELL = 12;
 // Width of a hill in the terrain, in px.
 const TERRAIN_SCALE = 360;
+// The light and shade of the terrain (relief.ts), drawn under the lines.
+export const RELIEF: ReliefLook = { base: 0.05, height: 0.07, light: 0.2, slope: 0.0042 };
+// The lines over it: with no photograph under them they carry the drawing, so they are drawn firmer.
+export const LINES = { minor: { alpha: 0.26, width: 0.9 }, major: { alpha: 0.52, width: 1.3 } };
+
+/** The undisturbed height at a point and moment, before the cursor or a click shapes it. */
+export function terrainHeight(noise: ReturnType<typeof createNoise>, x: number, y: number, time: number) {
+  const nx = (x + time * 6) / TERRAIN_SCALE;
+  const ny = y / TERRAIN_SCALE;
+  const z = time * 0.05;
+  return noise(nx, ny, z) * 0.78 + noise(nx * 2.3 + 17.1, ny * 2.3 + 4.7, z * 1.4) * 0.22;
+}
+
 // Every fifth line is an index contour, drawn heavier, as on a real map.
 const INDEX_EVERY = 5;
 // The hill that follows the cursor: height in field units, and spread (px).
@@ -100,7 +115,7 @@ interface Ripple {
 }
 
 /** Seeded 3D gradient noise (Ken Perlin's improved noise), about -1 to 1. */
-function createNoise(seed: number) {
+export function createNoise(seed: number) {
   const p = Array.from({ length: 256 }, (_, i) => i);
   let state = seed >>> 0 || 1;
   const random = () => {
@@ -346,7 +361,7 @@ function traceCell(
  * its edges and join those points. Index contours go into their own path
  * so each group is stroked once.
  */
-function traceContours(
+export function traceContours(
   field: Float32Array,
   cols: number,
   rows: number,
@@ -410,6 +425,7 @@ export default function TopoBackground({
       "(prefers-reduced-motion: reduce)"
     ).matches;
     const noise = createNoise(seed);
+    const paintRelief = createReliefPainter();
 
     let width = 0;
     let height = 0;
@@ -450,8 +466,6 @@ export default function TopoBackground({
     };
 
     const sample = (now: number) => {
-      const z = time * 0.05;
-      const drift = time * 6;
       const hillOn = hill.amount > 0.001;
       const spread = 2 * HILL_SPREAD * HILL_SPREAD;
       const ringWidth = 2 * RIPPLE_WIDTH * RIPPLE_WIDTH;
@@ -459,11 +473,7 @@ export default function TopoBackground({
         const y = j * CELL;
         for (let i = 0; i < cols; i++) {
           const x = i * CELL;
-          const nx = (x + drift) / TERRAIN_SCALE;
-          const ny = y / TERRAIN_SCALE;
-          let v =
-            noise(nx, ny, z) * 0.78 +
-            noise(nx * 2.3 + 17.1, ny * 2.3 + 4.7, z * 1.4) * 0.22;
+          let v = terrainHeight(noise, x, y, time);
           if (hillOn) {
             const dx = x - hill.x;
             const dy = y - hill.y;
@@ -558,14 +568,15 @@ export default function TopoBackground({
         labels ? slots : null
       );
       ctx.clearRect(0, 0, width, height);
+      paintRelief(ctx, field, cols, rows, CELL, RELIEF, channels(color));
       ctx.strokeStyle = color;
       ctx.fillStyle = color;
       ctx.lineCap = "round";
-      ctx.globalAlpha = 0.16;
-      ctx.lineWidth = 0.75;
+      ctx.globalAlpha = LINES.minor.alpha;
+      ctx.lineWidth = LINES.minor.width;
       ctx.stroke(minor);
-      ctx.globalAlpha = 0.34;
-      ctx.lineWidth = 1.1;
+      ctx.globalAlpha = LINES.major.alpha;
+      ctx.lineWidth = LINES.major.width;
       ctx.stroke(major);
       if (labels) {
         drawLabels();

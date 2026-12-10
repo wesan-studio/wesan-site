@@ -4,23 +4,23 @@ import { type ComponentType, type CSSProperties, useEffect, useId, useRef, useSt
 import type { Texture } from '@/lib/posts';
 
 /*
- * A post's texture, alive. The static AVIF is the poster and the fallback: it paints first, and it is all
+ * A post's texture, alive. The static AVIF is the poster and the fallback, rendered from the engine itself
+ * (scripts/posters.ts) so that the two look the same: it paints first, and it is all
  * there is under reduced motion, data saving, on a phone, or without the graphics an engine needs. Only one
- * post runs at a time, the one that fills most of the screen; the engine is fetched when it first wins and
+ * ground runs at a time, the one that fills most of the screen; the engine is fetched when it first wins and
  * unmounted when it loses, so nothing draws off screen. The engines pause on a hidden tab themselves.
  */
 
 type Props = { className?: string; interactive?: boolean } & Record<string, unknown>;
-interface Engine { load: () => Promise<{ default: ComponentType<Props> }>; props: Record<string, unknown>; keep: number; strength: number }
+interface Engine { load: () => Promise<{ default: ComponentType<Props> }>; props: Record<string, unknown>; strength: number }
 
-/* Which engine draws which texture, set to read like the graded picture. keep is how much of the static
-   texture stays under it (its glow and depth; 0 where the engine paints its own floor); strength is the
-   opacity of what the engine draws. */
+/* Which engine draws which texture. Each paints its whole picture, light and shade included, so the poster
+   gives way entirely once it has drawn; strength is the opacity of what the engine draws. */
 const ENGINES: Partial<Record<Texture, Engine>> = {
-  contours: { load: () => import('./live/topo'), props: { interval: 0.07, speed: 0.6, labels: false, seed: 26 }, keep: 0.3, strength: 1 },
-  dunes: { load: () => import('./live/flow-field'), props: { density: 0.8, speed: 0.6 }, keep: 0.55, strength: 0.7 },
-  silk: { load: () => import('./live/flow-field'), props: { density: 0.6, speed: 0.5 }, keep: 0.55, strength: 0.6 },
-  water: { load: () => import('./live/caustics'), props: {}, keep: 0, strength: 1 },
+  contours: { load: () => import('./live/topo'), props: { interval: 0.07, speed: 0.6, labels: false, seed: 26 }, strength: 1 },
+  dunes: { load: () => import('./live/flow-field'), props: { density: 0.8, speed: 0.6 }, strength: 0.9 },
+  silk: { load: () => import('./live/flow-field'), props: { density: 0.6, speed: 0.5 }, strength: 0.9 },
+  water: { load: () => import('./live/caustics'), props: {}, strength: 1 },
 };
 
 /* The election: each live ground reports how much of the screen it fills; the largest share above a fifth
@@ -80,12 +80,11 @@ export function LiveGround({ texture, interactive = false }: { texture: Texture;
   // The poster gives way only once the engine has drawn; an engine without its graphics (no WebGL 2, say)
   // never shows, and the check gives up after a second.
   useEffect(() => {
-    const post = box.current?.closest<HTMLElement>('.post');
+    const post = box.current?.closest<HTMLElement>('.post, .ground');
     if (!on || !Live || !post || !engine) return;
     let tries = 60;
     let frame = requestAnimationFrame(function check() {
       if (box.current?.querySelector('canvas')?.style.opacity === '1') {
-        post.style.setProperty('--keep', String(engine.keep));
         post.dataset.live = '';
       } else if (--tries > 0) frame = requestAnimationFrame(check);
     });
