@@ -1014,8 +1014,8 @@
           "url": "levios.co",
           "tagline": "Your product, told your way",
           "meta": "Mobile · Small business",
-          "desc": "Photograph what you sell. Levios AI turns it into a finished post, set in a scene made for your shop, with a caption ready to share on Instagram and Facebook. Coming soon to the App Store and Google Play.",
-          "status": "COMING SOON"
+          "desc": "Photograph what you sell. Levios AI turns it into a finished post, set in a scene made for your shop, with a caption ready to share on Instagram and Facebook. Live on the App Store; Android on its way.",
+          "status": "LIVE"
         },
         {
           "slug": "wesanjs",
@@ -1044,26 +1044,26 @@
       },
       "releases": [
         [
-          "2026.10",
-          "LEVIOS AI",
-          "TestFlight beta",
-          "iPhone · levios.co",
-          "WIP",
-          "#fbbf24"
-        ],
-        [
-          "2026.03",
+          "2026.12.04",
           "DANTE",
-          "TestFlight beta opens",
-          "iPhone",
+          "Live on the App Store",
+          "Android in closed test",
           "SHIPPED",
           "#4ade80"
         ],
         [
-          "2026.06",
-          "WESANJS",
-          "Platform in build",
-          "under Levios",
+          "2026.12.04",
+          "LEVIOS AI",
+          "Live on the App Store",
+          "Free; Android on its way",
+          "SHIPPED",
+          "#4ade80"
+        ],
+        [
+          "2026.10",
+          "LEVIOS AI",
+          "TestFlight beta",
+          "iPhone · levios.co",
           "WIP",
           "#fbbf24"
         ],
@@ -1076,10 +1076,18 @@
           "#4ade80"
         ],
         [
-          "2026.12",
+          "2026.06",
+          "WESANJS",
+          "Platform in build",
+          "under Levios",
+          "WIP",
+          "#fbbf24"
+        ],
+        [
+          "2026.03",
           "DANTE",
-          "Live on the App Store",
-          "Android in closed test",
+          "TestFlight beta opens",
+          "iPhone",
           "SHIPPED",
           "#4ade80"
         ]
@@ -2616,7 +2624,7 @@
       {
         "slug": "levios-ai",
         "name": "Levios AI",
-        "status": "COMING SOON",
+        "status": "LIVE",
         "meta": "iPhone · Android · Small business",
         "url": "levios.co",
         "tags": [
@@ -2625,7 +2633,7 @@
             "variant": "accent"
           },
           {
-            "label": "COMING SOON"
+            "label": "LIVE"
           }
         ],
         "title": "Your product, told your way",
@@ -2633,7 +2641,7 @@
           {
             "kind": "p",
             "lead": true,
-            "text": "Photograph what you sell. Levios AI turns it into a finished post, set in a scene made for your shop, and shares it where your customers are. The iPhone and Android apps are coming soon to the App Store and Google Play."
+            "text": "Photograph what you sell. Levios AI turns it into a finished post, set in a scene made for your shop, and shares it where your customers are. The iPhone app is free on the App Store; Android is on its way."
           },
           {
             "kind": "h2",
@@ -2727,7 +2735,7 @@
         "facts": [
           [
             "Status",
-            "Coming soon to the App Store and Google Play"
+            "Live on the App Store; Android on its way"
           ],
           [
             "Platforms",
@@ -2752,14 +2760,14 @@
         ],
         "links": [
           {
+            "kind": "appstore",
+            "label": "App Store",
+            "href": "https://apps.apple.com/app/id6819908180"
+          },
+          {
             "kind": "web",
             "label": "levios.co",
             "href": "https://levios.co"
-          },
-          {
-            "kind": "testflight",
-            "label": "TestFlight beta",
-            "href": "https://testflight.apple.com/join/xNn7T1wN"
           },
           {
             "kind": "instagram",
