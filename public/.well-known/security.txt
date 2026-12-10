@@ -1,0 +1,5 @@
+Contact: https://wesan.co/contact?topic=security#write
+Expires: 2027-12-10T00:00:00.000Z
+Policy: https://wesan.co/trust
+Preferred-Languages: en
+Canonical: https://wesan.co/.well-known/security.txt

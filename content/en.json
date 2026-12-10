@@ -169,6 +169,10 @@
           {
             "href": "/studio/okey-101-arena",
             "label": "Okey 101 Arena"
+          },
+          {
+            "href": "/studio/backgammon-arena",
+            "label": "Backgammon Arena"
           }
         ]
       },
@@ -2169,7 +2173,7 @@
         ],
         [
           "Products",
-          "Meltir · Levios AI · Dante · wesanjs"
+          "Meltir · Levios AI · Dante · wesanjs · Empire Inc. · Block Forge · BidBunch · Okey 101 Arena · Backgammon Arena"
         ],
         [
           "Reporting cadence",
