@@ -16,8 +16,8 @@
 }
 
 /* The manifesto set the way the set sets a quote: large, bold, over contour lines. */
-.statement-post { padding-inline: var(--gutter); padding-block: calc(var(--label-y) + clamp(96px, 12vw, 176px)); }
-.home .statement { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 3.9vw, 58px); line-height: 1.02; letter-spacing: -0.05em; max-width: 21em; text-shadow: var(--hl-shadow); }
+.statement-post { padding-inline: var(--gutter); padding-block: calc(var(--label-y) + clamp(88px, 10vw, 152px)); }
+.home .statement { font-family: var(--font-display); font-weight: 600; font-size: clamp(26px, 3.2vw, 46px); line-height: 1.08; letter-spacing: -0.04em; max-width: 24em; text-shadow: var(--hl-shadow); }
 .home .post.section { padding-block: calc(var(--label-y) + clamp(72px, 8vw, 112px)); }
 
 /* ── Products: the two in focus large, the rest beside each other ── */

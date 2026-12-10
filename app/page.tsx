@@ -16,11 +16,6 @@ import './home.css';
 
 export const revalidate = 300;
 
-/** A mono label over a heading, numbered in the home page's own series of nine, as the hero's figure line is. */
-function Kick({ n, children }: { n: string; children: React.ReactNode }) {
-  return <p className="kick lbl">N° {n} · {children}</p>;
-}
-
 function Feature({ item, desc, children }: { item: PortfolioItem; desc?: string; children?: React.ReactNode }) {
   return (
     <article className="feature-card" id={item.slug} style={item.accent ? ({ '--p': item.accent } as React.CSSProperties) : undefined}>
@@ -54,7 +49,7 @@ export default async function HomePage() {
 
   return (
     <div className="home">
-      <Post as="section" className="hero" texture="dunes" tl="N° 01 · Wesan" tr={`01 / 09 · ${content.common.founded}`}>
+      <Post as="section" className="hero" texture="dunes" interactive tl="N° 01 · Wesan" tr={content.common.founded}>
         <div className="container hero-copy">
           <h1 className="h-display"><Dot>{c.hero.title}</Dot></h1>
           <div className="hero-side">
@@ -69,13 +64,12 @@ export default async function HomePage() {
         <Blades items={blades} />
       </Post>
 
-      <Post as="section" className="statement-post" texture="contours" tl={`N° 02 · ${c.manifesto.label}`} tr="02 / 09">
+      <Post as="section" className="statement-post" texture="contours" tl={c.manifesto.label} br={null} foot={false}>
         <div className="container"><p className="statement"><Dot>{c.manifesto.body}</Dot></p></div>
       </Post>
 
       <section className="section" id="products">
         <div className="container">
-          <Kick n="03">Products</Kick>
           <div className="features">
             {meltir && (
               <Feature item={meltir} desc={descOf('meltir')}>
@@ -90,13 +84,12 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <Post as="section" className="section games-band" texture="smoke" tl="N° 04 · Wesan Studio" tr="04 / 09">
+      <Post as="section" className="section games-band" texture="smoke" tl={null} foot={false}>
         <GameRail items={games} title="Wesan Studio" lead="Mobile games made to be played a few minutes a day, for years." more={{ href: '/studio', label: 'Studio' }} />
       </Post>
 
       <section className="section" id="work">
         <div className="container">
-          <Kick n="05">Work</Kick>
           <h2 className="h-1 mb-8"><Dot>Half a year of work</Dot></h2>
           <WorkWeeks weeks={ACTIVITY.weeks} rows={rows} />
           <div className="services">
@@ -108,7 +101,6 @@ export default async function HomePage() {
 
       <section className="section" id="measured">
         <div className="container">
-          <Kick n="06">Measured</Kick>
           <h2 className="h-1 mb-8"><Dot>Measured</Dot></h2>
           <Measured names={Object.fromEntries(portfolio.map((p) => [p.slug, p.name]))} />
         </div>
@@ -116,7 +108,6 @@ export default async function HomePage() {
 
       <section className="section" id="progress">
         <div className="container">
-          <Kick n="07">Progress</Kick>
           <div className="between mb-8">
             <h2 className="h-1"><Dot>{c.progress.title}</Dot></h2>
             <Link href={c.progress.cta.href} className="text-link">{c.progress.cta.label} →</Link>
@@ -136,7 +127,6 @@ export default async function HomePage() {
       {news.length > 0 && (
         <section className="section">
           <div className="container">
-            <Kick n="08">Newsroom</Kick>
             <div className="between mb-8">
               <h2 className="h-1"><Dot>{c.newsroomHead.title}</Dot></h2>
               <Link href={c.newsroomHead.viewAllHref!} className="text-link">{c.newsroomHead.viewAllLabel} →</Link>
@@ -150,7 +140,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      <Post as="section" className="section closing" texture="clouds-moon" tl={`N° 09 · ${c.founderLetter.label}`} tr="09 / 09">
+      <Post as="section" className="section closing" texture="clouds-moon" tl={c.founderLetter.label} foot={false}>
         <div className="container">
           <SatinMark className="closing-mark" />
           <p className="founder-quote">&ldquo;{c.founderLetter.quote}&rdquo;</p>

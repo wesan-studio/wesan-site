@@ -3,7 +3,6 @@
    own compositions at 1080 wide, scaled: the 36px inset is 3.3%, the 1.5px line is 1px. */
 
 .lbl { font-family: var(--font-mono); font-weight: 400; font-size: 12px; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; color: var(--label); }
-.kick { margin-bottom: 20px; }
 /* The headline's last period, in the product's colour or Wesan's. */
 .dot { font-style: normal; color: var(--p, var(--dot)); }
 
@@ -18,12 +17,15 @@
   padding-block: calc(var(--label-y) + 52px);
   background: var(--paper);
 }
-.post-ground { position: absolute; inset: 0; z-index: -3; background: var(--tex) center / cover no-repeat, var(--paper); }
+.post-ground { position: absolute; inset: 0; z-index: -3; background: var(--paper); }
+/* The static texture: painted first, the poster of a live ground and its fallback. */
+.post-ground::before { content: ''; position: absolute; inset: 0; background: var(--tex) center / cover no-repeat; transition: opacity 700ms ease-out; }
+.post[data-live] .post-ground::before { opacity: var(--keep, 0); }
 /* A veil that deepens toward the foot, so the words hold on any part of the picture, the way the set's
    type sits on its pictures. */
 .post-ground::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--scrim) 30%, transparent), var(--scrim)); }
-:root[data-theme="light"] .post-ground { background-image: var(--tex-paper); }
-@media (prefers-color-scheme: light) { :root[data-theme="auto"] .post-ground { background-image: var(--tex-paper); } }
+:root[data-theme="light"] .post-ground::before { background-image: var(--tex-paper); }
+@media (prefers-color-scheme: light) { :root[data-theme="auto"] .post-ground::before { background-image: var(--tex-paper); } }
 
 /* The light leak: two soft radials, blurred, screened over the picture (multiplied on paper). */
 .post::before { content: ''; position: absolute; left: -12%; top: -14%; z-index: -2; width: 82%; height: 118%; pointer-events: none; opacity: 0.42; filter: blur(38px); mix-blend-mode: var(--leak-blend);
@@ -37,17 +39,13 @@
 .post-top { top: var(--label-y); }
 .post-foot { bottom: var(--label-y); }
 .post-top span, .post-br { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-/* The count on the right stays whole; the name on the left gives way first. */
+/* The value on the right stays whole; the name on the left gives way first. */
 .post-top span + span { flex: none; }
 .lockup { display: inline-flex; flex: none; align-items: center; gap: 10px; color: var(--ink); }
 .lockup .brand-mark { width: 1.75em; height: 1.4em; }
 /* Everything the post holds stands above its layers. */
 .post > :not(.post-ground, .post-frame, .post-top, .post-foot) { position: relative; z-index: 1; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .post::before { animation: post-leak 18s ease-in-out infinite alternate; }
-  @keyframes post-leak { to { translate: 3% 2%; opacity: 0.34; } }
-}
 
 @media (max-width: 640px) {
   .post { --inset: 8px; --gutter: 16px; --label-y: 22px; padding-block: 64px; }
@@ -58,8 +56,23 @@
 @media (max-width: 359px) { .post-br { display: none; } }
 
 /* ── Cards: product screens float as tilted rounded cards on the ground ── */
-.window { overflow: hidden; border-radius: 14px; border: 1px solid var(--frame-line); box-shadow: var(--card-shadow); rotate: -1.5deg; }
+.window { overflow: hidden; border-radius: var(--r-lg); border: 1px solid var(--frame-line); box-shadow: var(--card-shadow); rotate: -1.5deg; }
 .window img { display: block; width: 100%; height: auto; }
 .phone { border: 1px solid var(--frame-line); box-shadow: var(--card-shadow); rotate: -2.5deg; }
 .phone:nth-child(even) { rotate: 2deg; }
 @media (max-width: 860px) { .phones { padding-block: 20px 40px; } .window { rotate: -1deg; } }
+
+/* ── The live ground (live-ground.tsx, the engines in _components/live/) ──
+   Between the poster and the veil, so the veil, grain and frame stay on top. Lines take the ink at low
+   strength; on paper the same lines print dark. */
+.live, .live-root { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.live-root { color: var(--ink); opacity: var(--live-strength, 0.7); }
+.live-root canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 700ms ease-out; }
+/* The topo map fades out at its top and bottom edges, as it does in the library. */
+.live-root canvas { mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent); }
+/* Caustics paints its own floor: the ground, with a faint light on it. */
+.live-floor, .live-light { display: none; }
+.live-floor { color: var(--paper); }
+.live-light { color: var(--caustic-light, #3a3c3e); }
+:root[data-theme="light"] .live-light { color: #ffffff; }
+@media (prefers-color-scheme: light) { :root[data-theme="auto"] .live-light { color: #ffffff; } }

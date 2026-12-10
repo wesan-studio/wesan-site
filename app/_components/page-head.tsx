@@ -21,7 +21,7 @@ interface PageHeadProps {
     when the page has one. */
 export function PageHead({ title, lede, back, meta, children, figure, accent }: PageHeadProps) {
   return (
-    <Post as="header" className={`ph${figure ? ' has-figure' : ''}`} style={accent ? ({ '--p': accent } as CSSProperties) : undefined}>
+    <Post as="header" className={`ph${figure ? ' has-figure' : ''}`} numberOnly={!!back} style={accent ? ({ '--p': accent } as CSSProperties) : undefined}>
       <div className="ph-inner">
         <div className="ph-copy">
           {back && <Link href={back.href} className="ph-back">{back.label}</Link>}
