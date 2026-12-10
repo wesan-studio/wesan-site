@@ -860,7 +860,7 @@
             "label": "EARLY BETA",
             "variant": "status-on"
           },
-          "desc": "The apps and tools. Each product is its own brand - they share the engineering standard and the long runway. Today: solo development; tomorrow: small teams.",
+          "desc": "The apps and tools. Each product is its own brand - they share the engineering standard and the long runway.",
           "products": [
             "<strong>Meltir</strong> - AI workspace",
             "<strong>Levios AI</strong> - social posts for small businesses",
@@ -1099,7 +1099,7 @@
           "Every change a user can see is something they can refuse. We don't silently rewrite preferences, accounts, or files."
         ],
         [
-          "SMALL TEAMS, LONG ROPES",
+          "FOUNDER-LED TODAY",
           "Founder-led development today. Product scope, customer feedback and tested releases guide how we grow."
         ]
       ],
@@ -1117,7 +1117,7 @@
           }
         ],
         "fig": "02 / 03 · DIVISIONS",
-        "title": "The work that sits between art and software.",
+        "title": "Mobile games for a few minutes a day.",
         "photo": {
           "tone": "stage",
           "ratio": "21/8",
