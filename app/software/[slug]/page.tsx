@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = await getProduct(slug);
   if (!p) return { title: 'Product not found' };
-  return pageMeta(`/software/${p.slug}`, `${p.name} · ${p.title.replace(/\n/g, ' ').replace(/\.$/, '')}`, p.lede ?? p.body.find((b) => b.kind === 'p')?.text?.replace(/<[^>]+>/g, ''));
+  return pageMeta(`/software/${p.slug}`, `${p.name} · ${p.title.replace(/\n/g, ' ').replace(/\.$/, '')}`, p.lede ?? p.body.find((b) => b.kind === 'p')?.text?.replace(/<[^>]+>/g, ''), true);
 }
 
 export default async function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {

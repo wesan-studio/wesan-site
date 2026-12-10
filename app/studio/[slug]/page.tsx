@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = await getProduct(slug);
   if (!p) return { title: 'Game not found' };
-  return pageMeta(`/studio/${p.slug}`, `${p.name} · ${p.title.replace(/\n/g, ' ').replace(/\.$/, '')}`, p.lede);
+  return pageMeta(`/studio/${p.slug}`, `${p.name} · ${p.title.replace(/\n/g, ' ').replace(/\.$/, '')}`, p.lede, true);
 }
 
 export default async function GameDetailPage({ params }: { params: Promise<{ slug: string }> }) {
