@@ -32,7 +32,7 @@ const LAYERS: Layer[] = [
     chips: [
       { name: 'Commerce', note: 'Products, orders, customers, payouts, loyalty' },
       { name: 'Content studio', note: 'Photo check, scene images, captions' },
-      { name: 'Publishing', note: 'Instagram, Facebook, TikTok, scheduling' },
+      { name: 'Publishing', note: 'Instagram, Facebook, TikTok drafts, scheduling' },
       { name: 'Workflows', note: 'Long jobs on a worker queue' },
       { name: 'Admin panel', note: 'One shared design system' },
     ],
@@ -40,7 +40,7 @@ const LAYERS: Layer[] = [
   {
     label: 'Ground',
     line: 'One installation for many businesses.',
-    chips: [{ name: 'Each business’s data kept apart' }, { name: 'PostgreSQL' }, { name: 'Redis queue' }, { name: 'AI image and text providers' }],
+    chips: [{ name: 'Data kept apart per business, planned' }, { name: 'PostgreSQL' }, { name: 'Redis queue' }, { name: 'AI image and text providers' }],
   },
 ];
 

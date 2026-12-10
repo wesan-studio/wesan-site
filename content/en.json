@@ -1010,7 +1010,7 @@
           "url": "levios.co",
           "tagline": "Your product, told your way",
           "meta": "Mobile · Small business",
-          "desc": "Photograph what you sell. Levios AI turns it into a finished post, set in a scene made for your shop, with a caption ready to share on Instagram, Facebook and TikTok. Coming soon to the App Store and Google Play.",
+          "desc": "Photograph what you sell. Levios AI turns it into a finished post, set in a scene made for your shop, with a caption ready to share on Instagram and Facebook. Coming soon to the App Store and Google Play.",
           "status": "COMING SOON"
         },
         {
@@ -2644,11 +2644,11 @@
           },
           {
             "kind": "h2",
-            "text": "Local by default."
+            "text": "Your workspace, on Mac and iPhone."
           },
           {
             "kind": "p",
-            "text": "Your workspace data stays on your Mac. Model calls are made only for the work you ask for."
+            "text": "Tasks, events, meeting summaries, notes and chats sync between your Mac and iPhone through Meltir’s server. Model calls are made only for the work you ask for."
           }
         ],
         "continue": {
@@ -2688,7 +2688,8 @@
           },
           {
             "title": "iPhone companion",
-            "text": "On-device speech to text on the phone, with answers delivered to your earpiece over Bluetooth."
+            "text": "Speech to text on the phone, on the device where the language allows it, with answers delivered to your earpiece over Bluetooth.",
+            "planned": true
           }
         ],
         "facts": [
@@ -2702,11 +2703,11 @@
           ],
           [
             "Data",
-            "Stored on your device"
+            "Synced between your Mac and iPhone"
           ],
           [
             "Availability",
-            "Private builds; public release to be announced"
+            "Public builds for Mac; iPhone in TestFlight"
           ]
         ],
         "links": [
@@ -2762,7 +2763,7 @@
           },
           {
             "kind": "p",
-            "text": "Image and caption arrive together. Ask for a change in plain words, as often as you like. Connect Instagram, Facebook and TikTok once, then share a post straight away or schedule it for later without leaving the app."
+            "text": "Image and caption arrive together. Ask for a change in plain words, as often as you like. Connect Instagram and Facebook once, then share a post straight away or schedule it for later without leaving the app. On TikTok a post lands as a draft for you to finish."
           },
           {
             "kind": "h2",
@@ -2770,7 +2771,7 @@
           },
           {
             "kind": "p",
-            "text": "Levios AI is made for shops with one to ten people: cafes, restaurants, salons, boutiques, furniture shops and florists. We are starting in Turkey and London."
+            "text": "Levios AI is made for shops with one to ten people: cafes, restaurants, salons, boutiques, furniture shops and florists. We are starting in Turkey and the UK."
           },
           {
             "kind": "h2",
@@ -2822,7 +2823,7 @@
           },
           {
             "title": "Share or schedule",
-            "text": "Connect Instagram, Facebook and TikTok once, then post straight away or schedule it without leaving the app."
+            "text": "Connect Instagram and Facebook once, then post straight away or schedule it without leaving the app. TikTok gets a draft."
           },
           {
             "title": "A library of your posts",
@@ -2844,11 +2845,11 @@
           ],
           [
             "Pricing",
-            "Free trial, then a plan bought in the app store"
+            "Free trial, then a plan bought in the app store or on the web"
           ],
           [
             "Markets",
-            "Turkey and London first"
+            "Turkey and the UK first"
           ],
           [
             "Part of",
@@ -2902,7 +2903,7 @@
           },
           {
             "kind": "p",
-            "text": "Each business is a tenant with its own data, kept apart in the database itself. A shop gets a catalogue, orders, customers and content that sells, without an installation of its own."
+            "text": "A shop gets a catalogue, orders, customers and content that sells, without an installation of its own. Keeping each business’s data apart in the database itself is planned for a later phase."
           },
           {
             "kind": "h2",

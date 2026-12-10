@@ -16,10 +16,11 @@ function Row({ label, text, children }: { label: string; text: string; children:
 
 const Bar = ({ len }: { len: number }) => <i className="m-bar" style={vars({ '--len': len })} />;
 
-function Case({ title, text, note, children }: { title: string; text: string; note: string; children: ReactNode }) {
+function Case({ title, text, note, planned, children }: { title: string; text: string; note: string; planned?: boolean; children: ReactNode }) {
   return (
     <div className="m-case">
       <div className="m-copy">
+        {planned && <span className="planned">Planned</span>}
         <h3>{title}</h3>
         <p>{text}</p>
         <p className="m-note">{note}</p>
@@ -67,8 +68,9 @@ export const CASES: Record<string, ReactNode> = {
   'levios-ai': (
     <Case
       title="A reel preview in half the time"
-      text="A draft render at 12 frames a second runs beside the full one, so a shop sees the cut sooner."
-      note="Time to make an 8 second reel on the render worker."
+      text="A draft render at 12 frames a second runs beside the full one, so a shop sees the cut sooner. Video is not in the app yet."
+      note="Time to make an 8 second reel on the render worker, measured in development."
+      planned
     >
       {REEL.map((r) => <Row key={r.label} label={r.label} text={r.text}><Bar len={r.value / share(REEL)} /></Row>)}
     </Case>

@@ -134,7 +134,8 @@ export interface ProductPage {
   icon?: string;
   body: MissionBlock[];
   /** What the product does, as short titled points. */
-  features?: { title: string; text: string }[];
+  /** `planned` marks a point not yet tried in the real app. */
+  features?: { title: string; text: string; planned?: boolean }[];
   /** Key facts beside the text: status, platforms, stack, price model. */
   facts?: [string, string][];
   /** Where the product lives: site, stores, social accounts. */

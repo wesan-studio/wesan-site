@@ -89,6 +89,7 @@ export async function ProductDetail({ p, back }: { p: ProductPage; back: { href:
             <ul className="pd-features" aria-label={`${p.name} features`}>
               {p.features.map((f) => (
                 <li key={f.title}>
+                  {f.planned && <span className="planned">Planned</span>}
                   <h3>{f.title}</h3>
                   <p>{f.text}</p>
                 </li>

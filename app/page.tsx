@@ -9,7 +9,7 @@ import { WorkWeeks } from './_components/work-weeks';
 import { ACTIVITY } from '@/lib/activity';
 import { getContent, getNewsBySlugs } from '@/lib/content';
 import { desktopFor, getPortfolio, screensFor, type PortfolioItem } from '@/lib/portfolio';
-import { BIDS, REEL, RETRIEVAL, WAKE_WORD } from '@/lib/measured';
+import { BIDS, RETRIEVAL, WAKE_WORD } from '@/lib/measured';
 import { BIO, textureImage } from '@/lib/posts';
 import { readServices } from '@/lib/services';
 import { sentence } from '@/lib/text';
@@ -64,10 +64,10 @@ const FOCUS: { slug: string; shots: (slug: string) => Shot[] }[] = [
   },
 ];
 
-/* The proof row: the last, measured result of each case in lib/measured.ts, with what it was before. */
+/* The proof row: the last, measured result of each case in lib/measured.ts that is in a shipped app, with what
+   it was before. The Levios reel is left out until video is in the app. */
 const PROOF = [
   { slug: 'meltir', value: WAKE_WORD.at(-1)!.text, was: `from ${WAKE_WORD[0].text}`, what: 'memory while waiting for the wake word' },
-  { slug: 'levios-ai', value: REEL.at(-1)!.text, was: `from ${REEL[0].text}`, what: 'time to a reel preview' },
   { slug: 'dante', value: `${RETRIEVAL.runs.at(-1)!.hit}/${RETRIEVAL.total}`, was: `from ${RETRIEVAL.runs[0].hit}/${RETRIEVAL.total}`, what: 'questions matched to the right topic' },
   { slug: 'bidbunch', value: BIDS.at(-1)!.text, was: `from ${BIDS[0].text}`, what: 'a bid with 2,000 players, 95th percentile' },
 ];

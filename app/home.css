@@ -80,7 +80,7 @@
 }
 
 /* The proof row: the last measured result of each case, in mono numerals with the product's period. */
-.proof-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--frame-line); }
+.proof-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--frame-line); }
 .proof-row > div { display: grid; align-content: start; gap: 8px; padding: 18px clamp(12px, 1.6vw, 28px) 0 0; border-right: 1px solid var(--frame-line); min-width: 0; }
 .proof-row > div + div { padding-left: clamp(12px, 1.6vw, 28px); }
 .proof-row > div:last-child { border-right: 0; }
@@ -228,8 +228,7 @@
   .hero-go { display: inline-flex; }
   .proof-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .proof-row > div:nth-child(2) { border-right: 0; }
-  .proof-row > div:nth-child(3) { padding-left: 0; }
-  .proof-row > div:nth-child(n + 3) { border-top: 1px solid var(--frame-line); padding-bottom: 4px; }
+  .proof-row > div:nth-child(3) { grid-column: 1 / -1; padding-left: 0; border-top: 1px solid var(--frame-line); padding-bottom: 4px; }
   .now-head, .now-pair, .now .weeks { grid-template-columns: minmax(0, 1fr); }
   .letter-in { grid-template-columns: minmax(0, 1fr); }
   .letter-mark { grid-column: 1; grid-row: auto; width: 110px; order: -1; margin-bottom: 28px; }
