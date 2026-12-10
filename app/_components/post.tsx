@@ -15,8 +15,9 @@ interface PostProps {
   tr?: ReactNode;
   /** The bottom right corner; the bio line unless set to null. */
   br?: ReactNode;
-  /** Only the page's number top left, where a back link already names the section. */
-  numberOnly?: boolean;
+  /** The page's own name after its number, for a page under a section (a product, a release), where a back
+      link already names the section. */
+  name?: string;
   /** The lockup row at the foot. One per page is enough: the hero or the opening carries it. */
   foot?: boolean;
   /** The live ground follows the cursor (the home hero only). */
@@ -33,11 +34,11 @@ interface PostProps {
  * Everything behind the content is decoration and hidden from assistive technology. The ground may come
  * alive (live-ground.tsx) over the static texture, which stays as its poster.
  */
-export function Post({ as: Tag = 'div', texture, tl, tr, br = BIO, numberOnly, foot = true, interactive, className, id, style, children }: PostProps) {
+export function Post({ as: Tag = 'div', texture, tl, tr, br = BIO, name: own, foot = true, interactive, className, id, style, children }: PostProps) {
   const page = postFor(usePathname() || '/');
   const name = texture ?? page.texture;
   const vars = { '--tex': textureImage(name), '--tex-paper': textureImage(name, true), ...style } as CSSProperties;
-  const left = tl === undefined ? (numberOnly ? `N° ${page.n}` : `N° ${page.n} · ${page.label}`) : tl;
+  const left = tl === undefined ? `N° ${page.n} · ${own ?? page.label}` : tl;
   return (
     <Tag className={`post${className ? ` ${className}` : ''}`} id={id} style={vars}>
       <div className="post-ground" aria-hidden="true"><LiveGround texture={name} interactive={interactive} /></div>

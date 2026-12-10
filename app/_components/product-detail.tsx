@@ -49,6 +49,7 @@ export async function ProductDetail({ p, back }: { p: ProductPage; back: { href:
     <div className="pd" style={item?.accent ? ({ '--p': item.accent } as CSSProperties) : undefined}>
       <PageHead
         back={back}
+        label={p.name}
         name
         title={p.name}
         kicker={p.title.replace(/\s*\n\s*/g, ' ')}

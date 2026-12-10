@@ -22,14 +22,16 @@ interface PageHeadProps {
   name?: boolean;
   /** The product's colour. */
   accent?: string;
+  /** The page's own name in the top left corner, after its number; the section's name otherwise. */
+  label?: string;
 }
 
 /** The opening of every inner page: a full-screen post with the page's texture at full strength, the
     headline at post scale low in the frame, a hairline, the lede and the actions. */
-export function PageHead({ title, lede, back, kicker, meta, children, figure, floats, name, accent }: PageHeadProps) {
+export function PageHead({ title, lede, back, kicker, meta, children, figure, floats, name, accent, label }: PageHeadProps) {
   const cls = ['pg', 'ph', floats?.length ? 'has-floats' : '', figure ? 'has-figure' : '', name ? 'is-name' : ''].filter(Boolean).join(' ');
   return (
-    <Post as="header" className={cls} numberOnly={!!back} style={accent ? ({ '--p': accent } as CSSProperties) : undefined}>
+    <Post as="header" className={cls} name={label} style={accent ? ({ '--p': accent } as CSSProperties) : undefined}>
       {floats && floats.length > 0 && <Floats items={floats} className="ph-floats" eager />}
       {figure && <div className="ph-figure">{figure}</div>}
       <div className="pg-body">

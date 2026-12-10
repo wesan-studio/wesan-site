@@ -38,6 +38,7 @@ export default async function ReleasePage({ params }: { params: Promise<{ slug: 
     <>
       <PageHead
         back={{ href: '/newsroom', label: 'Newsroom' }}
+        label="Release"
         title={it.what}
         lede={it.lede}
         meta={`${it.date}, ${label(it.who)}`}
