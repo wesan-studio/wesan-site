@@ -201,6 +201,8 @@ main { overflow-x: clip; }
 .plate.is-type { aspect-ratio: 3 / 1; font-size: clamp(40px, 6vw, 80px); letter-spacing: -0.03em; background: var(--paper-3); }
 /* Archivo at the hero's stance: the widest, heaviest cut, as DESIGN.md sets it. */
 .plate.is-strong { font-stretch: 125%; font-weight: 800; }
+/* Three plates to a row: a size down, so the mono date and the wide Archivo stay inside the plate. */
+.plates.is-three .plate.is-type { font-size: clamp(32px, 4vw, 60px); }
 .plate-word { width: 72%; height: auto; }
 .plate-mark { width: 38%; height: auto; }
 .plates span { color: var(--ink-3); font-variant-numeric: tabular-nums; }
