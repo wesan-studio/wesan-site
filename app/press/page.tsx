@@ -6,8 +6,8 @@ import { pageMeta } from '@/lib/meta';
 
 export const metadata = pageMeta('/press', 'Press', 'Press kit for Wesan: boilerplate, facts, logos and contacts.');
 
-interface Logo { label: string; file: string; href?: string; fg: string; bg: string; markOnly: boolean }
-interface TypeDef { fam: string; use: string; sample: string; cssFam: string }
+interface Logo { label: string; file: string; href: string; bg: string; wide: boolean }
+interface TypeDef { fam: string; use: string; sample: string; cssFam: string; strong?: boolean }
 interface Boiler { len: string; body: string }
 
 interface PressContent {
@@ -16,7 +16,7 @@ interface PressContent {
   logosHead: { num: string; label: string; title: string };
   logos: Logo[];
   colorsHead: { num: string; label: string; title: string };
-  colors: [string, string, string, string][];
+  colors: [string, string, string][];
   typeHead: { num: string; label: string; title: string };
   typography: TypeDef[];
   boilerplateHead: { num: string; label: string; title: string };
@@ -24,20 +24,6 @@ interface PressContent {
   factsEyebrow: string;
   factsLeft: [string, string][];
   factsRight: [string, string][];
-}
-
-// The mark is the Wesan W, painted through a CSS mask so the colour follows the card.
-function Mark({ color, size }: { color: string; size: number }) {
-  return <span className="brand-mark full" style={{ width: size * 1.25, height: size, background: color }} aria-hidden="true" />;
-}
-
-function Lockup({ color, size }: { color: string; size: number }) {
-  return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-      <Mark color={color} size={size + 14} />
-      <span style={{ fontFamily: 'var(--font-display)', fontSize: '28px', fontWeight: 600, letterSpacing: '0.06em', color, textTransform: 'uppercase' }}>Wesan</span>
-    </div>
-  );
 }
 
 export default async function PressPage() {
@@ -53,9 +39,13 @@ export default async function PressPage() {
         <ul className="plates">
           {c.logos.map((p) => (
             <li key={p.label}>
-              <div className="plate" style={{ background: p.bg }}>{p.markOnly ? <Mark color={p.fg} size={64} /> : <Lockup color={p.fg} size={20} />}</div>
+              {/* The file itself on a fixed ground, so the card shows what the download is in either theme. */}
+              <div className="plate" style={{ background: p.bg }}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- an SVG shown as the file it downloads */}
+                <img src={p.href} alt="" className={p.wide ? 'plate-word' : 'plate-mark'} />
+              </div>
               <b>{label(p.label.replace(' · ', ', '))}</b>
-              {p.href ? <a href={p.href} download className="text-link">Download SVG</a> : <span>{p.file}</span>}
+              <a href={p.href} download className="text-link">Download SVG</a>
             </li>
           ))}
         </ul>
@@ -74,10 +64,10 @@ export default async function PressPage() {
       </Section>
 
       <Section title={c.typeHead.title}>
-        <ul className="plates is-wide">
+        <ul className="plates is-three">
           {c.typography.map((t) => (
             <li key={t.fam}>
-              <div className="plate is-type" style={{ fontFamily: t.cssFam }}>{t.sample}</div>
+              <div className={`plate is-type${t.strong ? ' is-strong' : ''}`} style={{ fontFamily: t.cssFam }}>{t.sample}</div>
               <b>{t.fam}</b>
               <span>{label(t.use.replace(' · ', ', '))}</span>
             </li>

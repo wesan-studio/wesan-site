@@ -2020,9 +2020,8 @@
         "num": "01",
         "label": "PRESS KIT",
         "title": "Everything a journalist needs in one place.",
-        "sub": "Logo files, founder photos, fact sheet, and the one-sentence pitch for each division. All assets are free to use, with attribution preferred but not required."
+        "sub": "Logo files, founder photos, colours, type and the boilerplate, in one place. All assets are free to use, with attribution preferred but not required."
       },
-      "kitDownload": "Download full kit · ZIP · 14 MB",
       "contactLabel": "Press contact",
       "logosHead": {
         "num": "02",
@@ -2031,84 +2030,84 @@
       },
       "logos": [
         {
-          "label": "LOCKUP · DARK ON LIGHT",
-          "file": "Mark + WESAN in Inter Tight",
-          "fg": "var(--ink)",
-          "bg": "var(--paper-3)",
-          "markOnly": false
+          "label": "WORDMARK · IVORY ON DARK",
+          "file": "wesan-wordmark-dark.svg",
+          "href": "/brand/wesan-wordmark-dark.svg",
+          "bg": "#080a0c",
+          "wide": true
         },
         {
-          "label": "LOCKUP · LIGHT ON DARK",
-          "file": "Mark + WESAN in Inter Tight",
-          "fg": "var(--paper)",
-          "bg": "var(--ink)",
-          "markOnly": false
+          "label": "WORDMARK · INK ON PAPER",
+          "file": "wesan-wordmark-light.svg",
+          "href": "/brand/wesan-wordmark-light.svg",
+          "bg": "#f3f1eb",
+          "wide": true
         },
         {
-          "label": "MARK · DARK",
-          "file": "mark-black.svg",
-          "href": "/brand/mark-black.svg",
-          "fg": "var(--ink)",
-          "bg": "var(--paper-3)",
-          "markOnly": true
-        },
-        {
-          "label": "MARK · IVORY",
+          "label": "MARK · IVORY ON DARK",
           "file": "mark-ivory.svg",
           "href": "/brand/mark-ivory.svg",
-          "fg": "#f6f1e6",
-          "bg": "#091113",
-          "markOnly": true
+          "bg": "#080a0c",
+          "wide": false
+        },
+        {
+          "label": "MARK · INK ON PAPER",
+          "file": "mark-black.svg",
+          "href": "/brand/mark-black.svg",
+          "bg": "#f3f1eb",
+          "wide": false
         }
       ],
-      "downloadSvgLabel": "DOWNLOAD SVG →",
       "colorsHead": {
         "num": "03",
-        "label": "COLOR",
-        "title": "Four colors. That's the whole brand."
+        "label": "COLOUR",
+        "title": "Four colours. That's the whole brand."
       },
       "colors": [
         [
+          "GROUND",
+          "#080A0C",
+          "#080a0c"
+        ],
+        [
           "IVORY",
-          "#F6F1E6",
-          "#f6f1e6",
-          "#0b1a1d"
+          "#F3F1EB",
+          "#f3f1eb"
         ],
         [
-          "PETROL",
-          "#091113",
-          "#091113",
-          "#f6f1e6"
-        ],
-        [
-          "INK",
-          "#0B1A1D",
-          "#0b1a1d",
-          "#f6f1e6"
+          "THE PERIOD",
+          "#22C55E",
+          "#22c55e"
         ],
         [
           "SATIN",
           "#FFFDF6 to #A38E65",
-          "linear-gradient(107deg, #cdbd9b, #fffdf6 42%, #dccfb3 66%, #a38e65)",
-          "#0b1a1d"
+          "linear-gradient(107deg, #cdbd9b, #fffdf6 42%, #dccfb3 66%, #a38e65)"
         ]
       ],
       "typeHead": {
         "num": "04",
         "label": "TYPOGRAPHY",
-        "title": "Two families. One voice each."
+        "title": "Three voices. One job each."
       },
       "typography": [
         {
+          "fam": "Archivo",
+          "use": "THE STRONG VOICE · HERO AND BIG HEADINGS",
+          "sample": "Wesan",
+          "cssFam": "var(--font-strong)",
+          "strong": true
+        },
+        {
           "fam": "Inter Tight",
-          "use": "DISPLAY · HEADINGS",
+          "use": "THE FACT · BODY, LEDES AND HEADINGS",
           "sample": "Wesan",
           "cssFam": "var(--font-display)"
         },
         {
           "fam": "JetBrains Mono",
-          "use": "STATUS LABELS",
-          "sample": "2026.05.23",
+          "use": "THE COUNT · NUMBERS, DATES AND LABELS",
+          "sample": "2026.12.10",
           "cssFam": "var(--font-mono)"
         }
       ],
@@ -2181,7 +2180,7 @@
         ],
         [
           "Trademark",
-          "Wesan™ - registration pending"
+          "Wesan™ (unregistered)"
         ],
         [
           "Instagram",

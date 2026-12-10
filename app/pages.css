@@ -195,12 +195,17 @@ main { overflow-x: clip; }
 .office { display: grid; font-style: normal; }
 .plates { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 20px; margin: 0; padding: 0; }
 .plates.is-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.plates.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .plates li { display: grid; gap: 4px; margin: 0; }
 .plate { display: grid; place-items: center; aspect-ratio: 4 / 3; margin-bottom: 12px; border-radius: 48px 5px 48px 5px; box-shadow: inset 0 0 0 1px var(--rule-strong); }
 .plate.is-type { aspect-ratio: 3 / 1; font-size: clamp(40px, 6vw, 80px); letter-spacing: -0.03em; background: var(--paper-3); }
+/* Archivo at the hero's stance: the widest, heaviest cut, as DESIGN.md sets it. */
+.plate.is-strong { font-stretch: 125%; font-weight: 800; }
+.plate-word { width: 72%; height: auto; }
+.plate-mark { width: 38%; height: auto; }
 .plates span { color: var(--ink-3); font-variant-numeric: tabular-nums; }
-@media (max-width: 860px) { .plates, .plates.is-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 480px) { .plates, .plates.is-wide { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .plates, .plates.is-wide, .plates.is-three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .plates, .plates.is-wide, .plates.is-three { grid-template-columns: minmax(0, 1fr); } }
 .map { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px; margin: 0; padding: 0; }
 .map li { margin: 0; }
 .map a { display: grid; gap: 4px; color: inherit; }
