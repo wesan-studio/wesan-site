@@ -461,7 +461,7 @@
         },
         {
           "kind": "p",
-          "text": "Wesan is one person right now. That is the design, not the limitation. Meltir and Levios AI in build, Dante in review and three games in the stores, all run by the same hand, on the same calendar, under the same standard. This is only possible because the tools have caught up: AI lets one engineer hold what used to need five. Wesan is built to take that leverage seriously - and to keep being honest about what it is the day before the second person joins, and the day after."
+          "text": "Wesan is one person right now. That is the design, not the limitation. Meltir and Levios AI in build, Dante and three games in the stores, all run by the same hand, on the same calendar, under the same standard. This is only possible because the tools have caught up: AI lets one engineer hold what used to need five. Wesan is built to take that leverage seriously - and to keep being honest about what it is the day before the second person joins, and the day after."
         },
         {
           "kind": "p",
@@ -563,7 +563,7 @@
         "cards": [
           {
             "label": "SOFTWARE",
-            "body": "Meltir and Levios AI in focus, with wesanjs underneath Levios. Dante in review."
+            "body": "Meltir and Levios AI in focus, with wesanjs underneath Levios. Dante live on the App Store."
           },
           {
             "label": "STUDIO",
@@ -1025,12 +1025,12 @@
         },
         {
           "name": "Dante",
-          "version": "iPhone · Android",
+          "version": "iPhone · iPad · Android",
           "url": "danteapp.co",
           "tagline": "Your health coach, on your phone",
           "meta": "Mobile · Health",
-          "desc": "A local-first AI fitness and health coach. Log meals and workouts by voice or text, with recovery and sleep from Apple Health, Oura or Whoop. Submitted to the App Store.",
-          "status": "IN REVIEW",
+          "desc": "A local-first AI fitness and health coach. Log meals and workouts by voice or text, with recovery and sleep from Apple Health, Oura or Whoop. Live on the App Store; Android in closed test.",
+          "status": "LIVE",
           "img": "/products/dante-logo.png"
         }
       ],
@@ -1042,16 +1042,16 @@
         [
           "2026.10",
           "LEVIOS AI",
-          "Store submission",
-          "iPhone · Android · levios.co",
+          "TestFlight beta",
+          "iPhone · levios.co",
           "WIP",
           "#fbbf24"
         ],
         [
-          "2026.05.04",
+          "2026.03",
           "DANTE",
           "TestFlight beta opens",
-          "iOS, all-in-one tracker",
+          "iPhone",
           "SHIPPED",
           "#4ade80"
         ],
@@ -1064,12 +1064,20 @@
           "#fbbf24"
         ],
         [
-          "2026.Q3",
+          "2026.10",
           "DANTE",
           "App Store submission",
-          "public launch target",
-          "PLANNED",
-          "#8c9098"
+          "iPhone and iPad",
+          "SHIPPED",
+          "#4ade80"
+        ],
+        [
+          "2026.12",
+          "DANTE",
+          "Live on the App Store",
+          "Android in closed test",
+          "SHIPPED",
+          "#4ade80"
         ]
       ],
       "principlesHead": {
@@ -2447,6 +2455,10 @@
         "body": [
           {
             "kind": "p",
+            "content": "Outdated: this release describes an early test version. Dante is now an AI fitness and health coach, live on the App Store. Its current page is wesan.co/software/dante."
+          },
+          {
+            "kind": "p",
             "content": "Dante is in TestFlight beta. The idea: stop juggling six apps for the basics of a day. Tasks, workouts, nutrition, spending, habits - all in one place, all local-first, all yours."
           },
           {
@@ -2976,7 +2988,7 @@
       {
         "slug": "dante",
         "name": "Dante",
-        "status": "IN REVIEW",
+        "status": "LIVE",
         "meta": "iPhone · iPad · Android",
         "url": "danteapp.co",
         "tags": [
@@ -2985,7 +2997,7 @@
             "variant": "accent"
           },
           {
-            "label": "IN REVIEW"
+            "label": "LIVE"
           }
         ],
         "title": "Your health coach,\non your phone.",
@@ -3001,7 +3013,7 @@
           },
           {
             "kind": "p",
-            "text": "Every entry is written to your device first, and the app works fully offline. Routine AI work runs on the device; heavier requests go to the cloud only when you ask for them."
+            "text": "Every entry is written to your device first, and the app works fully offline. On iPhone, routine AI work runs on the device; heavier requests go to the cloud only when you ask for them."
           },
           {
             "kind": "h2",
@@ -3044,11 +3056,11 @@
         "features": [
           {
             "title": "Log by voice or text",
-            "text": "Say what you ate or lifted. On-device AI turns it into an entry, and it works offline."
+            "text": "Say or type what you ate or lifted and Dante turns it into an entry. On iPhone, typed entries are read by on-device AI, even offline."
           },
           {
             "title": "Food and exercise library",
-            "text": "1,400+ foods with a Turkish food database, 150+ recipes and 3,000+ exercises, all available offline."
+            "text": "15,000+ foods with a Turkish food database, 150+ recipes and 2,000+ exercises, all available offline."
           },
           {
             "title": "Muscle heatmap",
@@ -3070,7 +3082,7 @@
         "facts": [
           [
             "Status",
-            "Submitted to the App Store; closed test on Google Play"
+            "Live on the App Store; closed test on Google Play"
           ],
           [
             "Platforms",
@@ -3092,9 +3104,9 @@
             "href": "https://danteapp.co"
           },
           {
-            "kind": "testflight",
-            "label": "TestFlight beta",
-            "href": "https://testflight.apple.com/join/R1nYs7yh"
+            "kind": "appstore",
+            "label": "App Store",
+            "href": "https://apps.apple.com/app/id6760407956"
           },
           {
             "kind": "instagram",

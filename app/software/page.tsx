@@ -7,7 +7,7 @@ import { label } from '@/lib/text';
 
 export const metadata = {
   title: 'Software',
-  description: 'Meltir and Levios AI in focus, with Dante in review and wesanjs, the platform Levios runs on, in development.',
+  description: 'Meltir and Levios AI in focus, Dante live on the App Store, and wesanjs, the platform Levios runs on, in development.',
 };
 
 interface SoftwareContent {
