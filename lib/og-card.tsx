@@ -19,6 +19,7 @@ export async function productCard(slug: string) {
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '64px 72px', background: '#080a0c', color: '#f3f1eb', border: '1px solid rgba(184,189,194,0.42)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 18, fontSize: 26, letterSpacing: 6, color: 'rgba(243,241,235,0.72)' }}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse draws plain img, not next/image */}
           <img src={MARK} width={58} height={32} alt="" />
           WESAN
         </div>
