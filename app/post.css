@@ -125,17 +125,3 @@
 :root[data-theme="light"] { --float-shadow: 0 44px 88px -24px rgba(8, 10, 12, 0.42), 0 16px 32px -12px rgba(8, 10, 12, 0.24); }
 @media (prefers-color-scheme: light) { :root[data-theme="auto"] { --float-shadow: 0 44px 88px -24px rgba(8, 10, 12, 0.42), 0 16px 32px -12px rgba(8, 10, 12, 0.24); } }
 
-/* ── Line reveal (reveal.tsx): each word in its own clip, a line rising 0.6em into place, 70ms after the line
-   above. Large editorial type, so the duration is a drawer's (720ms) on the strong ease-out. Only ever
-   held down by script or by the load animation; reduced motion keeps everything still. ── */
-.rv-w { display: inline-block; overflow: clip; overflow-clip-margin: 0.04em; padding-bottom: 0.16em; margin-bottom: -0.16em; vertical-align: top; }
-.rv-i { display: inline-block; }
-[data-reveal="armed"] .rv-i { transform: translateY(0.6em); opacity: 0; }
-[data-reveal="in"] .rv-i { transition: transform 720ms var(--ease), opacity 480ms ease-out; transition-delay: calc(var(--l, 0) * 70ms); }
-@keyframes rv-rise { from { transform: translateY(0.6em); opacity: 0; } }
-@media (prefers-reduced-motion: no-preference) {
-  [data-reveal="load"] .rv-i { animation: rv-rise 720ms var(--ease) both; animation-delay: calc(140ms + var(--l, 0) * 70ms); }
-}
-@media (prefers-reduced-motion: reduce) {
-  [data-reveal] .rv-i { transform: none; opacity: 1; transition: none; animation: none; }
-}

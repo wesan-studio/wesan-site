@@ -1,9 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import type { CSSProperties } from 'react';
+import { Fragment, type CSSProperties } from 'react';
 import { Dot } from './_components/dot';
 import { Ground } from './_components/ground';
-import { Reveal } from './_components/reveal';
 import { SatinMark } from './_components/satin-mark';
 import { Story } from './_components/story';
 import { WorkWeeks } from './_components/work-weeks';
@@ -77,14 +76,14 @@ const PROOF = [
     divided by lines, not put in boxes. The story's thread lights a knot on each one as it passes. */
 const Rule = ({ className }: { className?: string }) => <div className={`rule${className ? ` ${className}` : ''}`} aria-hidden="true" />;
 
-/** A heading with a few words slanted at the W's angle, the period added. */
+/** A heading with a few words slanted at the W's angle; the last word ends on the coloured period (Dot). */
 function Voiced({ text, words }: { text: string; words: string[] }) {
-  const parts = text.split(/(\s+)/);
-  return (
-    <Dot>
-      {parts.map((p, i) => (words.includes(p) ? <span key={i} className="slant">{p}</span> : p))}
-    </Dot>
-  );
+  const parts = text.trim().split(/(\s+)/);
+  const last = parts.length - 1;
+  return parts.map((p, i) => {
+    const word = i === last ? <Dot>{p}</Dot> : p;
+    return words.includes(p.replace(/[^\p{L}\p{N}]/gu, '')) ? <span key={i} className="slant">{word}</span> : <Fragment key={i}>{word}</Fragment>;
+  });
 }
 
 const Lockup = <span className="lockup"><span className="brand-mark" />Wesan</span>;
@@ -119,7 +118,8 @@ export default async function HomePage() {
         <div className="sec-in hero-in">
           <div className="hero-head">
             {kicker.length > 0 && <p className="lbl kick">{kicker.join(' ')}</p>}
-            <Reveal as="h1" onLoad className="giant hero-title" accent={['Useful']} text={`${lineA}\n${lineB}`} />
+            {/* Painted with the first frame: no load animation and no hidden state, only the scroll's scale. */}
+            <h1 className="giant hero-title">{lineA}<br /><Voiced text={lineB} words={['Useful']} /></h1>
             <div className="hero-foot">
               <p className="say">{c.hero.lead}</p>
               {/* The nav carries the one action on a wide screen; a phone's nav hides it, so it stands here. */}

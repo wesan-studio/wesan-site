@@ -50,20 +50,24 @@ function hero(home: HTMLElement, ground: HTMLElement | null) {
   tl.fromTo(drive, { speed: 1 }, { speed: 0.35, ease: 'none' }, 0);
 }
 
-/** 2 · The products: the track slides sideways while the reel is pinned (scrubbed, linear, so the hand
-    sets the pace); each screen moves against its frame by its depth, so the layers part as they pass. */
+/** 2 · The products: the track slides sideways while the reel is pinned (scrubbed, linear, so the hand sets
+    the pace) and comes to rest with a frame centred: it snaps to the nearest frame (not projected by speed), 0.25 to 0.6s on
+    power2.inOut, after a 0.1s pause. Each screen moves against its frame by its depth, at most 6vw, inside
+    the frame's own clip, so the layers part as they pass and never leave their product. */
 function reel(home: HTMLElement) {
   const section = $(home, '.reel');
   const track = $(home, '.reel-track');
   const bar = $(home, '.reel-progress');
   if (!section || !track) return;
+  const frames = $$(track, '.rf');
   const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
-  const range = { trigger: section, start: () => `top ${navHeight()}`, end: () => `+=${distance() * 0.85}`, invalidateOnRefresh: true };
-  const move = gsap.to(track, { x: () => -distance(), ease: 'none', scrollTrigger: { ...range, pin: true, scrub: 0.8, anticipatePin: 1 } });
+  const range = { trigger: section, start: () => `top ${navHeight()}`, end: () => `+=${distance() * 0.7}`, invalidateOnRefresh: true };
+  const snap = frames.length > 1 ? { snapTo: 1 / (frames.length - 1), duration: { min: 0.25, max: 0.6 }, delay: 0.1, ease: 'power2.inOut', inertia: false } : undefined;
+  const move = gsap.to(track, { x: () => -distance(), ease: 'none', scrollTrigger: { ...range, pin: true, scrub: 0.8, anticipatePin: 1, snap } });
   if (bar) gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { ...range, scrub: 0.8 } });
-  for (const frame of $$(track, '.rf')) {
+  for (const frame of frames) {
     for (const layer of $$(frame, '[data-depth]')) {
-      const travel = () => (Number(layer.dataset.depth) - 1) * window.innerWidth * 0.2;
+      const travel = () => (Number(layer.dataset.depth) - 1) * window.innerWidth * 0.13;
       gsap.fromTo(layer, { x: () => travel() }, {
         x: () => -travel(), ease: 'none',
         scrollTrigger: { trigger: frame, containerAnimation: move, start: 'left right', end: 'right left', scrub: true, invalidateOnRefresh: true },

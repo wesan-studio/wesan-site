@@ -108,7 +108,7 @@ Every movement has a reason, an easing and a duration. Motion moves transform, o
 | Piece | Mode | Trigger | Values | Easing, timing |
 |---|---|---|---|---|
 | Hero | full | pinned from the top of the page for 55% of a screen | title scale 1.4 to 1 (from its left baseline), the kicker rises with it; proof figures y 48px to 0, opacity 0 to 1, 80ms stagger from 30% in; ground opacity 1 to 0.55; drift 1 to 0.35 | `power2.inOut`, proof `power3.out`; scrub 0.6s |
-| Products | full | pinned under the nav for 85% of the track's sideways distance | track x 0 to minus its overflow; each screen x from (depth - 1) x 20vw to its negative as its frame crosses the screen (depth 0.55, 1, 1.45); a 1px progress line scaleX 0 to 1 | `none` (the hand sets the pace); scrub 0.8s, layers scrub true |
+| Products | full | pinned under the nav for 70% of the track's sideways distance; each frame is a whole screen wide, self-contained (its screens, then its words), clipped to itself, a hairline between frames | track x 0 to minus its overflow; each screen x from (depth - 1) x 13vw to its negative as its frame crosses the screen (at most 6vw, inside the frame's clip, so a screen never sits beside another product's name); a 1px progress line scaleX 0 to 1; at rest it snaps to the nearest frame, centred | `none` (the hand sets the pace); scrub 0.8s, layers scrub true; snap 0.25 to 0.6s `power2.inOut` after 0.1s, not projected by speed |
 | Products | lite | each frame crossing the screen | screens y (depth - 1) x 56px to its negative | `none`, scrub true |
 | Band | full, lite | while on screen | runs 50% of its width in 70s; scroll pushes it up to 13 times faster in the scroll's direction and turns it back on an upward scroll, then it eases to its idle pace; a fine pointer stops it | push 0.18s `power1.out`, settle 1.2s `power2.out`, stop 0.4s, resume 0.6s `power2.out` |
 | Manifesto | full, lite | the text from 80% to 45% of the screen | each word opacity 0.2 to 1, in order | `none`, scrub 0.4s |
@@ -119,7 +119,7 @@ Measured on the production build at 1440 x 900 (headless Chromium): 60 frames a 
 
 ### Elsewhere
 
-- **Line reveal** (`app/_components/reveal.tsx`): the hero title rises line by line on load, each word in its own clip, 0.6em, 720ms on `--ease`, 70ms between lines. Played from CSS; still under reduced motion.
+- **The hero title** paints with the first frame: no load animation and no hidden state; only the scroll scales it.
 - **Index rows:** pointing at a portfolio row slides the name 12px and brings the screen up, tilting it 4 degrees, 320ms `--ease`.
 - **Blades** rise once on load, in order, 700ms `cubic-bezier(0.16, 1, 0.3, 1)` with 40ms between them: the portfolio arriving. A blade hands its room to the next on 420ms `--ease` (`cubic-bezier(0.23, 1, 0.32, 1)`): a large surface, so drawer length rather than UI feedback. Only the open blade's film plays.
 - **Live grounds** fade in over 700ms ease-out, then drift at the engines' own idle rate (about 30 frames a second).

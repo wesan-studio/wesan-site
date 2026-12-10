@@ -115,9 +115,11 @@
   .rf-shots { order: 2; height: clamp(380px, 38vw, 600px); }
 }
 [data-story="full"] .reel { display: flex; flex-direction: column; height: calc(100svh - var(--nav-h)); }
-[data-story="full"] .reel-track { display: flex; flex: 1; align-items: stretch; width: max-content; gap: clamp(64px, 7vw, 140px); padding-inline: var(--pad-x); }
-/* Screens lead and words follow, so what comes in from the right edge is the next product's screens. */
-[data-story="full"] .rf { width: min(76vw, 1480px); grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); padding: clamp(28px, 5vh, 64px) 0; border: 0; }
+/* Each frame is a whole screen wide and self-contained: its own screens, then its words, a hairline between
+   frames, and its own clip, so no layer of one product ever drifts beside another product's name. */
+[data-story="full"] .reel-track { display: flex; flex: 1; align-items: stretch; width: max-content; }
+[data-story="full"] .rf { width: 100vw; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: clamp(40px, 5vw, 96px); padding: clamp(28px, 5vh, 64px) var(--pad-x); border: 0; overflow: clip; }
+[data-story="full"] .rf + .rf { border-left: 1px solid var(--frame-line); }
 [data-story="full"] .rf-shots { order: 0; height: min(60svh, 600px); }
 [data-story="full"] .reel-progress { display: block; position: absolute; left: var(--pad-x); right: var(--pad-x); bottom: clamp(20px, 3.4vh, 36px); height: 1px; background: var(--ink); opacity: 0.6; transform: scaleX(0); transform-origin: left; }
 
