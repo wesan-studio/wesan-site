@@ -2994,14 +2994,14 @@
         ],
         "links": [
           {
-            "kind": "web",
-            "label": "danteapp.co",
-            "href": "https://danteapp.co"
-          },
-          {
             "kind": "appstore",
             "label": "App Store",
             "href": "https://apps.apple.com/app/id6760407956"
+          },
+          {
+            "kind": "web",
+            "label": "danteapp.co",
+            "href": "https://danteapp.co"
           },
           {
             "kind": "instagram",
