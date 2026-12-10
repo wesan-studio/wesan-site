@@ -3,7 +3,7 @@ import { getContent } from '@/lib/content';
 import { label } from '@/lib/text';
 import { pageMeta } from '@/lib/meta';
 
-export const metadata = pageMeta('/trust', 'Trust & security', 'What is true today about how Wesan handles data and security, and what comes next.');
+export const metadata = pageMeta('/trust', 'Trust & security', 'What is true today about how Wesan handles data and security, who else handles it for each product, and what comes next.');
 
 interface TrustContent {
   head: { title: string; sub: string };
@@ -35,7 +35,7 @@ export default async function TrustPage() {
 
       <Section title={c.subprocessorsHead.title} lede={c.subprocessorsFooter}>
         {c.subprocessors.length > 0 && (
-          <Table label={c.subprocessorsHead.title} head={['Provider', 'Purpose', 'Data classes', 'Region']} rows={c.subprocessors} />
+          <Table label={c.subprocessorsHead.title} head={['Product', 'Provider', 'What for', 'Data']} rows={c.subprocessors} />
         )}
       </Section>
 

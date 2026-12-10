@@ -1371,11 +1371,11 @@
         "num": "01",
         "label": "TRUST & SECURITY",
         "title": "Plain answers to the hard questions.",
-        "sub": "Wesan is early: a founder-led company being set up in England, with products in development and private beta. We hold very little customer data today. This page says what is true now and what we add as we grow."
+        "sub": "Wesan is one person, trading as Wesan in London. Five products are live in the app stores and more are on the way. This page says what is true now and what we add as we grow."
       },
       "tags": [
         {
-          "label": "UPDATED · OCTOBER 2026",
+          "label": "UPDATED · DECEMBER 2026",
           "variant": "accent"
         },
         {
@@ -1390,16 +1390,24 @@
       },
       "today": [
         [
+          "LIVE APPS",
+          "Levios AI and Dante are live on the App Store, and Empire Inc., Block Forge and BidBunch are live in the stores. Meltir has public builds for the Mac. Each app has its own privacy policy, linked from its store listing."
+        ],
+        [
           "DATA",
-          "Our products are in development and private beta. We collect only what a feature needs, and we do not sell or share personal data."
+          "Each app collects what its features need. We do not sell personal data. The games show ads from Google AdMob, which can use the device's advertising identifier where you allow it."
+        ],
+        [
+          "HEALTH DATA",
+          "Dante handles health-related data: what you log, and sleep, recovery and activity from Apple Health, Oura or Whoop when you connect them. Under UK GDPR this is special category data. How Dante uses it is set out in Dante’s own privacy policy."
         ],
         [
           "ENCRYPTION",
-          "Traffic to our sites and products is encrypted in transit over HTTPS."
+          "Traffic to our sites, apps and servers is encrypted in transit over HTTPS."
         ],
         [
           "ACCESS",
-          "Production systems are accessed by the founder only. Access is reviewed whenever someone joins or leaves."
+          "Production systems are accessed by the founder only."
         ],
         [
           "CODE",
@@ -1427,33 +1435,203 @@
           "PLANNED"
         ],
         [
-          "HIPAA · BAA",
-          "Not applicable. We do not handle health records.",
-          "N/A"
-        ],
-        [
           "PEN-TEST",
           "Not done yet. An external test comes before Meltir and Levios AI open to business customers.",
           "PLANNED"
         ],
         [
           "BUG BOUNTY",
-          "No paid programme yet. We accept reports through the security topic on our contact page and reply within five business days.",
+          "No paid programme yet. We accept reports through the security topic on our contact page.",
           "INFORMAL"
         ]
       ],
       "subprocessorsHead": {
         "num": "04",
         "label": "SUBPROCESSORS",
-        "title": "Who else touches our customers' data."
+        "title": "Who else handles data for our products."
       },
-      "subprocessors": [],
-      "subprocessorsFooter": "We will publish the full list of subprocessors before Meltir and Levios AI open to customers, and announce changes here at least 30 days in advance.",
+      "subprocessors": [
+        [
+          "wesan.co",
+          "Hetzner",
+          "Hosting the server",
+          "Request logs"
+        ],
+        [
+          "wesan.co",
+          "Cloudflare",
+          "Proxy, DNS and Turnstile",
+          "IP address, request data"
+        ],
+        [
+          "wesan.co",
+          "Resend",
+          "Delivering contact form mail",
+          "Name, email address, message"
+        ],
+        [
+          "wesan.co",
+          "Google Workspace",
+          "Our mailbox",
+          "Messages you send us"
+        ],
+        [
+          "Dante",
+          "Hetzner",
+          "API, database and Cloud Sync",
+          "Account, synced entries"
+        ],
+        [
+          "Dante",
+          "OpenRouter",
+          "AI model routing for the coach, with zero data retention requested",
+          "Questions, photos and entries you send to the coach"
+        ],
+        [
+          "Dante",
+          "Groq",
+          "Speech to text",
+          "Recordings you dictate"
+        ],
+        [
+          "Dante",
+          "ElevenLabs",
+          "Spoken replies",
+          "Text of the reply"
+        ],
+        [
+          "Dante",
+          "RevenueCat",
+          "Subscriptions",
+          "Purchase records, app user ID"
+        ],
+        [
+          "Dante",
+          "PostHog (EU)",
+          "Product analytics",
+          "Usage events"
+        ],
+        [
+          "Dante",
+          "Sentry",
+          "App crash reports",
+          "Device and error details"
+        ],
+        [
+          "Dante",
+          "Resend",
+          "Account email",
+          "Email address"
+        ],
+        [
+          "Dante",
+          "Google",
+          "Sign in with Google",
+          "Name, email address"
+        ],
+        [
+          "Levios AI",
+          "Hetzner",
+          "API and file hosting",
+          "Account, photos, posts"
+        ],
+        [
+          "Levios AI",
+          "OpenRouter",
+          "Image and caption generation",
+          "Product photos, shop description"
+        ],
+        [
+          "Levios AI",
+          "Zernio",
+          "Publishing to Instagram, Facebook and TikTok",
+          "Posts, connected accounts"
+        ],
+        [
+          "Levios AI",
+          "RevenueCat",
+          "Subscriptions",
+          "Purchase records, app user ID"
+        ],
+        [
+          "Levios AI",
+          "Paddle",
+          "Web plans, as merchant of record",
+          "Billing details"
+        ],
+        [
+          "Levios AI",
+          "Resend",
+          "Account email",
+          "Email address"
+        ],
+        [
+          "Meltir",
+          "Hetzner",
+          "Sync server",
+          "Tasks, events, summaries, notes and chats you sync"
+        ],
+        [
+          "Meltir",
+          "Anthropic, Google, OpenAI, Groq, ElevenLabs",
+          "AI features you use",
+          "What you ask the assistant and the context it needs"
+        ],
+        [
+          "Meltir",
+          "Sentry",
+          "Crash reports",
+          "Device and error details"
+        ],
+        [
+          "Meltir",
+          "GitHub",
+          "Builds and updates",
+          "IP address on download"
+        ],
+        [
+          "Games",
+          "Google AdMob",
+          "Ads in all five games",
+          "Advertising identifier where allowed, device data"
+        ],
+        [
+          "Games",
+          "Unity Ads",
+          "Ad mediation in Empire Inc. and Block Forge",
+          "Advertising identifier where allowed, device data"
+        ],
+        [
+          "Games",
+          "RevenueCat",
+          "Purchases in Empire Inc., BidBunch, Okey 101 Arena and Backgammon Arena",
+          "Purchase records, app user ID"
+        ],
+        [
+          "Games",
+          "Supabase",
+          "Game data in Empire Inc., telemetry in Block Forge",
+          "Game progress, usage events"
+        ],
+        [
+          "Games",
+          "Sentry",
+          "Crash reports in Empire Inc.",
+          "Device and error details"
+        ],
+        [
+          "Games",
+          "Hetzner",
+          "Game server for BidBunch, Okey 101 Arena and Backgammon Arena",
+          "Account, matches"
+        ]
+      ],
+      "subprocessorsFooter": "The services each product sends data to, taken from the product's own code. We update this list when it changes.",
       "vulnBlock": {
         "eyebrow": "REPORT A VULNERABILITY",
         "title": "Report it privately.",
-        "body": "Write to us with the details and steps to reproduce. We acknowledge within two business days.",
-        "safe": "SAFE HARBOR · GOOD-FAITH RESEARCH WELCOME · NO LEGAL ACTION FOR VULNERABILITIES DISCLOSED HERE"
+        "body": "Write to us with the details and steps to reproduce.",
+        "safe": "Good-faith security research is welcome. Report what you find privately, give us time to fix it, and do not access or change other people’s data."
       }
     },
     "legal": {
@@ -1461,7 +1639,7 @@
         "num": "01",
         "label": "LEGAL",
         "title": "The fine print. Plain language. No tricks.",
-        "sub": "Wesan is a company being set up in England, United Kingdom. Until incorporation completes, these documents are issued by the founder, Can Akyuz. They apply to wesan.co and all Wesan product websites; each product may add its own terms."
+        "sub": "These documents are issued by Can Akyuz, a sole trader trading as Wesan, in London. They cover wesan.co. Each Wesan product has its own privacy policy and terms."
       },
       "tabs": [
         [
@@ -1479,50 +1657,54 @@
         [
           "trademark",
           "Trademarks"
-        ],
-        [
-          "dpa",
-          "DPA · for business"
         ]
       ],
       "docs": {
         "privacy": {
           "title": "Privacy policy",
-          "updated": "2026.10.09",
+          "updated": "2026.12.10",
           "body": [
             [
-              "In one sentence",
-              "We collect as little as possible, store it as briefly as possible, share it with as few people as possible."
+              "Who we are",
+              "The controller of personal data collected through wesan.co is Can Akyuz, a sole trader trading as Wesan, based in London, United Kingdom. Contact: privacy@wesan.co. This policy covers wesan.co only; each Wesan app has its own privacy policy, linked from its store listing and its site."
             ],
             [
               "What we collect",
-              "When you visit wesan.co we collect the standard request log (IP, user-agent, page visited, timestamp). We use this only to find bugs and detect abuse. Logs are kept 30 days, then deleted."
+              "When you visit wesan.co, the server and Cloudflare, which carries traffic to the site, record standard request data: IP address, browser, the page asked for and the time. When you use the contact form, we receive your name, email address, topic and message, and Cloudflare Turnstile checks that the form is sent by a person."
             ],
             [
               "What we do not collect",
-              "No tracking pixels. No third-party analytics on this site. No cookies that survive the session. No advertising identifiers, ever."
+              "No tracking pixels, no advertising on this site and no third-party analytics on this site."
             ],
             [
-              "When you write to us",
-              "Messages you send by email or through our contact form are delivered by Resend and stored in our Google Workspace mailbox. We keep correspondence for as long as we are talking, and delete threads on request."
+              "Why we use it, and on what basis",
+              "Request data: to keep the site running, find bugs and stop abuse, on the basis of our legitimate interests. Contact messages: to read and answer what you sent, on the basis of our legitimate interests, or to take steps you asked for before an agreement. Turnstile: to keep automated spam out of the form, on the basis of our legitimate interests."
             ],
             [
-              "When you apply for a job",
-              "Applications go to a separate tracker. We keep them for 12 months after the role closes, then delete. You can ask for deletion at any time through wesan.co/contact."
+              "Who processes it for us",
+              "Hetzner hosts the server. Cloudflare provides the proxy, DNS and Turnstile. Resend delivers contact form messages by email, and Google Workspace holds our mailbox. Each acts on our instructions."
+            ],
+            [
+              "International transfers",
+              "Cloudflare, Resend and Google may process data outside the United Kingdom, including in the United States. Where they do, the transfer relies on the UK-US data bridge or on standard contractual clauses with the UK addendum, as each provider offers."
+            ],
+            [
+              "How long we keep it",
+              "Request logs are kept only as long as we need them to find bugs and stop abuse, then deleted. Correspondence is kept while we are talking and deleted on request."
             ],
             [
               "Your rights",
-              "If you are in the EU, EEA, UK, or Türkiye: you have the right to access, correct, export, or delete any data we hold about you. Write to us through wesan.co/contact - we reply within 14 days, usually faster."
+              "You can ask to access, correct, delete or receive a copy of the data we hold about you, to restrict how we use it, and to object to our use of it based on legitimate interests. Write to privacy@wesan.co. You can also complain to the Information Commissioner's Office (ico.org.uk), the UK data protection authority."
             ],
             [
               "Changes",
-              "We will date the top of this page when we change it. If the change is material, we will note it on the homepage for 30 days."
+              "We date the top of this page when we change it."
             ]
           ]
         },
         "terms": {
           "title": "Terms of use",
-          "updated": "2026.10.20",
+          "updated": "2026.12.10",
           "body": [
             [
               "In one sentence",
@@ -1530,7 +1712,7 @@
             ],
             [
               "What the site is",
-              "wesan.co is the marketing and information site for Wesan, the trading name of Can Akyüz, and its divisions. Nothing on this site is a contract, a financial offer, or a regulatory commitment."
+              "wesan.co is the marketing and information site for Wesan, the trading name of Can Akyuz, and its divisions. Nothing on this site is a contract, a financial offer, or a regulatory commitment."
             ],
             [
               "What you can do",
@@ -1552,29 +1734,29 @@
         },
         "cookies": {
           "title": "Cookies",
-          "updated": "2026.10.09",
+          "updated": "2026.12.10",
           "body": [
             [
-              "How many cookies do we use?",
-              "Zero persistent ones. One session cookie if you actively interact with a form, deleted when you close the tab."
+              "In short",
+              "wesan.co sets no advertising or analytics cookies, so there is no cookie banner."
             ],
             [
-              "No banners",
-              "No cookie banner, because there is nothing that requires consent under UK or EU law. The session cookie is strictly necessary; that's the only kind we use."
+              "What is stored, and why",
+              "Theme: if you choose the light or auto theme in the footer, your choice is kept in your browser's localStorage so the site remembers it. Choosing dark removes it. Contact form: Cloudflare Turnstile runs when you open the form and may store what it needs to check that you are a person. Security: Cloudflare, which carries traffic to the site, may set a strictly necessary security cookie. All three are strictly necessary or asked for by you, so they need no consent."
             ],
             [
               "No analytics",
-              "We don't use Google Analytics, Plausible, Fathom, or any third-party analytics on this site. We look at the server logs once a week. That's it."
+              "We do not use Google Analytics, Plausible, Fathom or any other third-party analytics on this site."
             ],
             [
-              "When products use cookies",
-              "Meltir, Levios AI and Dante - when they have web surfaces - use their own cookies, documented on their own privacy pages."
+              "Our apps",
+              "Each Wesan app documents what it stores in its own privacy policy."
             ]
           ]
         },
         "trademark": {
           "title": "Trademarks",
-          "updated": "2026.10.09",
+          "updated": "2026.12.10",
           "body": [
             [
               "Wesan™ and the W-mark",
@@ -1594,38 +1776,12 @@
             ],
             [
               "Questions",
-              "If you're not sure whether your use is OK, write to us through wesan.co/contact. We will reply yes or no, in writing, within a week."
-            ]
-          ]
-        },
-        "dpa": {
-          "title": "Data Processing Agreement · for business customers",
-          "updated": "2026.10.09",
-          "body": [
-            [
-              "When this applies",
-              "Only when you (a business) use a Wesan product in a way that has Wesan acting as a data processor for personal data you control. For most uses, this does not apply."
-            ],
-            [
-              "Standard contractual clauses",
-              "We sign the EU Standard Contractual Clauses (2021/914) and the UK addendum if your jurisdiction requires it. We do not use binding corporate rules."
-            ],
-            [
-              "Sub-processors",
-              "A current list of sub-processors is published at /legal/subprocessors, with at least 30 days' notice before changes. As of May 2026: AWS (eu-central-1, eu-west-1), Fastmail, Stripe."
-            ],
-            [
-              "Security",
-              "Encryption at rest and in transit. Hardware security keys mandatory for employees with production access. We will publish our security overview at /trust when the first enterprise customer asks for it."
-            ],
-            [
-              "How to sign",
-              "Write to us through wesan.co/contact with your legal entity's name. We send a counter-signed copy within 48 hours."
+              "If you're not sure whether your use is OK, write to us through wesan.co/contact."
             ]
           ]
         }
       },
-      "footer": "Questions? Write to us through <a class=\"link\" href=\"/contact\">our contact page</a> - we reply within a few days."
+      "footer": "Questions? Write to privacy@wesan.co or use <a class=\"link\" href=\"/contact\">our contact page</a>."
     },
     "investors": {
       "head": {
