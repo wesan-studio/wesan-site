@@ -4,26 +4,29 @@
 /* A blade or a window may run past the column; the page itself never scrolls sideways. */
 main { overflow-x: clip; }
 
-/* ── Opening ── */
-.ph { display: grid; align-items: center; gap: clamp(32px, 5vw, 72px); max-width: calc(var(--frame) + 2 * var(--gutter)); margin: 0 auto; padding: clamp(48px, 8vh, 104px) var(--gutter) clamp(32px, 5vh, 56px); }
-.ph h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(36px, 5vw, 72px); line-height: 1.02; letter-spacing: -0.04em; max-width: 18ch; white-space: pre-line; text-wrap: balance; }
-.ph-lede { margin-top: 24px; max-width: 58ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: var(--ink-2); }
-.ph-meta { margin-top: 20px; font-size: 15px; color: var(--ink-3); }
-.ph-back { display: inline-block; margin-bottom: 28px; font-size: 15px; color: var(--ink-3); transition: color 150ms ease; }
+/* ── Opening: a post (post.css) with the words low in it, the way the set sets a name ── */
+.ph { display: grid; align-items: end; min-height: clamp(540px, 78dvh, 840px); padding-block: calc(var(--label-y) + clamp(64px, 8vw, 104px)) calc(var(--label-y) + clamp(56px, 6vw, 80px)); padding-inline: var(--gutter); }
+.ph-inner { display: grid; align-items: end; gap: clamp(32px, 5vw, 72px); width: 100%; max-width: var(--frame); margin: 0 auto; }
+.ph h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 6vw, 96px); line-height: 0.95; letter-spacing: -0.055em; max-width: 15ch; white-space: pre-line; text-wrap: balance; text-shadow: var(--hl-shadow); }
+.ph-lede { margin-top: clamp(28px, 3vw, 40px); padding-top: clamp(24px, 2.6vw, 32px); max-width: 58ch; border-top: 1px solid var(--frame-line); font-weight: 500; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.45; letter-spacing: -0.015em; color: var(--ink-2); }
+.ph-meta { margin-top: 20px; font-family: var(--font-mono); font-size: 12px; line-height: 1.6; letter-spacing: 0.08em; text-transform: uppercase; color: var(--label); }
+.ph-back { display: inline-block; margin-bottom: 28px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--label); transition: color 150ms ease; }
 .ph-back::before { content: '← '; }
 .ph-back:hover { color: var(--ink); }
 .ph-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
-.ph.has-figure { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); min-height: min(calc(100dvh - var(--nav-h)), 820px); }
-.ph.has-figure h1 { font-size: clamp(36px, 4.6vw, 68px); }
-.ph-figure > svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 24px 32px light-dark(rgba(11, 26, 29, 0.22), rgba(0, 0, 0, 0.5))); }
-/* The blade runs off the right edge, the way the hero's row does. Its height follows the width so that the
-   whole film shows. */
-.ph-figure > .blade-cut { --bh: clamp(240px, min(27vw, 74vh), 520px); width: calc(100% + (100vw - min(100vw, var(--frame) + 2 * var(--gutter))) / 2 + var(--gutter) - var(--bh) * var(--lean) / 2 - 12px); margin-left: calc(var(--bh) * var(--lean) / 2); border-radius: 88px 6px 88px 6px; }
+.ph.has-figure .ph-inner { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); align-items: center; }
+.ph.has-figure h1 { font-size: clamp(38px, 5vw, 80px); }
+.ph-figure > svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 24px 32px light-dark(rgba(8, 10, 12, 0.22), rgba(0, 0, 0, 0.5))); }
+/* The blade runs out over the frame to the screen edge, the way a card runs off a post. Its height follows
+   the width so that the whole film shows. */
+.ph-figure > .blade-cut { --bh: clamp(240px, min(27vw, 64vh), 500px); width: calc(100% + (100vw - min(100vw, var(--frame) + 2 * var(--gutter))) / 2 + var(--gutter) - var(--bh) * var(--lean) / 2 - 12px); margin-left: calc(var(--bh) * var(--lean) / 2); border-radius: 88px 6px 88px 6px; box-shadow: var(--card-shadow); }
 @media (max-width: 860px) {
-  .ph.has-figure { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .ph { min-height: 0; }
+  .ph.has-figure .ph-inner { grid-template-columns: minmax(0, 1fr); }
   .ph-figure > .blade-cut { --bh: calc((100vw - 2 * var(--gutter)) / 1.8); width: calc(100% - var(--bh) * var(--lean)); border-radius: 56px 5px 56px 5px; }
   .ph-figure > svg { max-width: 300px; }
 }
+@media (max-width: 640px) { .ph { padding-block: 88px 92px; } }
 
 /* ── Sections ── */
 .ps { padding: clamp(56px, 7vw, 104px) var(--gutter); }

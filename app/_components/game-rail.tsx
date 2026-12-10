@@ -10,6 +10,7 @@
  */
 
 import Image from 'next/image';
+import { Dot } from './dot';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import { ProductMark, StoreLinks } from './portfolio';
@@ -290,7 +291,7 @@ export function GameRail({ items, title, lead, more }: { items: PortfolioItem[];
     <div className="rail" role="region" aria-label={title} aria-roledescription="carousel">
       <div className="container rail-head">
         <div>
-          <h2 className="h-1">{title}</h2>
+          <h2 className="h-1"><Dot>{title}</Dot></h2>
           <p className="lead">{lead}</p>
         </div>
         <div className="rail-controls">

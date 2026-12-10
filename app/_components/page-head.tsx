@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
+import { Dot } from './dot';
+import { Post } from './post';
 
 interface PageHeadProps {
   title: ReactNode;
@@ -15,19 +17,22 @@ interface PageHeadProps {
   accent?: string;
 }
 
-/** The opening of every inner page: the words, and beside them one figure when the page has one. */
+/** The opening of every inner page: a post with the page's texture, the words, and beside them one figure
+    when the page has one. */
 export function PageHead({ title, lede, back, meta, children, figure, accent }: PageHeadProps) {
   return (
-    <header className={`ph${figure ? ' has-figure' : ''}`} style={accent ? ({ '--p': accent } as CSSProperties) : undefined}>
-      <div className="ph-copy">
-        {back && <Link href={back.href} className="ph-back">{back.label}</Link>}
-        <h1>{title}</h1>
-        {lede && <p className="ph-lede">{lede}</p>}
-        {meta && <p className="ph-meta">{meta}</p>}
-        {children && <div className="ph-actions">{children}</div>}
+    <Post as="header" className={`ph${figure ? ' has-figure' : ''}`} style={accent ? ({ '--p': accent } as CSSProperties) : undefined}>
+      <div className="ph-inner">
+        <div className="ph-copy">
+          {back && <Link href={back.href} className="ph-back">{back.label}</Link>}
+          <h1><Dot>{title}</Dot></h1>
+          {lede && <p className="ph-lede">{lede}</p>}
+          {meta && <p className="ph-meta">{meta}</p>}
+          {children && <div className="ph-actions">{children}</div>}
+        </div>
+        {figure && <div className="ph-figure">{figure}</div>}
       </div>
-      {figure && <div className="ph-figure">{figure}</div>}
-    </header>
+    </Post>
   );
 }
 
@@ -38,7 +43,7 @@ export function Section({ title, lede, aside, band = false, id, children }: { ti
       <div className="container">
         {title && (
           <div className="ps-head">
-            <h2 className="h-1">{title}</h2>
+            <h2 className="h-1"><Dot>{title}</Dot></h2>
             {aside}
           </div>
         )}

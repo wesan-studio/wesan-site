@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { Blades } from './_components/blades';
+import { Dot } from './_components/dot';
+import { Post } from './_components/post';
 import { GameRail } from './_components/game-rail';
 import { Measured } from './_components/measured';
 import { StatusPill, StoreLinks } from './_components/portfolio';
@@ -14,11 +16,16 @@ import './home.css';
 
 export const revalidate = 300;
 
+/** A mono label over a heading, numbered in the home page's own series of nine, as the hero's figure line is. */
+function Kick({ n, children }: { n: string; children: React.ReactNode }) {
+  return <p className="kick lbl">N° {n} · {children}</p>;
+}
+
 function Feature({ item, desc, children }: { item: PortfolioItem; desc?: string; children?: React.ReactNode }) {
   return (
-    <article className="feature-card" id={item.slug}>
+    <article className="feature-card" id={item.slug} style={item.accent ? ({ '--p': item.accent } as React.CSSProperties) : undefined}>
       <div className="feature-copy">
-        <h3><Link href={item.href}>{item.name}</Link></h3>
+        <h3><Link href={item.href}><Dot>{item.name}</Dot></Link></h3>
         <p>{desc}</p>
         <div className="feature-meta"><StatusPill item={item} /><StoreLinks item={item} /></div>
       </div>
@@ -47,9 +54,9 @@ export default async function HomePage() {
 
   return (
     <div className="home">
-      <section className="hero">
+      <Post as="section" className="hero" texture="dunes" tl="N° 01 · Wesan" tr={`01 / 09 · ${content.common.founded}`}>
         <div className="container hero-copy">
-          <h1 className="h-display">{c.hero.title}</h1>
+          <h1 className="h-display"><Dot>{c.hero.title}</Dot></h1>
           <div className="hero-side">
             <p>{c.hero.lead}</p>
             <div className="hero-ctas">
@@ -60,33 +67,37 @@ export default async function HomePage() {
           </div>
         </div>
         <Blades items={blades} />
-      </section>
+      </Post>
 
-      <section className="section">
-        <div className="container"><p className="statement">{c.manifesto.body}</p></div>
-      </section>
+      <Post as="section" className="statement-post" texture="contours" tl={`N° 02 · ${c.manifesto.label}`} tr="02 / 09">
+        <div className="container"><p className="statement"><Dot>{c.manifesto.body}</Dot></p></div>
+      </Post>
 
       <section className="section" id="products">
-        <div className="container features">
-          {meltir && (
-            <Feature item={meltir} desc={descOf('meltir')}>
-              {desktop && <Window screen={desktop} />}
-            </Feature>
-          )}
-          {levios && <Feature item={levios} desc={descOf('levios-ai')}><Phones screens={screensFor('levios-ai').slice(0, 4)} /></Feature>}
-          <div className="feature-pair">
-            {others.map((item) => <Feature key={item.slug} item={item} desc={descOf(item.slug)} />)}
+        <div className="container">
+          <Kick n="03">Products</Kick>
+          <div className="features">
+            {meltir && (
+              <Feature item={meltir} desc={descOf('meltir')}>
+                {desktop && <Window screen={desktop} />}
+              </Feature>
+            )}
+            {levios && <Feature item={levios} desc={descOf('levios-ai')}><Phones screens={screensFor('levios-ai').slice(0, 4)} /></Feature>}
+            <div className="feature-pair">
+              {others.map((item) => <Feature key={item.slug} item={item} desc={descOf(item.slug)} />)}
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="section games-band">
+      <Post as="section" className="section games-band" texture="smoke" tl="N° 04 · Wesan Studio" tr="04 / 09">
         <GameRail items={games} title="Wesan Studio" lead="Mobile games made to be played a few minutes a day, for years." more={{ href: '/studio', label: 'Studio' }} />
-      </section>
+      </Post>
 
       <section className="section" id="work">
         <div className="container">
-          <h2 className="h-1 mb-8">Half a year of work</h2>
+          <Kick n="05">Work</Kick>
+          <h2 className="h-1 mb-8"><Dot>Half a year of work</Dot></h2>
           <WorkWeeks weeks={ACTIVITY.weeks} rows={rows} />
           <div className="services">
             <p>{up} of {probes.length} services answering</p>
@@ -97,15 +108,17 @@ export default async function HomePage() {
 
       <section className="section" id="measured">
         <div className="container">
-          <h2 className="h-1 mb-8">Measured</h2>
+          <Kick n="06">Measured</Kick>
+          <h2 className="h-1 mb-8"><Dot>Measured</Dot></h2>
           <Measured names={Object.fromEntries(portfolio.map((p) => [p.slug, p.name]))} />
         </div>
       </section>
 
       <section className="section" id="progress">
         <div className="container">
+          <Kick n="07">Progress</Kick>
           <div className="between mb-8">
-            <h2 className="h-1">{c.progress.title}</h2>
+            <h2 className="h-1"><Dot>{c.progress.title}</Dot></h2>
             <Link href={c.progress.cta.href} className="text-link">{c.progress.cta.label} →</Link>
           </div>
           <ol className="steps">
@@ -123,8 +136,9 @@ export default async function HomePage() {
       {news.length > 0 && (
         <section className="section">
           <div className="container">
+            <Kick n="08">Newsroom</Kick>
             <div className="between mb-8">
-              <h2 className="h-1">{c.newsroomHead.title}</h2>
+              <h2 className="h-1"><Dot>{c.newsroomHead.title}</Dot></h2>
               <Link href={c.newsroomHead.viewAllHref!} className="text-link">{c.newsroomHead.viewAllLabel} →</Link>
             </div>
             <ol className="news">
@@ -136,13 +150,13 @@ export default async function HomePage() {
         </section>
       )}
 
-      <section className="section closing">
+      <Post as="section" className="section closing" texture="clouds-moon" tl={`N° 09 · ${c.founderLetter.label}`} tr="09 / 09">
         <div className="container">
           <SatinMark className="closing-mark" />
           <p className="founder-quote">&ldquo;{c.founderLetter.quote}&rdquo;</p>
           <Link href={c.founderLetter.ctaHref} className="btn">{c.founderLetter.ctaLabel}</Link>
         </div>
-      </section>
+      </Post>
     </div>
   );
 }

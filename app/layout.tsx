@@ -8,6 +8,7 @@ import { getContent } from '@/lib/content';
 import './globals.css';
 import './blade.css';
 import './pages.css';
+import './post.css';
 
 const interTight = Inter_Tight({ variable: '--font-inter-tight', subsets: ['latin', 'latin-ext'], weight: ['400', '500', '600', '700'], style: ['normal', 'italic'] });
 const jetbrainsMono = JetBrains_Mono({ variable: '--font-jetbrains-mono', subsets: ['latin'] });
@@ -27,7 +28,8 @@ export const metadata: Metadata = {
   },
 };
 
-const THEME_INIT = `try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}`;
+/* Dark is the default. A stored choice of light, or auto (follow the OS), is set before the first paint. */
+const THEME_INIT = `try{var t=localStorage.getItem('theme');if(t==='light'||t==='auto')document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const content = await getContent();

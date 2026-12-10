@@ -95,23 +95,24 @@ export function Nav() {
 
 type ThemeChoice = 'auto' | 'light' | 'dark';
 
+/* No attribute is the default, dark; light and auto (follow the OS) are stored and set on <html>. */
 function readTheme(): ThemeChoice {
   const t = document.documentElement.dataset.theme;
-  return t === 'light' || t === 'dark' ? t : 'auto';
+  return t === 'light' || t === 'auto' ? t : 'dark';
 }
 
 function applyTheme(next: ThemeChoice) {
   const root = document.documentElement;
-  if (next === 'auto') root.removeAttribute('data-theme');
+  if (next === 'dark') root.removeAttribute('data-theme');
   else root.setAttribute('data-theme', next);
   try {
-    if (next === 'auto') localStorage.removeItem('theme');
+    if (next === 'dark') localStorage.removeItem('theme');
     else localStorage.setItem('theme', next);
   } catch {}
 }
 
 function ThemeSwitch() {
-  const [choice, setChoice] = useState<ThemeChoice>('auto');
+  const [choice, setChoice] = useState<ThemeChoice>('dark');
   useEffect(() => {
     const frame = requestAnimationFrame(() => setChoice(readTheme()));
     return () => cancelAnimationFrame(frame);

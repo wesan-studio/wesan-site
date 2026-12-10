@@ -1,0 +1,65 @@
+/* The post (post.tsx): one composition of the Instagram set. A graded texture full bleed, a warm light leak
+   in the top left corner, grain, an inset hairline frame, labels in its corners. Values come from the set's
+   own compositions at 1080 wide, scaled: the 36px inset is 3.3%, the 1.5px line is 1px. */
+
+.lbl { font-family: var(--font-mono); font-weight: 400; font-size: 12px; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; color: var(--label); }
+.kick { margin-bottom: 20px; }
+/* The headline's last period, in the product's colour or Wesan's. */
+.dot { font-style: normal; color: var(--p, var(--dot)); }
+
+.post {
+  --inset: clamp(8px, 2.2vw, 28px);
+  /* Content keeps its distance from the frame line, not only from the screen edge. */
+  --gutter: calc(var(--inset) + clamp(12px, 3vw, 44px));
+  --label-y: calc(var(--inset) + clamp(16px, 2vw, 28px));
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: calc(var(--label-y) + 52px);
+  background: var(--paper);
+}
+.post-ground { position: absolute; inset: 0; z-index: -3; background: var(--tex) center / cover no-repeat, var(--paper); }
+/* A veil that deepens toward the foot, so the words hold on any part of the picture, the way the set's
+   type sits on its pictures. */
+.post-ground::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--scrim) 30%, transparent), var(--scrim)); }
+:root[data-theme="light"] .post-ground { background-image: var(--tex-paper); }
+@media (prefers-color-scheme: light) { :root[data-theme="auto"] .post-ground { background-image: var(--tex-paper); } }
+
+/* The light leak: two soft radials, blurred, screened over the picture (multiplied on paper). */
+.post::before { content: ''; position: absolute; left: -12%; top: -14%; z-index: -2; width: 82%; height: 118%; pointer-events: none; opacity: 0.42; filter: blur(38px); mix-blend-mode: var(--leak-blend);
+  background: radial-gradient(ellipse 36% 42% at 6% 8%, var(--leak), transparent 62%), radial-gradient(ellipse 56% 60% at 10% 14%, var(--leak-warm), transparent 70%); }
+/* Grain, finer and stronger than the page's own, so the picture reads as a print. */
+.post::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.1; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+.post-frame { position: absolute; inset: var(--inset); z-index: 1; border: 1px solid var(--frame-line); pointer-events: none; }
+.post-top, .post-foot { position: absolute; left: var(--gutter); right: var(--gutter); z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; pointer-events: none; }
+.post-top { top: var(--label-y); }
+.post-foot { bottom: var(--label-y); }
+.post-top span, .post-br { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* The count on the right stays whole; the name on the left gives way first. */
+.post-top span + span { flex: none; }
+.lockup { display: inline-flex; flex: none; align-items: center; gap: 10px; color: var(--ink); }
+.lockup .brand-mark { width: 1.75em; height: 1.4em; }
+/* Everything the post holds stands above its layers. */
+.post > :not(.post-ground, .post-frame, .post-top, .post-foot) { position: relative; z-index: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .post::before { animation: post-leak 18s ease-in-out infinite alternate; }
+  @keyframes post-leak { to { translate: 3% 2%; opacity: 0.34; } }
+}
+
+@media (max-width: 640px) {
+  .post { --inset: 8px; --gutter: 16px; --label-y: 22px; padding-block: 64px; }
+  .lbl { font-size: 10.5px; letter-spacing: 0.12em; }
+  .post-top, .post-foot { gap: 12px; }
+}
+/* Under 360px the bio would be cut; the lockup carries the foot alone. */
+@media (max-width: 359px) { .post-br { display: none; } }
+
+/* ── Cards: product screens float as tilted rounded cards on the ground ── */
+.window { overflow: hidden; border-radius: 14px; border: 1px solid var(--frame-line); box-shadow: var(--card-shadow); rotate: -1.5deg; }
+.window img { display: block; width: 100%; height: auto; }
+.phone { border: 1px solid var(--frame-line); box-shadow: var(--card-shadow); rotate: -2.5deg; }
+.phone:nth-child(even) { rotate: 2deg; }
+@media (max-width: 860px) { .phones { padding-block: 20px 40px; } .window { rotate: -1deg; } }
