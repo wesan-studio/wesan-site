@@ -1,15 +1,13 @@
 import Link from 'next/link';
-import { Blades } from '../_components/blades';
-import { PageHead } from '../_components/page-head';
+import { PageHead, Section } from '../_components/page-head';
 import { getContent } from '@/lib/content';
 import { getPortfolio } from '@/lib/portfolio';
 import { sentence } from '@/lib/text';
 import { pageMeta } from '@/lib/meta';
 
-export const metadata = pageMeta('/divisions', 'Divisions', 'How Wesan is organised: Software in build today, a Studio with games live on the App Store.');
+export const metadata = pageMeta('/divisions', 'Divisions', 'How Wesan is organised: Software for the apps and tools, Studio for the games, each product under its own name.');
 
 interface DivRow {
-  spine: string;
   title: string;
   desc: string;
   cta: { href: string; label: string };
@@ -18,9 +16,9 @@ interface DivRow {
 interface DivisionsContent {
   head: { title: string; sub: string };
   rows: DivRow[];
-  closing: { body: string };
 }
 
+/** A short index: each division, its line and its products, each one a link. */
 export default async function DivisionsPage() {
   const c = ((await getContent()).pages.divisions as unknown) as DivisionsContent;
   const portfolio = await getPortfolio();
@@ -28,22 +26,16 @@ export default async function DivisionsPage() {
   return (
     <>
       <PageHead title={c.head.title} lede={c.head.sub} />
-      {c.rows.map((row) => {
-        const items = portfolio.filter((p) => p.division === row.title.toLowerCase());
-        return (
-          <section key={row.spine} className="ps dv">
-            <div className="container dv-copy">
-              <h2 className="h-1">{row.title}</h2>
-              <div>
-                <p className="dv-desc">{row.desc}</p>
-                <Link href={row.cta.href} className="btn">{sentence(row.cta.label)}</Link>
-              </div>
-            </div>
-            {items.length > 0 && <Blades items={items} label={row.title} />}
-          </section>
-        );
-      })}
-      <section className="ps"><div className="container"><p className="pull">{c.closing.body}</p></div></section>
+      {c.rows.map((row, i) => (
+        <Section key={row.title} title={row.title} lede={row.desc} band={i % 2 === 1}>
+          <ul className="map">
+            {portfolio.filter((p) => p.division === row.title.toLowerCase()).map((p) => (
+              <li key={p.slug}><Link href={p.href}><b>{p.name}</b><span>{p.statusLabel} · {p.line}</span></Link></li>
+            ))}
+          </ul>
+          <p className="dv-more"><Link href={row.cta.href} className="btn">{sentence(row.cta.label)}</Link></p>
+        </Section>
+      ))}
     </>
   );
 }

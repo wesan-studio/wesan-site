@@ -69,25 +69,6 @@ export type NewsBodyBlock =
   | { kind: 'quote'; content: string }
   | { kind: 'list'; content: string[] };
 
-export interface Role {
-  slug: string;
-  div: 'SFT' | 'STU';
-  team: string;
-  product: string;
-  name: string;
-  desc: string;
-  where: string;
-  type: string;
-  lede: string;
-  responsibilities: string[];
-  firstSixMonths: string[];
-  requirements: string[];
-  niceToHave: string[];
-  comp: string;
-  reportingTo: string;
-  teamMeta: string;
-}
-
 export type Division = 'WESAN' | 'SOFTWARE' | 'STUDIO';
 
 export interface NewsItem {
@@ -168,13 +149,11 @@ export interface ContentBundle {
     home: HomeContent;
     mission: MissionContent;
     now: NowContent;
-    careers: CareersIndexContent;
     contact: ContactContent;
     newsroomIndex: NewsroomIndexContent;
     newsroomDetail: NewsroomDetailLabels;
   } & Record<string, unknown>;
   collections: {
-    careers: Role[];
     newsroom: NewsItem[];
     products: ProductPage[];
   };
@@ -236,28 +215,6 @@ export interface NowContent {
   convention: string;
 }
 
-export interface CareersIndexContent {
-  head: SectionHeadCopy;
-  whatYouGet: {
-    eyebrow: string;
-    title: string;
-    paragraphs: string[];
-  };
-  detail: {
-    telemetryLabels: [string, string, string, string];
-    responsibilitiesHead: SectionHeadCopy;
-    firstSixHead: SectionHeadCopy;
-    requirementsLabel: string;
-    niceLabel: string;
-    compHead: SectionHeadCopy;
-    applyHead: SectionHeadCopy;
-    applyBody: string;
-    applyChecklist: string[];
-    applyFooter: string;
-    otherHead: SectionHeadCopy;
-  };
-}
-
 export interface ContactContent {
   head: SectionHeadCopy;
   channels: { label: string; addr: string; hint: string }[];
@@ -305,15 +262,6 @@ export const getContent = cache(async (lang: Lang = 'en'): Promise<ContentBundle
 });
 
 // --- Helpers ---
-
-export async function getRole(slug: string, lang: Lang = 'en'): Promise<Role | undefined> {
-  const content = await getContent(lang);
-  return content.collections.careers.find((r) => r.slug === slug);
-}
-
-export async function getRoles(lang: Lang = 'en'): Promise<Role[]> {
-  return (await getContent(lang)).collections.careers;
-}
 
 export async function getNewsItem(slug: string, lang: Lang = 'en'): Promise<NewsItem | undefined> {
   const content = await getContent(lang);

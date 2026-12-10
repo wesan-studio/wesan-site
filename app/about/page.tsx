@@ -2,7 +2,9 @@ import Link from 'next/link';
 import { Icon } from '../_components/icons';
 import { PageHead, Section, Terms } from '../_components/page-head';
 import { SatinMark } from '../_components/satin-mark';
+import { ACTIVITY } from '@/lib/activity';
 import { getContent } from '@/lib/content';
+import { getPortfolio } from '@/lib/portfolio';
 import { label } from '@/lib/text';
 import { pageMeta } from '@/lib/meta';
 
@@ -18,12 +20,23 @@ interface AboutContent {
   };
   story: { head: { title: string }; timeline: [string, string][] };
   governance: { head: { title: string }; cards: [string, string][] };
-  numbers: { eyebrow: string; items: { label: string; value: number }[] };
+  numbers: { title: string };
+  careers: { title: string; body: string; cta: string };
 }
 
 export default async function AboutPage() {
   const c = ((await getContent()).pages.about as unknown) as AboutContent;
   const last = c.story.timeline.length - 1;
+  // Counted from the portfolio and the weekly work data, so the numbers move with the site.
+  const portfolio = await getPortfolio();
+  const live = portfolio.filter((p) => p.status === 'live').length;
+  const commits = ACTIVITY.products.reduce((n, p) => n + p.weekly.reduce((a, b) => a + b, 0), 0);
+  const figures: [string, string][] = [
+    ['1', 'Person'],
+    [String(live), 'Products live'],
+    [String(portfolio.length - live), 'In development or on the way'],
+    [commits.toLocaleString('en-GB'), `Commits in ${ACTIVITY.weeks.length} weeks`],
+  ];
 
   return (
     <>
@@ -62,10 +75,14 @@ export default async function AboutPage() {
         <Terms items={c.governance.cards.map(([h, b]) => [label(h), b] as const)} />
       </Section>
 
-      <Section title={label(c.numbers.eyebrow.replace(' · ', ', '))} band>
+      <Section title={c.numbers.title} band>
         <dl className="figures">
-          {c.numbers.items.map((n) => <div key={n.label}><dd>{n.value}</dd><dt>{label(n.label.replace(' · ', ', '))}</dt></div>)}
+          {figures.map(([value, what]) => <div key={what}><dd>{value}</dd><dt>{what}</dt></div>)}
         </dl>
+      </Section>
+
+      <Section title={c.careers.title} lede={c.careers.body} id="careers">
+        <Link href="/contact?topic=general#write" className="btn solid">{c.careers.cta}</Link>
       </Section>
     </>
   );

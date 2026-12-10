@@ -188,10 +188,6 @@
             "label": "Newsroom"
           },
           {
-            "href": "/careers",
-            "label": "Careers"
-          },
-          {
             "href": "/contact",
             "label": "Contact"
           }
@@ -207,10 +203,6 @@
           {
             "href": "/reports",
             "label": "Field reports"
-          },
-          {
-            "href": "/calendar",
-            "label": "Calendar"
           },
           {
             "href": "/trust",
@@ -510,66 +502,6 @@
       "sign": "- Can Akyuz · London · October 2026",
       "convention": "This page follows the <a class=\"link\" href=\"https://nownownow.com\" target=\"_blank\" rel=\"noreferrer\">/now page</a> convention. One per month, no more."
     },
-    "careers": {
-      "head": {
-        "num": "01",
-        "label": "WORK AT WESAN",
-        "title": "There are a few people we're quietly looking for.",
-        "sub": "Wesan is small on purpose. We post a role only when we know exactly who we want to fill it - the team, the division, the work in the first six months, and what success looks like."
-      },
-      "whatYouGet": {
-        "eyebrow": "WHAT YOU'LL GET",
-        "title": "A 10-year runway.<br />A small team.<br />A problem worth your decade.",
-        "paragraphs": [
-          "Compensation that reflects seniority, not stage. Real ownership in the division you join, not just in the holding.",
-          "Healthcare and parental leave the way they should be: paid, generous, never a negotiation.",
-          "And - the part you'll feel most - a working week that isn't structured around looking busy."
-        ]
-      },
-      "detail": {
-        "telemetryLabels": [
-          "DIVISION",
-          "TEAM",
-          "COMMITMENT",
-          "BASE"
-        ],
-        "responsibilitiesHead": {
-          "num": "01",
-          "label": "THE WORK",
-          "title": "What this role owns."
-        },
-        "firstSixHead": {
-          "num": "02",
-          "label": "FIRST SIX MONTHS",
-          "title": "A real plan, not a wish.",
-          "sub": "What success looks like, broken down by month, so you and we both know what we are agreeing to."
-        },
-        "requirementsLabel": "REQUIREMENTS",
-        "niceLabel": "NICE TO HAVE · NOT REQUIRED",
-        "compHead": {
-          "num": "03",
-          "title": "COMPENSATION · TEAM · REPORTING"
-        },
-        "applyHead": {
-          "num": "04",
-          "label": "HOW TO APPLY",
-          "title": "One email. Five steps."
-        },
-        "applyBody": "Send a short note to <span class=\"mono\" style=\"color: var(--ink)\">wesan.co/contact</span> with the subject line <em>\"Application · {{name}}\"</em>. Include:",
-        "applyChecklist": [
-          "Who you are, in three sentences.",
-          "Three things you have shipped, with links.",
-          "What you would want to build at Wesan in your first year.",
-          "The dumbest thing you would change about Meltir / Levios AI / Dante / Studio (pick one)."
-        ],
-        "applyFooter": "WE READ EVERY ONE. REPLY WITHIN ONE WEEK, EVEN IF THE ANSWER IS NO.",
-        "otherHead": {
-          "num": "05",
-          "label": "OTHER OPEN ROLES",
-          "title": "Four more, in case this one isn't yours."
-        }
-      }
-    },
     "contact": {
       "head": {
         "num": "01",
@@ -750,33 +682,20 @@
         ]
       },
       "numbers": {
-        "eyebrow": "WESAN BY THE NUMBERS · JUNE 2026",
-        "items": [
-          {
-            "label": "DIVISIONS · PLANNED",
-            "value": 3
-          },
-          {
-            "label": "PRODUCTS · IN BUILD",
-            "value": 3
-          },
-          {
-            "label": "PEOPLE",
-            "value": 1
-          },
-          {
-            "label": "YEARS · OPERATING",
-            "value": 0
-          }
-        ]
+        "title": "Wesan in numbers"
+      },
+      "careers": {
+        "title": "Working here",
+        "body": "Wesan is one person and is not hiring yet. If you want to build long-horizon software with us, introduce yourself: who you are, and two things you have built.",
+        "cta": "Introduce yourself"
       }
     },
     "divisions": {
       "head": {
         "num": "01",
         "label": "OUR DIVISIONS",
-        "title": "Two divisions today. One standard.",
-        "sub": "Each division runs on its own timescale. What they share is the room in which they were started, and the patience we ask of them."
+        "title": "Two divisions. One standard.",
+        "sub": "Software makes the apps and tools; Studio makes the games. Every product keeps its own name."
       },
       "rows": [
         {
@@ -842,11 +761,7 @@
           "alt": true,
           "mediaSide": "left"
         }
-      ],
-      "closing": {
-        "eyebrow": "ORDER · INTENTIONAL",
-        "body": "Software first because its products reach people every day. Studio beside it, because its games already do."
-      }
+      ]
     },
     "software": {
       "hero": {
@@ -1337,47 +1252,6 @@
       "ctaHref": "/newsroom",
       "ctaLabel": "Newsroom"
     },
-    "calendar": {
-      "head": {
-        "num": "01",
-        "label": "CALENDAR · PUBLIC EVENTS",
-        "title": "The things we do in public.",
-        "sub": "Wesan is quiet by design. When we do show up - to give a talk, run a demo, or publish a report - it goes here, in advance."
-      },
-      "events": [
-        {
-          "when": "TBD",
-          "weekday": "-",
-          "time": "-",
-          "where": "TBD",
-          "type": "SHOWING",
-          "title": "Wesan Studio · the next two games",
-          "who": "Wesan Studio",
-          "lede": "The studio has three games live: Empire Inc., Block Forge and BidBunch. Okey 101 Arena and Backgammon Arena come next; their release dates go here once they are set.",
-          "cta": "-",
-          "status": "NOT YET"
-        },
-        {
-          "when": "2027.04.15",
-          "weekday": "THU",
-          "time": "09:00 UTC+3",
-          "where": "PUBLISHED ONLINE",
-          "type": "REPORT",
-          "title": "First annual field reports · year 2026",
-          "who": "All divisions",
-          "lede": "The first annual field reports drop. One for Wesan as a whole. No event, just publishing. Read them in your own time.",
-          "cta": "REMIND ME",
-          "status": "SCHEDULED"
-        }
-      ],
-      "footnote": "FOUR EVENTS · 2026 · ARCHIVE BEGINS 2027",
-      "speakBlock": {
-        "eyebrow": "SOMETHING WE FORGOT?",
-        "title": "If you'd like us to speak at your event -",
-        "body": "We don't speak at conferences with a paid stage, sponsored panels, or ten-minute keynotes - but if your event has a real audience and an hour for a real conversation, write to us.",
-        "email": "general"
-      }
-    },
     "reports": {
       "head": {
         "num": "01",
@@ -1452,6 +1326,41 @@
         "eyebrow": "WHEN A REPORT DROPS",
         "title": "You can be the first to read it.",
         "body": "We don't run a newsletter. Each report is announced in our newsroom on the day it drops. No reminders, no follow-ups - one signal, on one day a year."
+      },
+      "dates": {
+        "title": "Public dates",
+        "sub": "When Wesan shows up in public, to publish a report or ship something worth a date, it goes here in advance.",
+        "events": [
+          {
+            "when": "TBD",
+            "weekday": "-",
+            "time": "-",
+            "where": "TBD",
+            "type": "SHOWING",
+            "title": "Wesan Studio · the next two games",
+            "who": "Wesan Studio",
+            "lede": "The studio has three games live: Empire Inc., Block Forge and BidBunch. Okey 101 Arena and Backgammon Arena come next; their release dates go here once they are set.",
+            "cta": "-",
+            "status": "NOT YET"
+          },
+          {
+            "when": "2027.04.15",
+            "weekday": "THU",
+            "time": "09:00 UTC+3",
+            "where": "PUBLISHED ONLINE",
+            "type": "REPORT",
+            "title": "First annual field reports · year 2026",
+            "who": "All divisions",
+            "lede": "The first annual field reports drop. One for Wesan as a whole. No event, just publishing. Read them in your own time.",
+            "cta": "REMIND ME",
+            "status": "SCHEDULED"
+          }
+        ]
+      },
+      "speak": {
+        "title": "If you'd like us to speak at your event.",
+        "body": "We don't speak at conferences with a paid stage, sponsored panels, or ten-minute keynotes - but if your event has a real audience and an hour for a real conversation, write to us.",
+        "topic": "general"
       }
     },
     "trust": {
@@ -1996,115 +1905,6 @@
     }
   },
   "collections": {
-    "careers": [
-      {
-        "slug": "senior-designer-dante",
-        "div": "SFT",
-        "team": "DANTE",
-        "product": "Dante",
-        "name": "Senior Designer",
-        "desc": "Information design, dense screens, the patience to make six trackers feel like one tool. SwiftUI on iOS.",
-        "where": "Remote OK · English or Turkish",
-        "type": "FULL-TIME",
-        "lede": "Dante is an all-in-one daily tracker. You will own how six different domains - tasks, workouts, nutrition, spending, supplements, habits - share one home screen without feeling like six different apps.",
-        "responsibilities": [
-          "Own information design across all six modules. One mental model, six surfaces.",
-          "Lead the iOS widget design - what one glance shows about today.",
-          "Run weekly self-use sessions: we use Dante every day, find what's wrong, fix it the next morning.",
-          "Design with the iPad in mind - same data, bigger surface.",
-          "Write the design notes that go to TestFlight users with every build."
-        ],
-        "firstSixMonths": [
-          "Month 1: use Dante daily for two weeks. List every grievance.",
-          "Month 2-3: redesign the daily-review screen. Land before the App Store submission.",
-          "Month 4-5: design the iPad-native layout - drag-to-reorder, multi-column.",
-          "Month 6: present a writeup of \"how to design an all-in-one without feeling bloated\"."
-        ],
-        "requirements": [
-          "5+ years in product design, with at least 2 on a consumer iOS app.",
-          "SwiftUI literate - comfortable handing off interaction details that survive implementation.",
-          "Dense-data design instincts - health, finance, productivity apps.",
-          "Writes well. We will ask for a writing sample."
-        ],
-        "niceToHave": [
-          "Knows iPad gestures and Apple Pencil intimately.",
-          "Has shipped a feature where the win was something the user did NOT see."
-        ],
-        "comp": "Senior design band, structured as runway. Equity in Dante as it forms.",
-        "reportingTo": "Founder",
-        "teamMeta": "Software · Dante · solo development (you'd be #2)"
-      },
-      {
-        "slug": "game-director",
-        "div": "STU",
-        "team": "STUDIO",
-        "product": "Wesan Studio",
-        "name": "Game Director",
-        "desc": "You've directed a shipped game. Indie or AA scale. Hire the team, set the vision, take the time.",
-        "where": "When Studio forms · TBD",
-        "type": "FULL-TIME",
-        "lede": "You will lead Project 01 - a narrative game set in a fictional Anatolian coastal town. You will pick the engine, hire the team of six, and you will own the calendar. The studio is funded for the long horizon; the only deadline is that the game is good.",
-        "responsibilities": [
-          "Set the creative vision for Project 01. Write the design pillars; defend them when they get pushed on.",
-          "Hire the other five team members - writer, technical artist, programmer, environment artist, composer.",
-          "Run the project end-to-end: from vertical slice in Q4 2026 to release in 2028.",
-          "Be the public face of the studio when the time comes - interviews, festival showings, the things directors do."
-        ],
-        "firstSixMonths": [
-          "Month 1-2: meet every potential team member; read every shortlisted writer; pick the engine.",
-          "Month 3-4: write the design pillars; lock the protagonist and the opening hour.",
-          "Month 5-6: vertical slice for the Q4 prototype showing - one location, one hour, end-to-end."
-        ],
-        "requirements": [
-          "You've directed a shipped game. Indie or AA scale. We don't care about the budget; we care that you finished it.",
-          "You can hire the right people, defend the calendar, and say no to feature creep with grace.",
-          "You read books and watch films outside your medium. We will talk about them in the interview.",
-          "Comfortable working on-site in London."
-        ],
-        "niceToHave": [
-          "You have worked across genres. Narrative is the form, but the craft is broader.",
-          "You speak Turkish, or are eager to."
-        ],
-        "comp": "Senior creative compensation, structured as a 5-year commitment. Real equity in Wesan Studio.",
-        "reportingTo": "Founder, Wesan",
-        "teamMeta": "Studio · forming · target team of 6"
-      },
-      {
-        "slug": "technical-artist",
-        "div": "STU",
-        "team": "STUDIO",
-        "product": "Wesan Studio",
-        "name": "Technical Artist",
-        "desc": "Shaders, lighting, tooling. You bridge the engineering and art rooms and you actually like both.",
-        "where": "When Studio forms · TBD",
-        "type": "FULL-TIME",
-        "lede": "You sit between the engine programmers and the environment artists. You build the tools that let the art team work fast, you write the shaders that make the world look like itself, and you keep both rooms speaking to each other.",
-        "responsibilities": [
-          "Own the shader library and lighting pipeline for Project 01.",
-          "Build content tools for the art team: level editor extensions, asset-pipeline guards, validation passes.",
-          "Run weekly art reviews with the director and lead artist. Translate art notes into engineering work.",
-          "Profile and optimise the rendering pipeline. Hit the perf budget on target hardware."
-        ],
-        "firstSixMonths": [
-          "Month 1-2: stand up the shader library. Pipe one full location through the lighting model.",
-          "Month 3-4: ship v1 of the art-team tooling. Reduce iteration time by 50%.",
-          "Month 5-6: hit the vertical-slice perf budget on the target console + Mac."
-        ],
-        "requirements": [
-          "5+ years as a TA or graphics engineer on shipped games.",
-          "Shader work (HLSL, GLSL, Slang, take your pick). Lighting model expertise.",
-          "Comfortable in C++ engine code AND in art tools (Houdini, Substance, Blender).",
-          "You enjoy the tooling part. You think a good tool is its own reward."
-        ],
-        "niceToHave": [
-          "Custom engine experience (we are choosing the engine in month 2).",
-          "Worked on narrative games before - you know how light tells a story."
-        ],
-        "comp": "Senior craft compensation. Equity in Wesan Studio.",
-        "reportingTo": "Game Director",
-        "teamMeta": "Studio · forming · target team of 6"
-      }
-    ],
     "newsroom": [
       {
         "slug": "meltir-5",

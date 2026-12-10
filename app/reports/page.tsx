@@ -14,7 +14,12 @@ interface ReportsContent {
   archiveHead: { title: string; sub: string };
   archive: [string, string, string, string, string, string][];
   subscribeBlock: { title: string; body: string };
+  dates: { title: string; sub: string; events: { when: string; title: string; lede: string; status: string }[] };
+  speak: { title: string; body: string; topic: string };
 }
+
+// A date already set has its blade filled in the way a planned step has not.
+const dated = (when: string) => /^\d/.test(when);
 
 export default async function ReportsPage() {
   const c = ((await getContent()).pages.reports as unknown) as ReportsContent;
@@ -37,6 +42,26 @@ export default async function ReportsPage() {
 
       <Section title={c.subscribeBlock.title} lede={c.subscribeBlock.body}>
         <Link href="/newsroom" className="btn">Newsroom</Link>
+      </Section>
+
+      {/* The calendar lives here now: the report is most of what Wesan does in public. */}
+      <Section title={c.dates.title} lede={c.dates.sub} id="dates" band>
+        <ol className="dates">
+          {c.dates.events.map((e) => (
+            <li key={e.title} data-done={dated(e.when) || undefined}>
+              <i aria-hidden="true" />
+              <div>
+                <p className="dates-when">{dated(e.when) ? e.when : 'No date yet'}, {label(e.status)}</p>
+                <h3 className="h-2">{e.title}</h3>
+                <p className="lead">{e.lede}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section title={c.speak.title} lede={c.speak.body}>
+        <a href={`/contact?topic=${c.speak.topic}#write`} className="btn">Write to us</a>
       </Section>
     </>
   );

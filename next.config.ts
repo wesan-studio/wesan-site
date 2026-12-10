@@ -8,15 +8,29 @@ const gone: [string, string][] = [
   ["/software/levios", "/software/levios-ai"],
   ["/newsroom/friday-v018", "/newsroom"],
   ["/newsroom/notch-public-beta", "/newsroom"],
-  ["/research/friday-competition", "/research"],
   ["/studio/parcel-sorter", "/studio"],
   ["/studio/echo-chase", "/studio"],
   ["/studio/luma-worlds", "/studio"],
 ];
 
+/* Pages folded into another or taken down for good: the old address goes to where its content lives now. */
+const moved: [string, string][] = [
+  ["/calendar", "/reports#dates"],
+  ["/careers", "/about#careers"],
+  ["/careers/:slug", "/about#careers"],
+  ["/industries", "/about"],
+  ["/newsroom/industries-announced", "/newsroom"],
+  ["/newsroom/wesan-studio-forming", "/newsroom"],
+  ["/research", "/newsroom"],
+  ["/research/:slug", "/newsroom"],
+];
+
 const nextConfig: NextConfig = {
   async redirects() {
-    return gone.map(([source, destination]) => ({ source, destination, permanent: false }));
+    return [
+      ...gone.map(([source, destination]) => ({ source, destination, permanent: false })),
+      ...moved.map(([source, destination]) => ({ source, destination, permanent: true })),
+    ];
   },
 };
 

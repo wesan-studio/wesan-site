@@ -8,18 +8,16 @@ export interface MapGroup { name: string; entries: MapEntry[] }
    already gone from those collections (lib/content.ts). */
 const COMPANY: MapEntry[] = [
   { path: '/', name: 'Home', note: 'The front door' },
-  { path: '/about', name: 'About', note: 'The founder, the story, the structure' },
+  { path: '/about', name: 'About', note: 'The founder, the story, working here' },
   { path: '/mission', name: 'Mission', note: 'What we mean by "the next century"' },
   { path: '/now', name: 'Now', note: 'What is happening this month' },
-  { path: '/divisions', name: 'Divisions', note: 'Software and Studio side by side' },
-  { path: '/careers', name: 'Careers', note: 'Not hiring yet; introduce yourself' },
+  { path: '/divisions', name: 'Divisions', note: 'Software and Studio, in one index' },
   { path: '/contact', name: 'Contact', note: 'General, press, partners and security' },
 ];
 
 const REPORTING: MapEntry[] = [
   { path: '/newsroom', name: 'Newsroom', note: 'Every release, newest first' },
-  { path: '/reports', name: 'Field reports', note: 'Annual, every April' },
-  { path: '/calendar', name: 'Calendar', note: 'Public dates, announced in advance' },
+  { path: '/reports', name: 'Field reports', note: 'Annual, every April, and the public dates' },
   { path: '/investors', name: 'Investors', note: 'How the work is funded' },
 ];
 
