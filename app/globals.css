@@ -190,7 +190,7 @@ li { margin-bottom: 6px; }
 /* The mark is the Wesan W. A CSS mask paints it in --ink, so it reads dark on the light theme
    and light on the dark one. */
 .brand-mark { display: block; flex: none; background: var(--ink); -webkit-mask: url(/brand/mark-small.svg) center / contain no-repeat; mask: url(/brand/mark-small.svg) center / contain no-repeat; }
-.brand-word { display: block; flex: none; height: 20px; aspect-ratio: 2004.43 / 386.39; background: var(--ink); -webkit-mask: url(/brand/wesan-wordmark.svg) center / contain no-repeat; mask: url(/brand/wesan-wordmark.svg) center / contain no-repeat; }
+.brand-word { display: block; flex: none; height: 20px; aspect-ratio: 1980.43 / 386.39; background: var(--ink); -webkit-mask: url(/brand/wesan-wordmark.svg) center / contain no-repeat; mask: url(/brand/wesan-wordmark.svg) center / contain no-repeat; }
 .foot-mark .brand-word { height: 24px; }
 .brand-mark.full { -webkit-mask-image: url(/brand/mark-black.svg); mask-image: url(/brand/mark-black.svg); }
 
