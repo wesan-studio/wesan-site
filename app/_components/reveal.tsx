@@ -12,6 +12,8 @@ interface RevealProps {
   href?: string;
   /** Play on page load from CSS alone (the hero), instead of when the heading scrolls into view. */
   onLoad?: boolean;
+  /** Words set slanted at the W's angle (matched without their punctuation). */
+  accent?: string[];
 }
 
 interface Word { text: string; br: boolean; line: number }
@@ -37,7 +39,7 @@ function lastWord(w: string) {
  * visible: the heading is only held down when script runs, motion is allowed and the heading is still
  * below the screen, so nothing is ever left hidden. The hero plays from CSS on load instead.
  */
-export function Reveal({ text, as: Tag = 'h2', className, href, onLoad = false }: RevealProps) {
+export function Reveal({ text, as: Tag = 'h2', className, href, onLoad = false, accent }: RevealProps) {
   const ref = useRef<HTMLElement>(null);
   const words = split(text);
   const [lines, setLines] = useState<number[] | null>(null);
@@ -76,7 +78,7 @@ export function Reveal({ text, as: Tag = 'h2', className, href, onLoad = false }
       {w.br && <br />}
       {i > 0 && !w.br && ' '}
       <span className="rv-w" style={{ '--l': onLoad ? w.line : lines?.[i] ?? 0 } as CSSProperties}>
-        <span className="rv-i">{i === words.length - 1 ? lastWord(w.text) : w.text}</span>
+        <span className="rv-i">{accent?.includes(w.text.replace(/[^\p{L}\p{N}]/gu, '')) ? <span className="slant">{w.text}</span> : i === words.length - 1 ? lastWord(w.text) : w.text}</span>
       </span>
     </Fragment>
   ));

@@ -1,5 +1,4 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { SmoothTab } from './smooth-tab';
 import { BIDS, REEL, RETRIEVAL, WAKE_WORD, logPosition } from '@/lib/measured';
 
 const vars = (v: Record<string, number>) => v as CSSProperties;
@@ -75,7 +74,3 @@ export const CASES: Record<string, ReactNode> = {
     </Case>
   ),
 };
-
-export function Measured({ names }: { names: Record<string, string> }) {
-  return <SmoothTab label="Measurements" items={Object.entries(CASES).map(([id, content]) => ({ id, title: names[id] ?? id, content }))} />;
-}

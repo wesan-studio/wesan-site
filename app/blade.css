@@ -105,18 +105,7 @@ main { overflow-wrap: anywhere; }
 }
 @media (prefers-reduced-motion: reduce) { .blade, .blade-cut, .blade-face, .week i { transition: none; } }
 
-/* ── Measured ── */
-.tabs-list { position: relative; display: inline-flex; max-width: 100%; overflow: hidden; }
-.tabs-list button, .tabs-overlay span { flex: none; min-height: 44px; padding: 0 22px; border: 0; background: transparent; color: var(--ink-3); font: 550 15px/44px var(--font-sans); letter-spacing: -0.005em; white-space: nowrap; }
-.tabs-list button { transition: color 150ms ease; }
-.tabs-list button:hover { color: var(--ink); }
-.tabs-list button:focus-visible { outline-offset: -3px; }
-.tabs-overlay { position: absolute; inset: 0; display: flex; pointer-events: none; background: var(--ink); }
-.tabs-overlay span { color: var(--paper); }
-.tabs-view { margin-top: 20px; overflow: hidden; touch-action: pan-y; border-top: 1px solid var(--rule-strong); }
-.tabs-view[data-dragging] { cursor: grabbing; user-select: none; }
-.tabs-track { display: flex; will-change: transform; }
-.tabs-panel { outline: none; }
+/* ── Measured (a product page's case) ── */
 .m-case { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); padding: 48px 0 8px; }
 .m-copy h3 { font-family: var(--font-display); font-weight: 600; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.12; letter-spacing: -0.03em; text-wrap: balance; }
 .m-copy p { margin-top: 16px; line-height: 1.6; color: var(--ink-2); max-width: 44ch; }
@@ -132,8 +121,6 @@ main { overflow-wrap: anywhere; }
 .m-cells [data-hit] { background: var(--ink-4); }
 .m-row:last-child .m-cells [data-hit] { background: linear-gradient(90deg, light-dark(#2f4446, #fffdf6), light-dark(#0c1719, #cdbd9b)); }
 @media (max-width: 860px) {
-  .tabs-list { display: flex; overflow-x: auto; scrollbar-width: none; }
-  .tabs-list button, .tabs-overlay span { padding: 0 14px; }
   .m-case { grid-template-columns: minmax(0, 1fr); padding: 32px 0 8px; }
 }
 

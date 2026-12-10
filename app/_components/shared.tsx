@@ -7,13 +7,13 @@ import { Icon } from './icons';
 import { useContent } from '@/lib/content-provider';
 import type { NavLink } from '@/lib/content';
 
-export function Wordmark({ size = 18 }: { size?: number }) {
+/** The wordmark: the W and ESAN in Archivo leant at the mark's 17.7 degrees (public/brand/wesan-wordmark.svg),
+    drawn in the ink as a mask so it follows the theme. */
+export function Wordmark() {
   const brand = useContent().common.brand;
-  const mark = size + 10;
   return (
-    <Link href="/" className="nav-mark">
-      <span className="brand-mark" style={{ width: mark * 1.25, height: mark }} aria-hidden="true" />
-      <span className="word">{brand}</span>
+    <Link href="/" className="nav-mark" aria-label={brand}>
+      <span className="brand-word" aria-hidden="true" />
     </Link>
   );
 }
@@ -155,9 +155,8 @@ export function Footer() {
     <footer className="foot">
       <div className="foot-inner">
         <div>
-          <Link href="/" className="foot-mark">
-            <span className="brand-mark" style={{ width: 35, height: 28 }} aria-hidden="true" />
-            <span className="word">{c.common.brand}</span>
+          <Link href="/" className="foot-mark" aria-label={c.common.brand}>
+            <span className="brand-word" aria-hidden="true" />
           </Link>
           <p style={{ color: 'var(--ink-3)', fontSize: '14px', maxWidth: '300px', marginBottom: '20px' }}>
             {f.blurb}

@@ -1,15 +1,18 @@
-# Wesan site design (identity v5: one drawing, the set's voice)
+# Wesan site design (identity v5: one drawing, three voices, one story)
 
-wesan.co takes the feel of the Wesan Instagram set, not its layout. The page is one continuous drawing on a near-black ground: a live contour map behind everything, two long hairline rails at the frame's inset, full-width hairlines that divide the page with mono labels on them and crop marks where they cross. Over it, the set's voice: giant Inter Tight headlines that end on a period in the product's colour, mono labels with wide tracking, ivory ink, and real product screens floating as tilted cards. The page is not a stack of Instagram tiles: no section sits in a closed box, not every heading is giant, not every screen is tilted. Every Wesan product site uses the same system and adds only its accent and its own imagery.
+wesan.co takes the feel of the Wesan Instagram set, not its layout. The page is one continuous drawing on a near-black ground: a live contour map behind everything, two long hairline rails at the frame's inset, full-width hairlines that divide the page with crop marks where they cross. Over it, three voices with clear jobs: Archivo carries the strong display moments with the stance of the W, Inter Tight states the facts, JetBrains Mono counts. Real product screens float as tilted cards. The home page is told as one scrolled story, not a stack of sections: one giant moment, then everything a size down. Every Wesan product site uses the same system and adds only its accent and its own imagery.
 
 ## Shared with every Wesan product site
 
-- **Type:** Inter Tight for everything, sentence case. Headlines are 700 with tight tracking (`.h-display` and the page opening at -0.055em and line height 0.95, `.h-1` -0.05em, `.h-2` -0.04em). Ledes are 500 at -0.015em, body 400 at -0.01em. JetBrains Mono, uppercase, letter spacing 0.14em, is the label voice (`.lbl`): corner labels, the nav, footer headings, dates and meta lines.
+- **Type, three voices:**
+  - **Archivo, the strong voice** (`--font-strong`, OFL, Omnibus-Type; the variable files subset to Latin in `app/fonts/archivo/` with `OFL.txt`, loaded by `next/font/local`; width 62 to 125, weight 100 to 900): the hero headline and the big chapter and product headings, chosen for the stance of the W mark. Width and weight step down with the hierarchy. The hero is the one wide and heavy moment, width 125 and weight 800 at -0.03em, so two short lines hold the whole measure with the W's breadth (width 112 on a phone, where 125 would break the lines). The product names are 112 and 750, still wide but a size down, `clamp(44px, 5vw, 86px)`. Chapter titles are 100 and 700 at up to 66px. The statement band repeats the hero's lines, so it takes the hero's 125 and 800. A word may lean at the W's angle (`.slant`): Archivo's italic, drawn at 10 degrees, leant a further 7.7 so the angle is the mark's 17.7 and echoes the wordmark. Twice on the home page, no more: `*Useful*` in the hero and `What we are *building*`.
+  - **Inter Tight, the fact:** body, UI, ledes, smaller headings (the index names, Now's part headings) and the reading passages: the manifesto at 500, up to 52px, -0.03em, and the founder's letter at 500, up to 42px. Archivo at 400 was tried on the manifesto and read the same but looser; keeping the display voice for the big moments keeps it strong. Headlines elsewhere on the site are Inter Tight 700 with tight tracking (`.h-display` and the page opening at -0.055em and line height 0.95, `.h-1` -0.05em, `.h-2` -0.04em). Ledes are 500 at -0.015em, body 400 at -0.01em. Links in the body are Inter Tight 550 with a hairline under them (`.tlink` on the home page).
+  - **JetBrains Mono, the count:** numbers (the proof figures, the commit count, dates, response times, a frame's `01/03`) and the few labels that are real: the nav, footer headings, the hero kicker, the lockup row. Not every hairline carries a label any more.
 - **The period:** a headline ends on a period coloured `--p` (the product's accent) or, on Wesan's own pages, `--dot` (`#22c55e`, the colour the Instagram profile ends on). `app/_components/dot.tsx` colours a period that is already there and adds one, hidden from screen readers, after a title that ends on a letter or a figure.
 - **Shape:** 6px radius (`--r`) for buttons, inputs and switches; 12px (`--r-lg`) for panels; status pills are full round. The grid's own pieces (the nav search, the burger, rules, crop marks) are square.
 - **Lines:** hairlines (`--rule`, `--rule-strong`, `--frame-line` `rgba(184,189,194,0.42)`) instead of shadows on flat surfaces. Shadows belong only to things that float: product screens (`--float-shadow`, the set's two shadows scaled: `0 52px 104px rgba(0,0,0,.6), 0 18px 36px rgba(0,0,0,.4)`) and the blades on a product page (`--card-shadow`).
-- **Nav:** the top line of the grid, 64px, sticky. No bar: the W and `WESAN`, mono links and the search sit on the ground; the bottom edge is the grid's first hairline, the rails run through it and a crop mark sits on each crossing. The current page is underlined with a hairline. Search and the burger are square hairline boxes. Once the page scrolls under it, a veil of the ground at 62% with a 14px blur keeps it readable.
-- **Footer:** the lockup, one line about the company, link columns under mono headings, then the copyright and the `auto / light / dark` switch.
+- **Nav:** the top line of the grid, 64px, sticky. No bar: the wordmark (the W and ESAN in Archivo leant at the mark's 17.7 degrees, `public/brand/wesan-wordmark.svg`, drawn in the ink as a mask so it follows the theme, 20px high), mono links and the search sit on the ground; the bottom edge is the grid's first hairline, the rails run through it and a crop mark sits on each crossing. The current page is underlined with a hairline. Search and the burger are square hairline boxes. Once the page scrolls under it, a veil of the ground at 62% with a 14px blur keeps it readable.
+- **Footer:** the wordmark at 24px, one line about the company, link columns under mono headings, then the copyright and the `auto / light / dark` switch.
 - **Buttons:** 42px, Inter Tight 550. Solid is ink on the ground, outline is a hairline. Press moves 1px, the arrow slides 3px.
 
 ## Themes
@@ -34,36 +37,32 @@ The light theme is the same composition printed on paper: each photographic text
 Three tokens in `app/post.css` hold it, shared by the nav, the home page and every opening: `--rail` (the set's 36px inset on 1080, `clamp(8px, 2.6vw, 40px)`), `--pad-x` (the content edge beside the rail, the set's 80px margin scaled, centred past 1720px) and `--tick` (the arm of a crop mark, 9px, 6px on a phone).
 
 - **Rails:** two 1px `--frame-line` verticals at `--rail` from each side, the height of the home page and through the nav.
-- **Rules:** a section starts on a hairline the full width of the screen (`Rule` in `app/page.tsx`), with its label under it at the content edge: `N° 04 · In review` on the left, `04 / 11` on the right. A crop mark, a small cross in `--ink-3`, sits where the rule crosses each rail.
-- **Labels:** JetBrains Mono, uppercase, 0.14em, `clamp(11px, 0.98vw, 15px)`, `--label`. They are decoration and hidden from assistive technology.
-- **The lockup row:** `W WESAN` and the bio line `Practical AI · Useful software` sit on a rule at the foot of the hero and at the end of the page.
+- **Rules:** a chapter starts on a hairline the full width of the screen (`Rule` in `app/page.tsx`). A crop mark, a small cross in `--ink-3`, sits where the rule crosses each rail; on the home page the thread lights the left one in `--ink` as it passes. Rules carry no labels on the home page.
+- **Labels:** JetBrains Mono, uppercase, 0.14em, `clamp(11px, 0.98vw, 15px)`, `--label` (`.lbl`): the nav, footer headings, an opening's corners, the hero kicker, the lockup row. Decoration, hidden from assistive technology.
+- **The lockup row:** `W WESAN` and the bio line `Practical AI · Useful software` sit on a rule at the foot of every opening and at the end of the home page.
 
 ## The post (inner page openings)
 
-`app/_components/post.tsx` and `app/post.css`. Every inner page opens on a post (`PageHead`): its own texture at full strength (no veil over the picture, only a shade low in it where the words stand), the light leak and grain, the frame drawn as its four corners (crop marks, not a box), the page's number and name top left, the lockup row at the foot. It fills the screen under the nav (min 640px). The headline is giant (`clamp(44px, min(7.2vw, 12.5svh), 128px)`), then a hairline, the lede in Inter Tight 500, and the actions on the right. A product page opens on the product's name at the size of the home page's product sections with the period in its colour, its own line as the mono kicker above, and its real screens floating in the upper right (`floats.tsx`): a desktop capture behind two phones, or three phones fanned. A newsroom release about a product floats two of its screens; other pages carry the satin W in the upper right.
+`app/_components/post.tsx` and `app/post.css`. Every inner page opens on a post (`PageHead`): its own texture at full strength (no veil over the picture, only a shade low in it where the words stand), the light leak and grain, the frame drawn as its four corners (crop marks, not a box), the page's number and name top left, the lockup row at the foot. It fills the screen under the nav (min 640px). The headline is giant (`clamp(44px, min(7.2vw, 12.5svh), 128px)`), then a hairline, the lede in Inter Tight 500, and the actions on the right. A product page opens on the product's name at the opening's giant size with the period in its colour, its own line as the mono kicker above, and its real screens floating in the upper right (`floats.tsx`): a desktop capture behind two phones, or three phones fanned. A newsroom release about a product floats two of its screens; other pages carry the satin W in the upper right.
 
 ## The home page
 
-One ground, top to bottom (`app/page.tsx`, `app/home.css`):
+One story on one ground, in six chapters (`app/page.tsx`, `app/home.css`, the motion in `app/_components/story.tsx`):
 
-1. **Hero:** `Practical AI. / Useful software.` at `clamp(46px, min(10.6vw, 19svh), 196px)`, the third line of the title as the mono kicker, the lede and the two actions as mono links, the lockup row at the foot.
-2. **The focus products** (Meltir, Levios AI, Dante): each a section, the name giant with its accent period, its line as the kicker, the description, mono links to its page and stores, and its real screens laid three ways so they do not read as one template: Meltir a desk capture with two phones tilted, Levios three phones fanned on the left of the words, Dante three phones upright in a row over the name.
-3. **The quote:** the manifesto in Inter Tight 700 at up to 64px under two slanted marks, its label on a short line.
-4. **Portfolio:** an index, one hairline row per product: the number and status in mono, the name large with its period, its tagline and platforms; pointing at a row brings its screen up beside it, tilted.
-5. **Work, Measured:** the heading at section size (`clamp(42px, 6.2vw, 104px)`), the chart and the tabs straight on the ground, their labels in mono.
-6. **Progress, Newsroom:** heading on the left (sticky on desktop), a ledger on the right: mono date, the words at up to 30px, a satin mark on what is done.
-7. **The letter:** the founder's words large, the satin W beside them, the closing lockup row.
+1. **Hero, joined by its proof.** `Practical AI. / *Useful* software.` in Archivo 125/800 is the page's one giant moment: it rests at `clamp(40px, min(6vw, 11svh), 112px)` and starts 1.4 times that (`--hero-s`) on a wide screen. The third line of the title is the mono kicker, then the lede. The proof row stands under it inside the hero: the last measured result of each case in `lib/measured.ts` in mono numerals with the product's period, the product (a link to its page, where the case is drawn) and what was measured above, what it was before below. On a phone the hero also carries the one action, since the nav hides it.
+2. **The products,** Meltir, Levios AI, Dante, as one sequence of frames. Each frame: its real screens on three depth layers (the back the widest picture, a desk capture where there is one), its name in Archivo 112/750 at the one product size (`clamp(44px, 5vw, 86px)`) with its accent period, its line from the product collection, its page and store links, and `01/03` in mono. On a wide screen with motion the frames run sideways in one pinned row, screens leading; elsewhere they stand in a column. The other products follow as a quiet index under `What we are *building*`: one hairline row each, number in mono, name at up to 38px with its period, tagline, status and platforms; pointing at a row brings its screen up beside it, tilted.
+3. **The statement band:** the hero's two lines in Archivo 125/800 at up to 108px, running sideways with the focus products' screens between them. Ink and ground swapped: ivory with the paper contour drawing on the dark theme, dark with the dark drawing on paper. Decoration, hidden from assistive technology.
+4. **The manifesto** in Inter Tight 500 at up to 52px, under two slanted marks, its words lit one by one by the scroll. The ground is quiet under it: a veil of the ground in CSS, and the live lines lowered to a quarter.
+5. **Now:** `Where we are` and the focus line as a spread, then one compact index of what used to be three sections: half a year of work (the weekly chart at 120 to 180px high, the commit count in mono, the services answering), then the progress steps (satin on what is done) beside the three newsroom releases. Each part links out: the monthly note, the newsroom. A veil of the ground sits under the reading.
+6. **The letter:** the founder's words in Inter Tight 500, the satin W beside them, `Read the mission`, then the story's one action as a solid button, and the closing lockup row.
 
-Between the hero and the first product, a **proof row** (`PROOF` in `app/page.tsx`): the last measured result of each case in `lib/measured.ts` in big mono numerals with its accent period, the product and what was measured in a label above, what it was before below. Its section is the panel the hero opens into. Between Dante and the quote, the **statement band**.
+### Flow
 
-### Craft
-
-- **The panel opening.** As the proof section scrolls up it widens from the middle to the full page (`clip-path: inset(0 32%)` to `inset(0)`), a near-solid band of the ground over the contours. Scroll-driven (`animation-timeline: view()`, range `entry 0%` to `entry 90%`); full width where that is not supported and under reduced motion. Once on the page, not more.
-- **Line reveals** (`app/_components/reveal.tsx`) on the big headings only: the hero title, the product names and the section titles. Each word sits in its own clip; a line rises 0.6em into place with an opacity fade, 720ms on `--ease`, each line 70ms after the one above. The hero plays from CSS on load. The others are held down only when script runs, motion is allowed and the heading is still below the screen when the page loads; the observer's root reaches far above the screen, so a fast scroll past a heading still releases it. Without script or under reduced motion the headings are plain and visible.
-- **Tonal shifts,** three and no more: the proof panel (the ground almost solid), Measured (the contours lit, a soft ivory light screened over them) and the statement band (ink and ground swapped).
-- **The statement band:** the hero's two lines in Inter Tight 700 at up to 152px, running sideways with the focus products' screens between them, small and tilted. Ivory with the paper contour drawing on the dark theme, dark with the dark drawing on paper. 70 seconds a loop; it stops on hover and under reduced motion. Decoration, hidden from assistive technology (the words are the hero's).
-- **One action:** the hero's solid button ("Explore our products") is the site's one primary action. It stands in the nav as the only solid button (square, ink on the ground), and on the home page in a slim bar along the foot of the screen that comes up once the hero has gone and goes down when the footer arrives (desktop only, `app/_components/action-bar.tsx`).
-- **Editorial spreads:** an inner section with a heading and a lede sets the heading on the left and the lede in a narrow column on the right under a hairline (`Section` in `page-head.tsx`); on the home page, Progress sets its focus line under its heading the same way.
+- **One action.** "Explore our products" is the site's one primary action: the nav's only solid button on a wide screen and the button at the end of the story; on a phone, where the nav has no room for it, it stands in the hero. There is no sticky action bar: the story ends on the action, so a bar following the reader would say it a third time.
+- **The thread:** one bright line down the left rail draws itself with the scroll, its head (a 5px dot with a soft glow) held at 62% of the screen, so the page reads as one drawing being made. Each chapter's left crop mark lights as the head passes it. Only with the story; never under reduced motion.
+- **The ground calms as the reading starts:** the live contour lines go from full strength to 0.55 while the hero settles and drift at 0.35 of their speed (`live/drive.ts`), fall to 0.25 under the manifesto and come back to 0.4 for Now and the letter.
+- **Tonal shifts,** two: the statement band (ink and ground swapped) and the quiet ground under the manifesto.
+- **Editorial spreads:** an inner section with a heading and a lede sets the heading on the left and the lede in a narrow column on the right under a hairline (`Section` in `page-head.tsx`); on the home page, Now sets its focus line the same way.
 
 ## Live grounds
 
@@ -100,11 +99,30 @@ Smoke, ink, clouds-moon, water and metal are photographs from the set (`assets/t
 
 ## Motion
 
-Every movement has a reason, an easing and a duration:
+Every movement has a reason, an easing and a duration. Motion moves transform, opacity and the ground's canvas only.
 
+### The home story (GSAP 3.15 and ScrollTrigger, `app/_components/story.tsx`)
+
+`gsap.matchMedia` sets three modes: **full** (`min-width: 861px` and motion allowed), **lite** (`max-width: 860px` and motion allowed) and **none** (reduced motion: nothing runs, the page is static and whole). The hero's first frame is drawn by CSS under `html.js` (set before paint in `layout.tsx`), so the first paint and the first frame of the scrub are the same picture; without script nothing is held back. `matchMedia.revert` kills every trigger on unmount. No smooth-scroll library: the scrub lag below gives the softness, and native scroll keeps touch and keyboard as they are.
+
+| Piece | Mode | Trigger | Values | Easing, timing |
+|---|---|---|---|---|
+| Hero | full | pinned from the top of the page for 55% of a screen | title scale 1.4 to 1 (from its left baseline), the kicker rises with it; proof figures y 48px to 0, opacity 0 to 1, 80ms stagger from 30% in; ground opacity 1 to 0.55; drift 1 to 0.35 | `power2.inOut`, proof `power3.out`; scrub 0.6s |
+| Products | full | pinned under the nav for 85% of the track's sideways distance | track x 0 to minus its overflow; each screen x from (depth - 1) x 20vw to its negative as its frame crosses the screen (depth 0.55, 1, 1.45); a 1px progress line scaleX 0 to 1 | `none` (the hand sets the pace); scrub 0.8s, layers scrub true |
+| Products | lite | each frame crossing the screen | screens y (depth - 1) x 56px to its negative | `none`, scrub true |
+| Band | full, lite | while on screen | runs 50% of its width in 70s; scroll pushes it up to 13 times faster in the scroll's direction and turns it back on an upward scroll, then it eases to its idle pace; a fine pointer stops it | push 0.18s `power1.out`, settle 1.2s `power2.out`, stop 0.4s, resume 0.6s `power2.out` |
+| Manifesto | full, lite | the text from 80% to 45% of the screen | each word opacity 0.2 to 1, in order | `none`, scrub 0.4s |
+| Ground | full, lite | the manifesto entering, then leaving | opacity 0.55 to 0.25, then 0.25 to 0.4 | `none`, scrub true |
+| Thread | full, lite | the whole page | line scaleY and head y to 62% of the screen; crop marks light | follows the scroll |
+
+Measured on the production build at 1440 x 900 (headless Chromium): 60 frames a second through the pinned products, no frame over 16.8ms. GSAP and ScrollTrigger add about 46 KB gzipped to the home page; the tab component and the `motion` package it needed went with the old Measured section.
+
+### Elsewhere
+
+- **Line reveal** (`app/_components/reveal.tsx`): the hero title rises line by line on load, each word in its own clip, 0.6em, 720ms on `--ease`, 70ms between lines. Played from CSS; still under reduced motion.
 - **Index rows:** pointing at a portfolio row slides the name 12px and brings the screen up, tilting it 4 degrees, 320ms `--ease`.
 - **Blades** rise once on load, in order, 700ms `cubic-bezier(0.16, 1, 0.3, 1)` with 40ms between them: the portfolio arriving. A blade hands its room to the next on 420ms `--ease` (`cubic-bezier(0.23, 1, 0.32, 1)`): a large surface, so drawer length rather than UI feedback. Only the open blade's film plays.
 - **Live grounds** fade in over 700ms ease-out, then drift at the engines' own idle rate (about 30 frames a second).
 - **Press:** buttons scale to 0.97 in 160ms `--ease`; hover changes colour in 150 to 180ms `ease`, behind `(hover: hover) and (pointer: fine)` where it moves anything.
 - **The closing W:** its light follows the pointer on a spring.
-- **Under reduced motion** nothing moves: no live ground, no blade entrance, films show their first frame.
+- **Under reduced motion** nothing moves: no story, no live ground, no blade entrance, films show their first frame.

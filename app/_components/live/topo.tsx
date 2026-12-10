@@ -19,6 +19,7 @@
  */
 
 import { type ReactNode, useEffect, useRef } from "react";
+import { drive } from "./drive";
 import { channels, createReliefPainter, type ReliefLook } from "./relief";
 
 export interface TopoBackgroundProps {
@@ -597,7 +598,8 @@ export default function TopoBackground({
       }
       const settling = hillMoving || ripples.length > 0;
 
-      time += dt * speed;
+      // The home story calms the drift as the hero scrolls away (drive.ts).
+      time += dt * speed * drive.speed;
       // The drift alone is slow; half the frame rate looks the same and
       // costs half as much. Anything following the hand gets every frame.
       if (settling || now - lastPaint >= IDLE_FRAME_MS) {
