@@ -55,21 +55,6 @@ export interface TelemetryItem {
   label: string;
 }
 
-export interface BentoCard {
-  href: string;
-  size: 'b-1' | 'b-2' | 'b-3' | 'b-4';
-  tone: Tone;
-  arr: string;
-  label: string;
-  title: string;
-  titleSize?: number;
-  desc: string;
-  tags?: string[];
-  /** Real product app-icon paths. When present, the card renders a dark
-   *  product-showcase tile (real icons + blurred backdrop) instead of a stock photo tone. */
-  icons?: string[];
-}
-
 export type MissionBlock =
   | { kind: 'p'; lead?: boolean; text: string }
   | { kind: 'h2'; text: string }
@@ -103,7 +88,7 @@ export interface Role {
   teamMeta: string;
 }
 
-export type Division = 'WESAN' | 'SOFTWARE' | 'STUDIO' | 'INDUSTRIES';
+export type Division = 'WESAN' | 'SOFTWARE' | 'STUDIO';
 
 export interface NewsItem {
   slug: string;
@@ -209,8 +194,6 @@ export interface HomeContent {
   telemetry: TelemetryItem[];
   marquee: { label: string; items: string[] };
   manifesto: { num: string; label: string; body: string };
-  divisionsHead: SectionHeadCopy;
-  bento: BentoCard[];
   newsroomHead: SectionHeadCopy;
   newsroomSlugs: string[];
   founderLetter: {
@@ -255,7 +238,6 @@ export interface NowContent {
 
 export interface CareersIndexContent {
   head: SectionHeadCopy;
-  industriesNote: string;
   whatYouGet: {
     eyebrow: string;
     title: string;
@@ -317,32 +299,9 @@ const staticBundle = en as unknown as ContentBundle;
 /** Build-time / SSG slug lists - always from committed JSON. */
 export const staticContent = staticBundle;
 
-/** Routes taken offline. Every content link pointing at one of them is dropped,
- *  so pages, nav, footer and cards stop linking there without editing the copy. */
-const HIDDEN_ROUTES = ['/industries'];
-
-function isHidden(href: unknown) {
-  return typeof href === 'string' && HIDDEN_ROUTES.some((r) => href === r || href.startsWith(`${r}/`));
-}
-
-/** Drops list items that link to a hidden route: by href, by their call to action,
- *  or by a sitemap route key (`k`, rendered as `/${k}`). */
-function stripHidden<T>(node: T): T {
-  if (Array.isArray(node)) {
-    return node
-      .filter((item) => !(item && typeof item === 'object'
-        && (isHidden(item.href) || isHidden(item.cta?.href) || (typeof item.k === 'string' && isHidden(`/${item.k}`)))))
-      .map(stripHidden) as T;
-  }
-  if (node && typeof node === 'object') {
-    return Object.fromEntries(Object.entries(node).map(([k, v]) => [k, stripHidden(v)])) as T;
-  }
-  return node;
-}
-
 export const getContent = cache(async (lang: Lang = 'en'): Promise<ContentBundle> => {
   const remote = await fetchHelmContent(lang);
-  return stripHidden(remote ? deepMerge(staticBundle, remote) : staticBundle);
+  return remote ? deepMerge(staticBundle, remote) : staticBundle;
 });
 
 // --- Helpers ---

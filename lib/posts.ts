@@ -18,7 +18,6 @@ const PAGES: [string, PagePost][] = [
   ['now', { texture: 'ink', label: 'Now' }],
   ['careers', { texture: 'water', label: 'Careers' }],
   ['newsroom', { texture: 'smoke', label: 'Newsroom' }],
-  ['research', { texture: 'clouds-moon', label: 'Research' }],
   ['reports', { texture: 'dunes', label: 'Reports' }],
   ['calendar', { texture: 'water', label: 'Calendar' }],
   ['investors', { texture: 'metal', label: 'Investors' }],

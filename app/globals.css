@@ -702,123 +702,6 @@ html:not([data-theme]) .wmsketch { filter: grayscale(1) invert(0.9) contrast(1.1
   .gap-16 { gap: 10px !important; flex-wrap: wrap; }
 }
 
-/* ─── Research markdown prose ─────────────────────────────────── */
-.research-prose {
-  font-size: 16px;
-  line-height: 1.7;
-  color: var(--ink);
-}
-.research-prose h1 {
-  font-family: var(--font-display);
-  font-size: clamp(36px, 5vw, 52px);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  margin: 0 0 32px;
-}
-.research-prose h2 {
-  font-family: var(--font-display);
-  font-size: clamp(24px, 3vw, 34px);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  margin: 56px 0 16px;
-}
-.research-prose h3 {
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 500;
-  line-height: 1.3;
-  margin: 40px 0 12px;
-}
-.research-prose h4 {
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--ink);
-  margin: 32px 0 12px;
-}
-.research-prose p { margin: 0 0 18px; color: var(--ink-2); }
-.research-prose strong { color: var(--ink); font-weight: 600; }
-.research-prose em { font-style: italic; }
-.research-prose ul, .research-prose ol {
-  margin: 0 0 20px;
-  padding-left: 24px;
-  color: var(--ink-2);
-}
-.research-prose li { margin-bottom: 8px; }
-.research-prose blockquote {
-  margin: 24px 0;
-  padding: 12px 0 12px 24px;
-  border-left: 1px solid var(--rule-strong);
-  font-family: var(--font-serif);
-  font-size: 19px;
-  font-style: italic;
-  line-height: 1.55;
-  color: var(--ink);
-}
-.research-prose a {
-  color: var(--accent);
-  border-bottom: 1px solid var(--rule-strong);
-  transition: border-color 0.15s;
-}
-.research-prose a:hover { border-color: var(--accent); }
-.research-prose code {
-  font-family: var(--font-mono);
-  font-size: 13.5px;
-  background: var(--paper-2);
-  padding: 2px 6px;
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  color: var(--ink);
-}
-.research-prose pre {
-  background: var(--paper-3);
-  border: 1px solid var(--rule);
-  padding: 16px 20px;
-  border-radius: 4px;
-  overflow-x: auto;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.6;
-  margin: 24px 0;
-}
-.research-prose pre code {
-  background: transparent;
-  border: none;
-  padding: 0;
-}
-.research-prose hr {
-  border: none;
-  border-top: 1px solid var(--rule);
-  margin: 48px 0;
-}
-.research-prose table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 24px 0;
-  font-size: 14px;
-}
-.research-prose thead { background: transparent; }
-.research-prose th {
-  text-align: left;
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--rule-strong);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink);
-}
-.research-prose td {
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--rule);
-  color: var(--ink-2);
-  vertical-align: top;
-}
-
-@media (max-width: 760px) {
-  .research-prose table { display: block; overflow-x: auto; white-space: nowrap; }
-}
-
 @media (max-width: 600px) {
     .home-visual .photo { aspect-ratio: 4 / 3 !important; }
   .home-visual .photo > div:last-child { padding: 24px !important; padding-bottom: 52px !important; }
@@ -843,7 +726,7 @@ canvas.dither { display: block; width: 100%; height: 100%; image-rendering: pixe
 
 /* App icons are drawn for a dark tile; keep that tile in both themes. */
 
-/* ── Reading template: every detail page (product, release, role, research) ──
+/* ── Reading template: every detail page (product, release, role) ──
    One column, plain ground, five type steps, no uppercase in running text. */
 .read-col { max-width: calc(var(--frame) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
 .read-col > :where(*) { max-width: var(--measure); }

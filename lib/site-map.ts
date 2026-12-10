@@ -1,11 +1,10 @@
 import { getNewsItems, getProducts, productDivision, type ProductPage } from './content';
-import { getAllResearchMeta } from './research';
 
 export interface MapEntry { path: string; name: string; note: string }
 export interface MapGroup { name: string; entries: MapEntry[] }
 
-/* The pages that stand on their own, with the line the sitemap page shows. Products, releases and research
-   notes come from their collections, so a new one is listed without editing this file; hidden routes are
+/* The pages that stand on their own, with the line the sitemap page shows. Products and releases come from
+   their collections, so a new one is listed without editing this file; hidden routes are
    already gone from those collections (lib/content.ts). */
 const COMPANY: MapEntry[] = [
   { path: '/', name: 'Home', note: 'The front door' },
@@ -22,7 +21,6 @@ const REPORTING: MapEntry[] = [
   { path: '/reports', name: 'Field reports', note: 'Annual, every April' },
   { path: '/calendar', name: 'Calendar', note: 'Public dates, announced in advance' },
   { path: '/investors', name: 'Investors', note: 'How the work is funded' },
-  { path: '/research', name: 'Research', note: 'Working notes, dated, with sources' },
 ];
 
 const PAPERWORK: MapEntry[] = [
@@ -40,7 +38,7 @@ const productEntry = (p: ProductPage): MapEntry => ({
 
 /** Every public page, grouped the way the menu groups them. */
 export async function siteMap(): Promise<MapGroup[]> {
-  const [products, news, research] = await Promise.all([getProducts(), getNewsItems(), getAllResearchMeta()]);
+  const [products, news] = await Promise.all([getProducts(), getNewsItems()]);
   const of = (division: 'software' | 'studio') => products.filter((p) => productDivision(p) === division).map(productEntry);
   return [
     { name: 'Company', entries: COMPANY },
@@ -48,7 +46,6 @@ export async function siteMap(): Promise<MapGroup[]> {
     { name: 'Studio', entries: [{ path: '/studio', name: 'Studio', note: 'The mobile games' }, ...of('studio')] },
     { name: 'News and reporting', entries: REPORTING },
     { name: 'Releases', entries: news.map((n) => ({ path: `/newsroom/${n.slug}`, name: n.what.replace(/\.$/, ''), note: n.date })) },
-    { name: 'Research notes', entries: research.map((r) => ({ path: `/research/${r.slug}`, name: r.title, note: r.date })) },
     { name: 'Paperwork', entries: PAPERWORK },
   ];
 }

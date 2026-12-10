@@ -67,10 +67,6 @@
           {
             "href": "/studio",
             "label": "Studio"
-          },
-          {
-            "href": "/industries",
-            "label": "Industries"
           }
         ]
       },
@@ -128,10 +124,6 @@
           {
             "href": "/studio",
             "label": "Studio"
-          },
-          {
-            "href": "/industries",
-            "label": "Industries"
           }
         ]
       },
@@ -215,10 +207,6 @@
           {
             "href": "/reports",
             "label": "Field reports"
-          },
-          {
-            "href": "/research",
-            "label": "Research notes"
           },
           {
             "href": "/calendar",
@@ -314,66 +302,6 @@
         "label": "A SENTENCE FROM US",
         "body": "We build around a useful result: a clearer working day, a photo ready to share, or a business workflow that takes less effort. Meltir and Levios AI are our current focus, with products in development and early testing."
       },
-      "divisionsHead": {
-        "num": "03",
-        "label": "THE THREE DIVISIONS",
-        "title": "Two divisions today. One roof.",
-        "sub": "Each card is a doorway. Each division stands on its own brand, hires its own people, picks its own fights."
-      },
-      "bento": [
-        {
-          "href": "/software",
-          "size": "b-1",
-          "tone": "workstation",
-          "arr": "01 / IN BUILD →",
-          "label": "DIVISION 01",
-          "title": "Software",
-          "titleSize": 44,
-          "desc": "Meltir brings daily work into one AI workspace. Levios AI turns business photos into social content. wesanjs is the commerce platform under Levios, and Dante coaches health.",
-          "tags": [
-            "MELTIR",
-            "LEVIOS AI",
-            "WESANJS",
-            "DANTE"
-          ],
-          "icons": [
-            "/products/dante-logo.png"
-          ]
-        },
-        {
-          "href": "/studio",
-          "size": "b-2",
-          "tone": "stage",
-          "arr": "02 / LIVE →",
-          "label": "DIVISION 02",
-          "title": "Studio",
-          "desc": "Empire Inc. and Block Forge are live on the App Store and Google Play, BidBunch on the App Store and the web. Okey 101 Arena and Backgammon Arena are next.",
-          "icons": [
-            "/products/empire-inc.jpg",
-            "/products/block-forge.jpg",
-            "/products/okey-101-arena.jpg"
-          ]
-        },
-        {
-          "href": "/industries",
-          "size": "b-3",
-          "tone": "industrial",
-          "arr": "03 / PLANNED →",
-          "label": "DIVISION 03",
-          "title": "Industries",
-          "desc": "Aerospace, defense, heavy hardware. The work that takes a decade."
-        },
-        {
-          "href": "/mission",
-          "size": "b-4",
-          "tone": "dawn",
-          "arr": "READ MORE →",
-          "label": "THE MISSION",
-          "title": "One company. Three rooms. A century's work.",
-          "titleSize": 36,
-          "desc": "Read the mission - what we mean when we say \"the next century.\""
-        }
-      ],
       "newsroomHead": {
         "num": "04",
         "label": "LATEST WORK",
@@ -382,9 +310,9 @@
         "viewAllLabel": "View all"
       },
       "newsroomSlugs": [
-        "dante-v06",
-        "wesan-studio-forming",
-        "wesan-announces-itself"
+        "meltir-5",
+        "levios-ai-live",
+        "dante-live"
       ],
       "founderLetter": {
         "label": "A LETTER · FROM THE FOUNDER",
@@ -453,7 +381,7 @@
         },
         {
           "kind": "p",
-          "text": "Wesan is in the second category, by choice and by design. We are organised so that three different kinds of long-horizon work - software, interactive media, and eventually heavy industry - can each have a fair chance of being done well. Some of that work will not pay back inside a decade. Some of it might not pay back at all. We took that into account when we set the building up."
+          "text": "Wesan is in the second category, by choice and by design. Software and games are long-horizon work: each product gets a fair chance of being done well, and some of it will not pay back inside a decade. We took that into account when we set the building up."
         },
         {
           "kind": "p",
@@ -488,7 +416,7 @@
         },
         {
           "kind": "p",
-          "text": "<strong>Two.</strong> Real autonomy. The roof exists to protect the rooms, not to give them orders. Software ships when it's ready. Studio ships when the work is done. Industries waits as long as it has to. Each division sets its own roadmap, hires its own people, picks its own fights."
+          "text": "<strong>Two.</strong> Real autonomy. The roof exists to protect the rooms, not to give them orders. Software ships when it's ready. Studio ships when the work is done. Each division sets its own roadmap, hires its own people, picks its own fights."
         },
         {
           "kind": "p",
@@ -589,7 +517,6 @@
         "title": "There are a few people we're quietly looking for.",
         "sub": "Wesan is small on purpose. We post a role only when we know exactly who we want to fill it - the team, the division, the work in the first six months, and what success looks like."
       },
-      "industriesNote": "INDUSTRIES HIRING OPENS 2027 · <a href=\"/contact waiting list\" style=\"text-decoration: underline\">JOIN THE WAITING LIST</a>",
       "whatYouGet": {
         "eyebrow": "WHAT YOU'LL GET",
         "title": "A 10-year runway.<br />A small team.<br />A problem worth your decade.",
@@ -699,14 +626,13 @@
         "num": "01",
         "label": "NEWSROOM",
         "title": "Newsroom",
-        "sub": "Every release Wesan or its divisions have published, in reverse chronological order. No infinite scroll. The archive ends."
+        "sub": "Every release Wesan has published, newest first. No infinite scroll. The archive ends."
       },
       "filters": [
         "ALL",
         "WESAN",
         "SOFTWARE",
-        "STUDIO",
-        "INDUSTRIES"
+        "STUDIO"
       ],
       "yearLabel": "YEAR · 2026",
       "featuredLabel": "FEATURED",
@@ -915,42 +841,11 @@
           },
           "alt": true,
           "mediaSide": "left"
-        },
-        {
-          "spine": "03 / INDUSTRIES",
-          "title": "Industries",
-          "statusTag": {
-            "label": "LONG-TERM",
-            "variant": "dashed"
-          },
-          "desc": "The heavy work. Aerospace, defense, hardware that lives outdoors. No timeline yet - written down so the company is built tall enough for it. The work that takes a decade needs to wait its turn.",
-          "products": [
-            "<em>Aerospace</em> - orbital + cislunar",
-            "<em>Defense</em> - autonomy",
-            "<em>Heavy hardware</em>"
-          ],
-          "meta": [
-            "NO TIMELINE",
-            "AFTER STUDIO"
-          ],
-          "dashedProducts": true,
-          "image": {
-            "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Saturn_v_schematic.svg",
-            "alt": "Heavy-lift vehicle schematic",
-            "dim": true
-          },
-          "cta": {
-            "href": "/industries",
-            "label": "soon",
-            "variant": "ghost-dashed"
-          },
-          "alt": false,
-          "mediaSide": "right"
         }
       ],
       "closing": {
         "eyebrow": "ORDER · INTENTIONAL",
-        "body": "Software first because it ships. Studio next because it's earned the runway. Industries last because the work takes a decade and we're honest about it."
+        "body": "Software first because its products reach people every day. Studio beside it, because its games already do."
       }
     },
     "software": {
@@ -1184,103 +1079,6 @@
         "num": "03",
         "label": "IN DEVELOPMENT",
         "title": "On the workbench."
-      }
-    },
-    "industries": {
-      "hero": {
-        "tags": [
-          {
-            "label": "INDUSTRIES · A WESAN DIVISION",
-            "variant": "accent"
-          }
-        ],
-        "fig": "03 / 03 · DIVISIONS",
-        "title": "The heavy work. On the horizon, not at the door.",
-        "photo": {
-          "tone": "industrial",
-          "ratio": "21/8",
-          "caption": "A WIDE INDUSTRIAL HORIZON · ON THE EDGE OF WHAT WE BUILD",
-          "label": "FIG · INDUSTRIES"
-        }
-      },
-      "telemetry": [
-        [
-          "DIVISION",
-          "INDUSTRIES"
-        ],
-        [
-          "STATUS",
-          "PLANNED"
-        ],
-        [
-          "FIRST FACILITY",
-          "2027"
-        ],
-        [
-          "BASE",
-          "TBD"
-        ]
-      ],
-      "manifesto": "Industries is the room that isn't built yet. Aerospace, defense systems, heavy hardware - the work that takes a decade, the kind of company that you announce once and run for thirty years. We will start it when we are ready to commit to it for that long.",
-      "sectorsHead": {
-        "num": "02",
-        "label": "WHAT INDUSTRIES WILL COVER",
-        "title": "Three sectors. One discipline."
-      },
-      "sectors": [
-        {
-          "code": "01 · AEROSPACE",
-          "name": "Orbital + cislunar",
-          "desc": "Launch services, in-space logistics, eventually the structures that live on the moon. We start with the most boring part: getting things into orbit reliably.",
-          "start": "AFTER 2028"
-        },
-        {
-          "code": "02 · DEFENSE",
-          "name": "Autonomous systems",
-          "desc": "Ground, sea, air. The kinds of platforms that protect crews instead of replacing them. Sold only to governments we would be proud to name.",
-          "start": "AFTER 2029"
-        },
-        {
-          "code": "03 · HEAVY",
-          "name": "Industrial hardware",
-          "desc": "Robotics for the work no one volunteers for - ports, mines, agricultural infrastructure. Built to last twenty years, not two.",
-          "start": "AFTER 2027"
-        }
-      ],
-      "roadmapHead": {
-        "num": "03",
-        "label": "ROADMAP",
-        "title": "The timeline we mean it about."
-      },
-      "roadmap": [
-        [
-          "2026 - TODAY",
-          "A single person, a notebook, and the patience to wait."
-        ],
-        [
-          "2026 Q4",
-          "First quiet hire: an engineering principal who has shipped at scale."
-        ],
-        [
-          "2027",
-          "First facility leased. Heavy hardware prototype work begins. No announcements until something is real."
-        ],
-        [
-          "2028",
-          "First aerospace contract - if and only if the team is genuinely ready."
-        ],
-        [
-          "2030",
-          "Defense work begins, with public criteria for which customers we will accept."
-        ],
-        [
-          "2035",
-          "Industries is half the company by headcount. Software and Studio still standing."
-        ]
-      ],
-      "footerStamp": {
-        "eyebrow": "INDUSTRIES IS A WESAN DIVISION",
-        "line": "Planned · first facility 2027"
       }
     },
     "studio01": {
@@ -1567,7 +1365,7 @@
           "type": "REPORT",
           "title": "First annual field reports · year 2026",
           "who": "All divisions",
-          "lede": "The first annual field reports drop. One per division, plus a roof-level report. No event, just publishing. Read them in your own time.",
+          "lede": "The first annual field reports drop. One for Wesan as a whole. No event, just publishing. Read them in your own time.",
           "cta": "REMIND ME",
           "status": "SCHEDULED"
         }
@@ -1647,14 +1445,6 @@
           "- · -",
           "PENDING",
           "var(--ink-3)"
-        ],
-        [
-          "2026",
-          "INDUSTRIES",
-          "APR 2027",
-          "- · brief",
-          "PENDING (BRIEF · NOT YET FOUNDED)",
-          "var(--ink-4)"
         ]
       ],
       "archiveFooter": "FIRST REPORT · APRIL 2027 · ARCHIVE BEGINS HERE",
@@ -2317,33 +2107,224 @@
     ],
     "newsroom": [
       {
-        "slug": "wesan-studio-forming",
-        "date": "2026.05.04",
-        "who": "STUDIO",
-        "what": "Wesan Studio is in formation - first prototype shown in Q4.",
-        "lede": "The studio is in formation. Two projects are in early scoping.",
+        "slug": "meltir-5",
+        "date": "2026.12.10",
+        "who": "SOFTWARE",
+        "what": "Meltir 5.0: public builds for the Mac.",
+        "lede": "Meltir, one workspace for the working day, now ships signed and notarised builds for Apple Silicon Macs that anyone can download.",
         "body": [
           {
             "kind": "p",
-            "content": "Wesan Studio - the second division of Wesan - is now in formation. We are hiring the game director and beginning early scoping on two projects, one narrative game and one short-film series."
+            "content": "Meltir brings mail, calendar, tasks, meeting notes and coding sessions into one window, with a voice assistant on top. Version 5.0 is the first build published for anyone to download, signed and notarised by Apple."
           },
           {
             "kind": "h",
-            "content": "The two projects"
+            "content": "What is in it"
+          },
+          {
+            "kind": "list",
+            "content": [
+              "Live sessions: a running transcript with marks, a summary at the end and live translation.",
+              "Mail, calendar and tasks, each in its own window inside the workspace.",
+              "A voice assistant that can read what is on screen and act in the window you are in.",
+              "Coding agent sessions next to the rest of the day."
+            ]
+          },
+          {
+            "kind": "h",
+            "content": "Where to get it"
           },
           {
             "kind": "p",
-            "content": "Project 01 is a single-player game about return, set in a fictional Anatolian coastal town in the year after a small earthquake. We are giving it three years. Target team of six."
-          },
-          {
-            "kind": "p",
-            "content": "Project 02 is a series of six ten-minute interactive shorts. Documentary form, fictional subject. First short due Q4 2026 at its own URL."
+            "content": "Builds are published on GitHub for Macs with Apple Silicon. The iPhone companion is in TestFlight."
           }
         ],
         "links": [
           {
-            "label": "Studio · division page",
-            "href": "/studio"
+            "label": "Download for Mac",
+            "href": "https://github.com/canakyuz/meltir-releases/releases"
+          },
+          {
+            "label": "Meltir",
+            "href": "/software/meltir"
+          }
+        ],
+        "contact": "wesan.co/contact"
+      },
+      {
+        "slug": "levios-ai-live",
+        "date": "2026.12.04",
+        "who": "SOFTWARE",
+        "what": "Levios AI is live on the App Store.",
+        "lede": "Photograph what you sell and Levios AI turns it into a finished post. The iPhone app is free on the App Store; Android is on its way.",
+        "body": [
+          {
+            "kind": "p",
+            "content": "Levios AI is made for shops with one to ten people. A short setup captures what you sell, where you work and how you sound; after that, one photo is all a post needs."
+          },
+          {
+            "kind": "h",
+            "content": "What is in it"
+          },
+          {
+            "kind": "list",
+            "content": [
+              "Fourteen scenes written from how you describe your shop, the first six tried on your product while you wait.",
+              "Image and caption together, changed in plain words as often as you like.",
+              "Posts shared to Instagram and Facebook straight away or on a schedule; TikTok gets a draft.",
+              "A free trial, then a plan bought in the app or on the web."
+            ]
+          }
+        ],
+        "links": [
+          {
+            "label": "Levios AI on the App Store",
+            "href": "https://apps.apple.com/app/id6819908180"
+          },
+          {
+            "label": "levios.co",
+            "href": "https://levios.co"
+          },
+          {
+            "label": "Levios AI",
+            "href": "/software/levios-ai"
+          }
+        ],
+        "contact": "wesan.co/contact"
+      },
+      {
+        "slug": "dante-live",
+        "date": "2026.12.04",
+        "who": "SOFTWARE",
+        "what": "Dante is live on the App Store.",
+        "lede": "Dante, a local-first AI fitness and health coach, is on the App Store for iPhone and iPad. Android is in a closed test.",
+        "body": [
+          {
+            "kind": "p",
+            "content": "Log meals and workouts by voice or text, see how training and recovery connect, and plan the next session on real numbers."
+          },
+          {
+            "kind": "h",
+            "content": "What is in it"
+          },
+          {
+            "kind": "list",
+            "content": [
+              "15,000+ foods with a Turkish food database, 150+ recipes and 2,000+ exercises, all available offline.",
+              "Recovery, sleep and strain from Apple Health, Oura or Whoop, next to your training.",
+              "AMRAP, EMOM, For Time, HIIT and Tabata timers, and programmes to pick or generate.",
+              "Free, with Plus, Pro and Elite plans."
+            ]
+          }
+        ],
+        "links": [
+          {
+            "label": "Dante on the App Store",
+            "href": "https://apps.apple.com/app/id6760407956"
+          },
+          {
+            "label": "danteapp.co",
+            "href": "https://danteapp.co"
+          },
+          {
+            "label": "Dante",
+            "href": "/software/dante"
+          }
+        ],
+        "contact": "wesan.co/contact"
+      },
+      {
+        "slug": "bidbunch-live",
+        "date": "2026.11.03",
+        "who": "STUDIO",
+        "what": "BidBunch is live on the App Store and the web.",
+        "lede": "Same budget, hidden power: an auction card game for two to six players, now on the App Store and at app.bidbunch.com.",
+        "body": [
+          {
+            "kind": "p",
+            "content": "Every player starts with the same budget. Each card goes to the highest bid, but its power stays hidden until the end, so reading the table matters as much as the cards. Bots fill empty seats, so a match starts as soon as you tap play."
+          },
+          {
+            "kind": "p",
+            "content": "BidBunch is free, with ads and in-app purchases. Android is coming."
+          }
+        ],
+        "links": [
+          {
+            "label": "BidBunch on the App Store",
+            "href": "https://apps.apple.com/us/app/bidbunch/id6816298161"
+          },
+          {
+            "label": "Play on the web",
+            "href": "https://app.bidbunch.com"
+          },
+          {
+            "label": "BidBunch",
+            "href": "/studio/bidbunch"
+          }
+        ],
+        "contact": "wesan.co/contact"
+      },
+      {
+        "slug": "block-forge-live",
+        "date": "2026.06.17",
+        "who": "STUDIO",
+        "what": "Block Forge is live on the App Store.",
+        "lede": "A calm block puzzle for short breaks, on the App Store and Google Play.",
+        "body": [
+          {
+            "kind": "p",
+            "content": "Place the pieces, clear rows and columns, and chain clears into combos. Classic, Time and Daily modes, two looks, and undo, swap and hint when a board gets tight."
+          },
+          {
+            "kind": "p",
+            "content": "Block Forge is free, with ads. The Google Play release followed."
+          }
+        ],
+        "links": [
+          {
+            "label": "Block Forge on the App Store",
+            "href": "https://apps.apple.com/gb/app/block-forge-block-puzzle/id6773540715"
+          },
+          {
+            "label": "Block Forge on Google Play",
+            "href": "https://play.google.com/store/apps/details?id=com.blockforge.game"
+          },
+          {
+            "label": "Block Forge",
+            "href": "/studio/block-forge"
+          }
+        ],
+        "contact": "wesan.co/contact"
+      },
+      {
+        "slug": "empire-inc-live",
+        "date": "2026.03.29",
+        "who": "STUDIO",
+        "what": "Empire Inc. is live on the App Store.",
+        "lede": "An idle business tycoon: start with one small business and grow an empire, even while you are away. The first Wesan Studio game.",
+        "body": [
+          {
+            "kind": "p",
+            "content": "Open businesses, hire, upgrade and expand into new industries, then invest in markets and grow your net worth. Earnings keep coming in for up to a day while you are away."
+          },
+          {
+            "kind": "p",
+            "content": "Empire Inc. is free, with ads and in-app purchases. The Google Play release followed."
+          }
+        ],
+        "links": [
+          {
+            "label": "Empire Inc. on the App Store",
+            "href": "https://apps.apple.com/us/app/empire-inc/id6757396694"
+          },
+          {
+            "label": "Empire Inc. on Google Play",
+            "href": "https://play.google.com/store/apps/details?id=com.empireinc.app"
+          },
+          {
+            "label": "Empire Inc.",
+            "href": "/studio/empire-inc"
           }
         ],
         "contact": "wesan.co/contact"
@@ -2401,63 +2382,15 @@
         "contact": "wesan.co/contact"
       },
       {
-        "slug": "industries-announced",
-        "date": "2026.02.10",
-        "who": "WESAN",
-        "what": "Industries division announced - first facility planned for 2027.",
-        "lede": "Industries is the third Wesan division. Aerospace, defense, heavy hardware. First facility planned for 2027. Today is the public commitment.",
-        "body": [
-          {
-            "kind": "p",
-            "content": "Today we are announcing the third Wesan division: Industries. Aerospace, defense, and heavy hardware. The first facility is planned for 2027; today is the public commitment that we intend to start."
-          },
-          {
-            "kind": "h",
-            "content": "Why now"
-          },
-          {
-            "kind": "p",
-            "content": "Long-horizon work needs a long-horizon commitment. We could have waited until we had a building, a team, and a prototype - and then announced. But the value of announcing now is signalling intent: to the hires we want, to the partners we will work with, to the regulators whose calendars we will need to fit into."
-          },
-          {
-            "kind": "h",
-            "content": "What it will cover"
-          },
-          {
-            "kind": "p",
-            "content": "Three sectors, in order of likely build-out: heavy industrial hardware first (robotics for ports and mines), then aerospace (orbital + cislunar), then defense (autonomous systems, only for governments we would be proud to name)."
-          },
-          {
-            "kind": "h",
-            "content": "Timeline"
-          },
-          {
-            "kind": "p",
-            "content": "Today is the announcement. Q4 2026 is the first quiet hire - an engineering principal who has shipped at scale. 2027 is the first facility lease. 2028 is the first aerospace contract, if and only if the team is genuinely ready."
-          }
-        ],
-        "links": [
-          {
-            "label": "Industries · division page",
-            "href": "/industries"
-          },
-          {
-            "label": "Mission · 100-year horizon",
-            "href": "/mission"
-          }
-        ],
-        "contact": "wesan.co/contact"
-      },
-      {
         "slug": "wesan-announces-itself",
         "date": "2026.01.09",
         "who": "WESAN",
         "what": "Wesan announces itself.",
-        "lede": "Wesan starts - one desk, three divisions, one mission. Entity registration to follow. Today is day one.",
+        "lede": "Wesan starts: one person, one desk, one mission. Today is day one.",
         "body": [
           {
             "kind": "p",
-            "content": "Today, January 9 2026, Wesan starts taking shape. One person, one desk. Formal entity registration to follow once the structure is settled."
+            "content": "Today, January 9 2026, Wesan starts taking shape. One person, one desk."
           },
           {
             "kind": "h",
@@ -2465,7 +2398,7 @@
           },
           {
             "kind": "p",
-            "content": "Wesan is the house under which the next century is built. Three divisions today: Software (shipping), Studio (forming), Industries (planned). The structure is designed for each division to have a 10-year runway, real autonomy, and plain annual reporting."
+            "content": "Wesan is the house for the products: Software for the apps and tools, Studio for the games. Each product keeps its own name, and all of them share one standard, a long runway and plain annual reporting."
           },
           {
             "kind": "h",
@@ -2485,7 +2418,7 @@
           },
           {
             "kind": "p",
-            "content": "Today is day one. The roof is up. The rooms are being built. We will see you in April 2027 for the first field reports."
+            "content": "Today is day one. We will see you in April 2027 for the first field report."
           }
         ],
         "links": [
@@ -2494,8 +2427,8 @@
             "href": "/mission"
           },
           {
-            "label": "The three divisions",
-            "href": "/divisions"
+            "label": "The products",
+            "href": "/software"
           },
           {
             "label": "About · founder",
@@ -3211,7 +3144,7 @@
           ],
           [
             "Price",
-            "Free, with ads and in-app purchases"
+            "Free, with ads"
           ]
         ],
         "links": [
